@@ -6,6 +6,8 @@
         "NonRepudiableOrigin": "ex:NonRepudableOrigin",
         "NonRepudiableDestination": "ex:NonRepudiableDestination",
         "signedHash": "ex:signedHash",
+        "nrrTag": "ex:nrrTag",
+        "trustedThirdParty": "ex:trustedThirdParty",
         "issuerData": "ex:issuerData",
         "attributes": "ex:attributes",
         "signature": "ex:signature",

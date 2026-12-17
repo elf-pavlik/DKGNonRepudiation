@@ -83,8 +83,9 @@ services:
 
   solid-css:
     build:
-      context: ../../solid_june_26/CommunitySolidServer
-    image: biagioboi-css:latest
+      # VERA on CSS 8 (next-major) with Credo 0.7: branch vera/next-major.
+      context: ../../solid_june_26/CommunitySolidServer-next
+    image: vera07-css:latest
     container_name: solid-css
     command: -c config/file-vc.json -f /data -b http://localhost:3002/ -p 3002
     ports:
@@ -134,11 +135,10 @@ services:
       NODE_CONFIG: |
         {
           "wallet": {
-            "id": "secure-issuer-wallet",
+            "id": "secure-issuer-wallet-v07",
             "key": "mCW9rZEwlmAKIndjV0XU-uklZaPwrLII",
             "seed_private_key": "f19b1a7a78435e25ab0c8e5079c62e9f",
-            "endpoint": "http://secure-issuer:3011",
-            "ledger_url": "http://test.bcovrin.vonx.io/genesis"
+            "endpoint": "http://secure-issuer:3011"
           }
         }
       ISSUER_DID: "did:web:secureissuer.solidcommunity.net:public"
@@ -177,11 +177,10 @@ services:
       NODE_CONFIG: |
         {
           "wallet": {
-            "id": "demo-user-wallet",
+            "id": "demo-user-wallet-v07",
             "key": "3SxeI8EH35CJHok9_jGF6MvFlYAfEGZ7",
             "seed_private_key": "9bde739e3b694d7be0522262c9349520",
-            "endpoint": "http://demo-user:3006",
-            "ledger_url": "http://test.bcovrin.vonx.io/genesis"
+            "endpoint": "http://demo-user:3006"
           }
         }
       DOCKER_HOST_GATEWAY: "host.docker.internal"
@@ -216,11 +215,10 @@ services:
       NODE_CONFIG: |
         {
           "wallet": {
-            "id": "demo-ttp-wallet",
+            "id": "demo-ttp-wallet-v07",
             "key": "gXdDxEKvO_ZiuB1nbc6TgDfWBbHa_qE0",
             "seed_private_key": "40318fb61bf22ba987c1216dadb299b8",
-            "endpoint": "http://demo-ttp:3070",
-            "ledger_url": "http://test.bcovrin.vonx.io/genesis"
+            "endpoint": "http://demo-ttp:3070"
           }
         }
       TTP_DID: "did:web:raw.githubusercontent.com:biagioboi:DKGNonRepudiation:main:demo-ttp:config"
@@ -254,15 +252,16 @@ services:
       NODE_CONFIG: |
         {
           "wallet": {
-            "id": "demo-app-1-wallet",
+            "id": "demo-app-1-wallet-v07",
             "key": "YxCVNbypifUbaal5WX_XGGtmK2biVjOj",
             "seed_private_key": "6d344176060e010a1f1e8638e843a591",
-            "endpoint": "http://demo-app-1:3010",
-            "ledger_url": "http://test.bcovrin.vonx.io/genesis"
+            "endpoint": "http://demo-app-1:3010"
           }
         }
       APP_DID: "did:web:privateclinic.solidcommunity.net:public"
       APP_DID_VERIFICATION_FRAGMENT: "z6Mkw8gvjGdMLMN4RvX4kWZVSUYM2pWJHS3VdZ7NsKuUGG6R"
+      # Where the TTP forwards the NRR of a non-repudiable write resolved through it (w7).
+      APP_INTERNAL_BASE: "http://demo-app-1:8080"
       APP_HOLDER_DID: "did:web:bboi.solidcommunity.net:public"
       APP_ISSUER_DID: "did:web:secureissuer.solidcommunity.net:public"
       APP_ORG_NAME: "Private Clinic"
@@ -294,15 +293,15 @@ services:
       NODE_CONFIG: |
         {
           "wallet": {
-            "id": "demo-app-2-wallet",
+            "id": "demo-app-2-wallet-v07",
             "key": "eEnQNFsZQ2lcaioH7RNmhE0Oa0fQW5bl",
             "seed_private_key": "28299e67ebc906ecdc93585a78be3211",
-            "endpoint": "http://demo-app-2:3010",
-            "ledger_url": "http://test.bcovrin.vonx.io/genesis"
+            "endpoint": "http://demo-app-2:3010"
           }
         }
       APP_DID: "did:web:publichospital.solidcommunity.net:public"
       APP_DID_VERIFICATION_FRAGMENT: "z6MkrqvuwGXj6LPrrqbcgYbcQyKYp5WTzuB1yx68V52h4fpQ"
+      APP_INTERNAL_BASE: "http://demo-app-2:8080"
       APP_HOLDER_DID: "did:web:bboi.solidcommunity.net:public"
       APP_ISSUER_DID: "did:web:secureissuer.solidcommunity.net:public"
       APP_ORG_NAME: "Public Hospital"

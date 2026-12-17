@@ -1,0 +1,780 @@
+{"op": "login", "mode": "nr", "size": 0, "i": 0, "phases": {"login": 162.58370503783226}}
+{"op": "login", "mode": "vc", "size": 0, "i": 0, "phases": {"login": 170.5452403984964}}
+{"op": "login", "mode": "nr", "size": 0, "i": 1, "phases": {"login": 158.92228484153748}}
+{"op": "login", "mode": "vc", "size": 0, "i": 1, "phases": {"login": 165.3176578693092}}
+{"op": "login", "mode": "nr", "size": 0, "i": 2, "phases": {"login": 150.62022535130382}}
+{"op": "login", "mode": "vc", "size": 0, "i": 2, "phases": {"login": 165.40134698152542}}
+{"op": "login", "mode": "nr", "size": 0, "i": 3, "phases": {"login": 180.2121358923614}}
+{"op": "login", "mode": "vc", "size": 0, "i": 3, "phases": {"login": 153.6870957352221}}
+{"op": "login", "mode": "nr", "size": 0, "i": 4, "phases": {"login": 156.40240581706166}}
+{"op": "login", "mode": "vc", "size": 0, "i": 4, "phases": {"login": 172.10395587608218}}
+{"op": "login", "mode": "nr", "size": 0, "i": 5, "phases": {"login": 160.26230389252305}}
+{"op": "login", "mode": "vc", "size": 0, "i": 5, "phases": {"login": 168.60737279057503}}
+{"op": "login", "mode": "nr", "size": 0, "i": 6, "phases": {"login": 140.98777994513512}}
+{"op": "login", "mode": "vc", "size": 0, "i": 6, "phases": {"login": 180.62656512483954}}
+{"op": "login", "mode": "nr", "size": 0, "i": 7, "phases": {"login": 158.93223322927952}}
+{"op": "login", "mode": "vc", "size": 0, "i": 7, "phases": {"login": 153.37372897192836}}
+{"op": "login", "mode": "nr", "size": 0, "i": 8, "phases": {"login": 147.7078292518854}}
+{"op": "login", "mode": "vc", "size": 0, "i": 8, "phases": {"login": 161.6375232115388}}
+{"op": "login", "mode": "nr", "size": 0, "i": 9, "phases": {"login": 155.31066618859768}}
+{"op": "login", "mode": "vc", "size": 0, "i": 9, "phases": {"login": 167.65929711982608}}
+{"op": "login", "mode": "nr", "size": 0, "i": 10, "phases": {"login": 165.636426769197}}
+{"op": "login", "mode": "vc", "size": 0, "i": 10, "phases": {"login": 158.72590010985732}}
+{"op": "login", "mode": "nr", "size": 0, "i": 11, "phases": {"login": 162.31199819594622}}
+{"op": "login", "mode": "vc", "size": 0, "i": 11, "phases": {"login": 150.8972612209618}}
+{"op": "login", "mode": "nr", "size": 0, "i": 12, "phases": {"login": 170.0745257548988}}
+{"op": "login", "mode": "vc", "size": 0, "i": 12, "phases": {"login": 167.43003716692328}}
+{"op": "login", "mode": "nr", "size": 0, "i": 13, "phases": {"login": 159.34535954147577}}
+{"op": "login", "mode": "vc", "size": 0, "i": 13, "phases": {"login": 196.16319984197617}}
+{"op": "login", "mode": "nr", "size": 0, "i": 14, "phases": {"login": 156.2181138433516}}
+{"op": "login", "mode": "vc", "size": 0, "i": 14, "phases": {"login": 164.58847932517529}}
+{"op": "login", "mode": "nr", "size": 0, "i": 15, "phases": {"login": 165.24855187162757}}
+{"op": "login", "mode": "vc", "size": 0, "i": 15, "phases": {"login": 152.19634119421244}}
+{"op": "login", "mode": "nr", "size": 0, "i": 16, "phases": {"login": 162.94861678034067}}
+{"op": "login", "mode": "vc", "size": 0, "i": 16, "phases": {"login": 159.9222649820149}}
+{"op": "login", "mode": "nr", "size": 0, "i": 17, "phases": {"login": 150.53296508267522}}
+{"op": "login", "mode": "vc", "size": 0, "i": 17, "phases": {"login": 172.04942321404815}}
+{"op": "login", "mode": "nr", "size": 0, "i": 18, "phases": {"login": 148.29890616238117}}
+{"op": "login", "mode": "vc", "size": 0, "i": 18, "phases": {"login": 159.97709333896637}}
+{"op": "login", "mode": "nr", "size": 0, "i": 19, "phases": {"login": 156.62210993468761}}
+{"op": "login", "mode": "vc", "size": 0, "i": 19, "phases": {"login": 175.6377168931067}}
+{"op": "login", "mode": "nr", "size": 0, "i": 20, "phases": {"login": 163.68000581860542}}
+{"op": "login", "mode": "vc", "size": 0, "i": 20, "phases": {"login": 152.49139815568924}}
+{"op": "login", "mode": "nr", "size": 0, "i": 21, "phases": {"login": 157.2223831899464}}
+{"op": "login", "mode": "vc", "size": 0, "i": 21, "phases": {"login": 164.05503824353218}}
+{"op": "login", "mode": "nr", "size": 0, "i": 22, "phases": {"login": 159.2602450400591}}
+{"op": "login", "mode": "vc", "size": 0, "i": 22, "phases": {"login": 158.5404477082193}}
+{"op": "login", "mode": "nr", "size": 0, "i": 23, "phases": {"login": 197.97529093921185}}
+{"op": "login", "mode": "vc", "size": 0, "i": 23, "phases": {"login": 160.8076198026538}}
+{"op": "login", "mode": "nr", "size": 0, "i": 24, "phases": {"login": 157.88836125284433}}
+{"op": "login", "mode": "vc", "size": 0, "i": 24, "phases": {"login": 173.12165722250938}}
+{"op": "login", "mode": "nr", "size": 0, "i": 25, "phases": {"login": 155.380436219275}}
+{"op": "login", "mode": "vc", "size": 0, "i": 25, "phases": {"login": 172.18696512281895}}
+{"op": "login", "mode": "nr", "size": 0, "i": 26, "phases": {"login": 167.30855498462915}}
+{"op": "login", "mode": "vc", "size": 0, "i": 26, "phases": {"login": 171.0573546588421}}
+{"op": "login", "mode": "nr", "size": 0, "i": 27, "phases": {"login": 154.96698394417763}}
+{"op": "login", "mode": "vc", "size": 0, "i": 27, "phases": {"login": 176.27397971227765}}
+{"op": "login", "mode": "nr", "size": 0, "i": 28, "phases": {"login": 157.91223663836718}}
+{"op": "login", "mode": "vc", "size": 0, "i": 28, "phases": {"login": 180.10239116847515}}
+{"op": "login", "mode": "nr", "size": 0, "i": 29, "phases": {"login": 168.1426758877933}}
+{"op": "login", "mode": "vc", "size": 0, "i": 29, "phases": {"login": 154.76286178454757}}
+{"op": "read", "mode": "public", "size": 1024, "i": 0, "phases": {"access": 57.82208638265729}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 0, "phases": {"challenge": 25.59976512566209, "vp": 154.1217640042305, "access": 70.67270809784532}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 0, "phases": {"challenge": 30.714489985257387, "vp": 196.02239597588778, "access": 74.98675398528576, "header_bytes": 2928, "release": 33.219775184988976}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 0, "phases": {"challenge": 31.820757780224085, "vp": 178.05212270468473, "access": 80.77168231830001, "header_bytes": 2928, "release": 50.860946998000145}}
+{"op": "read", "mode": "public", "size": 10240, "i": 0, "phases": {"access": 77.79487734660506}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 0, "phases": {"challenge": 31.55460301786661, "vp": 179.36149705201387, "access": 79.02000984176993}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 0, "phases": {"challenge": 27.245560195297003, "vp": 172.31824016198516, "access": 81.04198100045323, "header_bytes": 15216, "release": 41.72280477359891}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 0, "phases": {"challenge": 57.61534068733454, "vp": 220.50224291160703, "access": 74.21573298051953, "header_bytes": 15216, "release": 49.114735797047615}}
+{"op": "read", "mode": "public", "size": 102400, "i": 0, "phases": {"access": 72.40876788273454}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 0, "phases": {"challenge": 34.38188461586833, "vp": 217.13913278654218, "access": 71.6844922862947}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 0, "phases": {"challenge": 28.05927023291588, "vp": 213.6416300199926, "access": 79.17572977021337, "header_bytes": 138096, "release": 38.68872905150056}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 0, "phases": {"challenge": 32.343314960598946, "vp": 178.5589186474681, "access": 77.41356501355767, "header_bytes": 138096, "release": 42.428500950336456}}
+{"op": "write", "mode": "public", "size": 1024, "i": 0, "phases": {"access": 82.95242115855217}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 0, "phases": {"challenge": 33.49232207983732, "vp": 194.48835588991642, "access": 62.355011235922575}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 0, "phases": {"challenge": 39.806360844522715, "vp": 182.70097067579627, "write": 111.50027485564351}}
+{"op": "write", "mode": "public", "size": 10240, "i": 0, "phases": {"access": 52.99941776320338}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 0, "phases": {"challenge": 29.731429181993008, "vp": 207.7126749791205, "access": 55.64454477280378}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 0, "phases": {"challenge": 26.510856114327908, "vp": 154.77410284802318, "write": 104.64221006259322}}
+{"op": "write", "mode": "public", "size": 102400, "i": 0, "phases": {"access": 63.28983511775732}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 0, "phases": {"challenge": 27.99811400473118, "vp": 166.1845138296485, "access": 53.281998727470636}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 0, "phases": {"challenge": 36.310429219156504, "vp": 172.3576639778912, "write": 119.71192993223667}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 0, "phases": {"access": 66.57017860561609}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 0, "phases": {"challenge": 30.05460510030389, "vp": 172.93199710547924, "access": 72.77775323018432}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 0, "phases": {"challenge": 32.66991302371025, "vp": 175.08350359275937, "write": 153.76559272408485}}
+{"op": "read", "mode": "public", "size": 1024, "i": 1, "phases": {"access": 48.477315343916416}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 1, "phases": {"challenge": 27.793140150606632, "vp": 205.21465502679348, "access": 70.15665993094444}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 1, "phases": {"challenge": 24.00043699890375, "vp": 180.5891660042107, "access": 78.51426815614104, "header_bytes": 2928, "release": 30.78323882073164}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 1, "phases": {"challenge": 29.27790116518736, "vp": 172.59535705670714, "access": 79.28517181426287, "header_bytes": 2928, "release": 49.808519426733255}}
+{"op": "read", "mode": "public", "size": 10240, "i": 1, "phases": {"access": 58.95702075213194}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 1, "phases": {"challenge": 26.157536078244448, "vp": 172.17240622267127, "access": 60.174209997057915}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 1, "phases": {"challenge": 31.57895291224122, "vp": 194.07709408551455, "access": 74.76236158981919, "header_bytes": 15216, "release": 38.70072774589062}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 1, "phases": {"challenge": 35.21873289719224, "vp": 180.89949991554022, "access": 77.40186294540763, "header_bytes": 15216, "release": 40.69514712318778}}
+{"op": "read", "mode": "public", "size": 102400, "i": 1, "phases": {"access": 68.24915390461683}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 1, "phases": {"challenge": 49.48200285434723, "vp": 180.84730487316847, "access": 69.19721700251102}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 1, "phases": {"challenge": 26.897456031292677, "vp": 160.8780617825687, "access": 80.46042313799262, "header_bytes": 138096, "release": 45.14840291813016}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 1, "phases": {"challenge": 36.41322115436196, "vp": 188.40148486196995, "access": 96.22848872095346, "header_bytes": 138096, "release": 43.514549266546965}}
+{"op": "write", "mode": "public", "size": 1024, "i": 1, "phases": {"access": 67.00542801991105}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 1, "phases": {"challenge": 31.178697012364864, "vp": 164.8716190829873, "access": 65.87881268933415}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 1, "phases": {"challenge": 37.29156870394945, "vp": 163.72250812128186, "write": 103.21327205747366}}
+{"op": "write", "mode": "public", "size": 10240, "i": 1, "phases": {"access": 60.395118314772844}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 1, "phases": {"challenge": 26.508822105824947, "vp": 177.67910100519657, "access": 55.98904937505722}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 1, "phases": {"challenge": 32.35959308221936, "vp": 188.94709879532456, "write": 93.34928682073951}}
+{"op": "write", "mode": "public", "size": 102400, "i": 1, "phases": {"access": 51.03151919320226}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 1, "phases": {"challenge": 28.5717211663723, "vp": 159.62704690173268, "access": 52.734407130628824}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 1, "phases": {"challenge": 31.18680091574788, "vp": 193.35234723985195, "write": 106.54867999255657}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 1, "phases": {"access": 69.68545401468873}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 1, "phases": {"challenge": 28.142094146460295, "vp": 162.9767008125782, "access": 71.18509523570538}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 1, "phases": {"challenge": 36.34228091686964, "vp": 173.27418318018317, "write": 159.081497695297}}
+{"op": "read", "mode": "public", "size": 1024, "i": 2, "phases": {"access": 49.43302692845464}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 2, "phases": {"challenge": 28.233987744897604, "vp": 214.07024702057242, "access": 67.31494795531034}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 2, "phases": {"challenge": 25.553476065397263, "vp": 177.66362894326448, "access": 75.48575615510345, "header_bytes": 2928, "release": 32.93844358995557}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 2, "phases": {"challenge": 28.036743868142366, "vp": 174.11602707579732, "access": 72.92942563071847, "header_bytes": 2928, "release": 46.25142831355333}}
+{"op": "read", "mode": "public", "size": 10240, "i": 2, "phases": {"access": 59.829672798514366}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 2, "phases": {"challenge": 37.12770901620388, "vp": 173.5043772496283, "access": 61.2247958779335}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 2, "phases": {"challenge": 34.76853622123599, "vp": 192.28649698197842, "access": 70.91702427715063, "header_bytes": 15216, "release": 35.6909348629415}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 2, "phases": {"challenge": 36.11525101587176, "vp": 201.544894836843, "access": 75.2265052869916, "header_bytes": 15216, "release": 47.95920196920633}}
+{"op": "read", "mode": "public", "size": 102400, "i": 2, "phases": {"access": 65.67554036155343}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 2, "phases": {"challenge": 31.3979871571064, "vp": 175.96611706539989, "access": 63.92812402918935}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 2, "phases": {"challenge": 29.676349367946386, "vp": 173.7579801119864, "access": 81.17846911773086, "header_bytes": 138096, "release": 55.92368310317397}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 2, "phases": {"challenge": 31.24004416167736, "vp": 183.5241997614503, "access": 79.94643971323967, "header_bytes": 138096, "release": 50.63722003251314}}
+{"op": "write", "mode": "public", "size": 1024, "i": 2, "phases": {"access": 58.04554093629122}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 2, "phases": {"challenge": 28.459965717047453, "vp": 172.0433901064098, "access": 53.82860777899623}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 2, "phases": {"challenge": 28.961820993572474, "vp": 170.75836705043912, "write": 98.41170720756054}}
+{"op": "write", "mode": "public", "size": 10240, "i": 2, "phases": {"access": 70.25432074442506}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 2, "phases": {"challenge": 29.562936164438725, "vp": 178.39567363262177, "access": 70.71274984627962}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 2, "phases": {"challenge": 32.328049186617136, "vp": 163.32087572664022, "write": 101.24266473576427}}
+{"op": "write", "mode": "public", "size": 102400, "i": 2, "phases": {"access": 55.117554031312466}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 2, "phases": {"challenge": 28.37239485234022, "vp": 199.8184770345688, "access": 67.66389729455113}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 2, "phases": {"challenge": 29.27348017692566, "vp": 173.27204486355186, "write": 106.86014499515295}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 2, "phases": {"access": 54.73600095137954}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 2, "phases": {"challenge": 23.672768846154213, "vp": 163.78581803292036, "access": 71.82416412979364}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 2, "phases": {"challenge": 34.39550008624792, "vp": 167.21548978239298, "write": 155.6725800037384}}
+{"op": "read", "mode": "public", "size": 1024, "i": 3, "phases": {"access": 47.35866701230407}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 3, "phases": {"challenge": 26.542619802057743, "vp": 174.6893199160695, "access": 64.03446896001697}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 3, "phases": {"challenge": 25.627071037888527, "vp": 166.78363317623734, "access": 76.06664299964905, "header_bytes": 2928, "release": 34.55115808174014}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 3, "phases": {"challenge": 31.558523885905743, "vp": 174.74182695150375, "access": 85.99143009632826, "header_bytes": 2928, "release": 47.4788649007678}}
+{"op": "read", "mode": "public", "size": 10240, "i": 3, "phases": {"access": 56.63434416055679}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 3, "phases": {"challenge": 27.499554213136435, "vp": 164.61827792227268, "access": 64.4744299352169}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 3, "phases": {"challenge": 25.851618964225054, "vp": 179.11977088078856, "access": 75.887446757406, "header_bytes": 15216, "release": 34.079393837600946}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 3, "phases": {"challenge": 29.575070831924677, "vp": 166.8623359873891, "access": 72.5961159914732, "header_bytes": 15216, "release": 49.058809876441956}}
+{"op": "read", "mode": "public", "size": 102400, "i": 3, "phases": {"access": 59.791742824018}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 3, "phases": {"challenge": 30.82164004445076, "vp": 207.70735433325171, "access": 58.11598710715771}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 3, "phases": {"challenge": 33.70117675513029, "vp": 177.74762818589807, "access": 77.75544375181198, "header_bytes": 138096, "release": 39.7524437867105}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 3, "phases": {"challenge": 36.58791305497289, "vp": 209.3730797059834, "access": 76.6708510927856, "header_bytes": 138096, "release": 51.46460700780153}}
+{"op": "write", "mode": "public", "size": 1024, "i": 3, "phases": {"access": 59.14857005700469}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 3, "phases": {"challenge": 28.756508138030767, "vp": 196.10684597864747, "access": 58.402793016284704}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 3, "phases": {"challenge": 34.76584795862436, "vp": 189.73226891830564, "write": 101.67686315253377}}
+{"op": "write", "mode": "public", "size": 10240, "i": 3, "phases": {"access": 55.367776192724705}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 3, "phases": {"challenge": 24.92908062413335, "vp": 179.98400377109647, "access": 66.42775284126401}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 3, "phases": {"challenge": 35.9913008287549, "vp": 159.6347247250378, "write": 102.66874311491847}}
+{"op": "write", "mode": "public", "size": 102400, "i": 3, "phases": {"access": 53.072778042405844}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 3, "phases": {"challenge": 28.661068063229322, "vp": 166.49106796830893, "access": 55.61157874763012}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 3, "phases": {"challenge": 32.78695186600089, "vp": 184.78183215484023, "write": 111.9634578935802}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 3, "phases": {"access": 57.05608427524567}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 3, "phases": {"challenge": 24.283924140036106, "vp": 162.5518980436027, "access": 53.71228139847517}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 3, "phases": {"challenge": 31.447573099285364, "vp": 157.09730982780457, "write": 155.04492120817304}}
+{"op": "read", "mode": "public", "size": 1024, "i": 4, "phases": {"access": 70.84563001990318}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 4, "phases": {"challenge": 29.458806850016117, "vp": 167.6598279736936, "access": 79.19566193595529}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 4, "phases": {"challenge": 28.216096106916666, "vp": 186.8670778349042, "access": 68.41653026640415, "header_bytes": 2928, "release": 32.1534750983119}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 4, "phases": {"challenge": 28.915046714246273, "vp": 169.14237337186933, "access": 96.04790434241295, "header_bytes": 2928, "release": 44.77788973599672}}
+{"op": "read", "mode": "public", "size": 10240, "i": 4, "phases": {"access": 54.699596017599106}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 4, "phases": {"challenge": 31.37081814929843, "vp": 181.52538407593966, "access": 60.157207772135735}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 4, "phases": {"challenge": 27.13235281407833, "vp": 214.3558608368039, "access": 71.82881515473127, "header_bytes": 15216, "release": 35.249515902251005}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 4, "phases": {"challenge": 32.22105000168085, "vp": 186.218427028507, "access": 77.99682905897498, "header_bytes": 15216, "release": 49.23559492453933}}
+{"op": "read", "mode": "public", "size": 102400, "i": 4, "phases": {"access": 60.80914894118905}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 4, "phases": {"challenge": 29.8405340872705, "vp": 160.9248099848628, "access": 60.65209209918976}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 4, "phases": {"challenge": 24.32049112394452, "vp": 162.6029321923852, "access": 74.71268996596336, "header_bytes": 138096, "release": 37.08177478983998}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 4, "phases": {"challenge": 29.528865590691566, "vp": 192.86244316026568, "access": 76.32431108504534, "header_bytes": 138096, "release": 47.32403717935085}}
+{"op": "write", "mode": "public", "size": 1024, "i": 4, "phases": {"access": 72.7612841874361}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 4, "phases": {"challenge": 28.832159005105495, "vp": 176.2023540213704, "access": 49.08275883644819}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 4, "phases": {"challenge": 32.00807794928551, "vp": 179.4949769973755, "write": 102.40369942039251}}
+{"op": "write", "mode": "public", "size": 10240, "i": 4, "phases": {"access": 76.98727399110794}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 4, "phases": {"challenge": 26.43131883814931, "vp": 159.8444450646639, "access": 50.8725899271667}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 4, "phases": {"challenge": 31.664253678172827, "vp": 189.66047139838338, "write": 86.8345657363534}}
+{"op": "write", "mode": "public", "size": 102400, "i": 4, "phases": {"access": 57.49570392072201}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 4, "phases": {"challenge": 28.609411790966988, "vp": 164.99387007206678, "access": 52.416655234992504}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 4, "phases": {"challenge": 34.09842029213905, "vp": 194.1724019125104, "write": 92.50603895634413}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 4, "phases": {"access": 61.94185093045235}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 4, "phases": {"challenge": 25.52078105509281, "vp": 180.77621702104807, "access": 65.00185979530215}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 4, "phases": {"challenge": 39.594918955117464, "vp": 186.01152207702398, "write": 172.69074078649282}}
+{"op": "read", "mode": "public", "size": 1024, "i": 5, "phases": {"access": 48.26778033748269}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 5, "phases": {"challenge": 26.347624137997627, "vp": 175.01974571496248, "access": 85.7558622956276}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 5, "phases": {"challenge": 25.26086289435625, "vp": 181.52663484215736, "access": 73.26327497139573, "header_bytes": 2928, "release": 34.46756396442652}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 5, "phases": {"challenge": 29.636369086802006, "vp": 165.93048488721251, "access": 104.23388704657555, "header_bytes": 2928, "release": 45.45527417212725}}
+{"op": "read", "mode": "public", "size": 10240, "i": 5, "phases": {"access": 60.58543128892779}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 5, "phases": {"challenge": 32.06790192052722, "vp": 185.2327990345657, "access": 68.28532693907619}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 5, "phases": {"challenge": 31.467268709093332, "vp": 212.66224328428507, "access": 75.50006732344627, "header_bytes": 15216, "release": 34.21454411000013}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 5, "phases": {"challenge": 27.655266225337982, "vp": 184.65318623930216, "access": 74.96704393997788, "header_bytes": 15216, "release": 44.53905764967203}}
+{"op": "read", "mode": "public", "size": 102400, "i": 5, "phases": {"access": 57.24330013617873}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 5, "phases": {"challenge": 31.274122186005116, "vp": 199.97334806248546, "access": 63.74342367053032}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 5, "phases": {"challenge": 32.02440124005079, "vp": 168.58753003180027, "access": 74.48994927108288, "header_bytes": 138096, "release": 35.92691896483302}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 5, "phases": {"challenge": 30.022126156836748, "vp": 180.19300792366266, "access": 80.78360697254539, "header_bytes": 138096, "release": 46.389576978981495}}
+{"op": "write", "mode": "public", "size": 1024, "i": 5, "phases": {"access": 61.229800805449486}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 5, "phases": {"challenge": 29.372732620686293, "vp": 180.00764725729823, "access": 67.28958059102297}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 5, "phases": {"challenge": 41.07598960399628, "vp": 179.26793033257127, "write": 102.22775209695101}}
+{"op": "write", "mode": "public", "size": 10240, "i": 5, "phases": {"access": 61.07268715277314}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 5, "phases": {"challenge": 28.023045044392347, "vp": 168.36852673441172, "access": 63.70017025619745}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 5, "phases": {"challenge": 41.48732731118798, "vp": 187.96446919441223, "write": 101.19130602106452}}
+{"op": "write", "mode": "public", "size": 102400, "i": 5, "phases": {"access": 82.36543089151382}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 5, "phases": {"challenge": 52.43336595594883, "vp": 176.7278420738876, "access": 54.516675882041454}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 5, "phases": {"challenge": 31.344085931777954, "vp": 188.04031517356634, "write": 97.3107828758657}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 5, "phases": {"access": 62.20243126153946}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 5, "phases": {"challenge": 25.63575003296137, "vp": 181.48649018257856, "access": 65.33199129626155}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 5, "phases": {"challenge": 25.625565089285374, "vp": 197.30823067948222, "write": 153.56701891869307}}
+{"op": "read", "mode": "public", "size": 1024, "i": 6, "phases": {"access": 59.86538389697671}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 6, "phases": {"challenge": 28.098416980355978, "vp": 178.25573775917292, "access": 61.304083094000816}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 6, "phases": {"challenge": 26.490884833037853, "vp": 174.17675396427512, "access": 69.21711005270481, "header_bytes": 2928, "release": 35.38527386263013}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 6, "phases": {"challenge": 32.22678415477276, "vp": 165.58147221803665, "access": 71.8287848867476, "header_bytes": 2928, "release": 46.400425024330616}}
+{"op": "read", "mode": "public", "size": 10240, "i": 6, "phases": {"access": 60.61532301828265}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 6, "phases": {"challenge": 29.65144906193018, "vp": 173.27089793980122, "access": 61.83031899854541}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 6, "phases": {"challenge": 26.148847304284573, "vp": 183.35058074444532, "access": 69.91253513842821, "header_bytes": 15216, "release": 33.29917509108782}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 6, "phases": {"challenge": 32.317844685167074, "vp": 159.33449938893318, "access": 76.2778902426362, "header_bytes": 15216, "release": 43.15027501434088}}
+{"op": "read", "mode": "public", "size": 102400, "i": 6, "phases": {"access": 97.39850973710418}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 6, "phases": {"challenge": 29.369027353823185, "vp": 164.1164026223123, "access": 63.96766984835267}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 6, "phases": {"challenge": 31.508632004261017, "vp": 177.2052589803934, "access": 75.25909226387739, "header_bytes": 138096, "release": 40.53418803960085}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 6, "phases": {"challenge": 32.07004256546497, "vp": 181.42896378412843, "access": 83.25968915596604, "header_bytes": 138096, "release": 48.979694955050945}}
+{"op": "write", "mode": "public", "size": 1024, "i": 6, "phases": {"access": 60.22897316142917}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 6, "phases": {"challenge": 28.372938744723797, "vp": 192.2876532189548, "access": 50.60235597193241}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 6, "phases": {"challenge": 31.072976998984814, "vp": 189.08868124708533, "write": 94.74005736410618}}
+{"op": "write", "mode": "public", "size": 10240, "i": 6, "phases": {"access": 54.385523311793804}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 6, "phases": {"challenge": 24.390163365751505, "vp": 171.18309997022152, "access": 50.1123727299273}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 6, "phases": {"challenge": 36.279800813645124, "vp": 161.6797079332173, "write": 87.73453906178474}}
+{"op": "write", "mode": "public", "size": 102400, "i": 6, "phases": {"access": 50.66786613315344}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 6, "phases": {"challenge": 25.064510758966208, "vp": 208.5863701067865, "access": 51.33518576622009}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 6, "phases": {"challenge": 31.78435517475009, "vp": 183.19676397368312, "write": 100.78922333195806}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 6, "phases": {"access": 53.58501709997654}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 6, "phases": {"challenge": 28.652760200202465, "vp": 197.5439670495689, "access": 57.406899984925985}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 6, "phases": {"challenge": 32.03240176662803, "vp": 184.08159399405122, "write": 158.9435487985611}}
+{"op": "read", "mode": "public", "size": 1024, "i": 7, "phases": {"access": 51.91321996971965}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 7, "phases": {"challenge": 29.59810895845294, "vp": 181.17738282307982, "access": 65.13140397146344}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 7, "phases": {"challenge": 25.05512023344636, "vp": 200.08712401613593, "access": 76.62433385848999, "header_bytes": 2928, "release": 37.516184616833925}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 7, "phases": {"challenge": 28.21757085621357, "vp": 199.74222173914313, "access": 69.75235790014267, "header_bytes": 2928, "release": 44.33551803231239}}
+{"op": "read", "mode": "public", "size": 10240, "i": 7, "phases": {"access": 58.41639917343855}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 7, "phases": {"challenge": 33.61003194004297, "vp": 186.14323530346155, "access": 65.37171732634306}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 7, "phases": {"challenge": 27.390667237341404, "vp": 194.27547184750438, "access": 70.64024824649096, "header_bytes": 15216, "release": 39.650758262723684}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 7, "phases": {"challenge": 27.743443846702576, "vp": 167.99809737131, "access": 71.60762790590525, "header_bytes": 15216, "release": 44.551372062414885}}
+{"op": "read", "mode": "public", "size": 102400, "i": 7, "phases": {"access": 78.26129859313369}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 7, "phases": {"challenge": 36.27273393794894, "vp": 187.89662513881922, "access": 78.91823397949338}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 7, "phases": {"challenge": 28.099716175347567, "vp": 170.20256770774722, "access": 77.60735880583525, "header_bytes": 138096, "release": 43.129608035087585}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 7, "phases": {"challenge": 31.78425319492817, "vp": 183.35402198135853, "access": 82.36842276528478, "header_bytes": 138096, "release": 51.05321668088436}}
+{"op": "write", "mode": "public", "size": 1024, "i": 7, "phases": {"access": 59.18025691062212}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 7, "phases": {"challenge": 28.01650995388627, "vp": 196.5926019474864, "access": 65.1396419852972}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 7, "phases": {"challenge": 30.56432493031025, "vp": 197.45528884232044, "write": 89.30700272321701}}
+{"op": "write", "mode": "public", "size": 10240, "i": 7, "phases": {"access": 55.67830614745617}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 7, "phases": {"challenge": 25.224477984011173, "vp": 200.55996207520366, "access": 48.759975004941225}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 7, "phases": {"challenge": 29.581145849078894, "vp": 182.15170595794916, "write": 97.03741176053882}}
+{"op": "write", "mode": "public", "size": 102400, "i": 7, "phases": {"access": 51.0432799346745}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 7, "phases": {"challenge": 30.009090900421143, "vp": 206.1989950016141, "access": 48.323482275009155}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 7, "phases": {"challenge": 28.829816728830338, "vp": 181.29929713904858, "write": 98.01210835576057}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 7, "phases": {"access": 55.299625266343355}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 7, "phases": {"challenge": 24.69340991228819, "vp": 189.9314601905644, "access": 55.41178956627846}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 7, "phases": {"challenge": 28.921894263476133, "vp": 206.7821347154677, "write": 150.65729105845094}}
+{"op": "read", "mode": "public", "size": 1024, "i": 8, "phases": {"access": 50.72568217292428}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 8, "phases": {"challenge": 31.623761169612408, "vp": 202.86492723971605, "access": 65.75615797191858}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 8, "phases": {"challenge": 35.584092140197754, "vp": 178.94291505217552, "access": 69.6366592310369, "header_bytes": 2928, "release": 36.01646330207586}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 8, "phases": {"challenge": 34.50132068246603, "vp": 191.3292659446597, "access": 79.10575205460191, "header_bytes": 2928, "release": 46.39053391292691}}
+{"op": "read", "mode": "public", "size": 10240, "i": 8, "phases": {"access": 61.13209901377559}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 8, "phases": {"challenge": 28.815217781811953, "vp": 203.8520690985024, "access": 65.86854113265872}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 8, "phases": {"challenge": 32.71990409120917, "vp": 185.10211165994406, "access": 79.40351497381926, "header_bytes": 15216, "release": 35.707828123122454}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 8, "phases": {"challenge": 31.495739240199327, "vp": 195.86382387205958, "access": 80.67384222522378, "header_bytes": 15216, "release": 42.23146429285407}}
+{"op": "read", "mode": "public", "size": 102400, "i": 8, "phases": {"access": 64.82889782637358}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 8, "phases": {"challenge": 26.957630179822445, "vp": 197.04880099743605, "access": 61.26861181110144}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 8, "phases": {"challenge": 29.84038321301341, "vp": 193.7668970786035, "access": 81.46860403940082, "header_bytes": 138096, "release": 40.47404043376446}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 8, "phases": {"challenge": 29.13736831396818, "vp": 165.0526486337185, "access": 75.52388403564692, "header_bytes": 138096, "release": 45.15764582902193}}
+{"op": "write", "mode": "public", "size": 1024, "i": 8, "phases": {"access": 54.97510777786374}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 8, "phases": {"challenge": 30.566688161343336, "vp": 192.28540314361453, "access": 46.59956693649292}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 8, "phases": {"challenge": 26.218621991574764, "vp": 194.12635592743754, "write": 83.98588607087731}}
+{"op": "write", "mode": "public", "size": 10240, "i": 8, "phases": {"access": 49.72342308610678}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 8, "phases": {"challenge": 24.026946164667606, "vp": 197.97851191833615, "access": 47.832016833126545}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 8, "phases": {"challenge": 30.567555222660303, "vp": 178.17223211750388, "write": 86.75206732004881}}
+{"op": "write", "mode": "public", "size": 102400, "i": 8, "phases": {"access": 48.040919937193394}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 8, "phases": {"challenge": 27.78140129521489, "vp": 169.12345308810472, "access": 46.06330720707774}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 8, "phases": {"challenge": 28.42787280678749, "vp": 190.1322640478611, "write": 94.02241697534919}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 8, "phases": {"access": 57.67485871911049}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 8, "phases": {"challenge": 29.365113005042076, "vp": 205.57714300230145, "access": 56.848783046007156}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 8, "phases": {"challenge": 29.12152325734496, "vp": 190.50303380936384, "write": 155.58410296216607}}
+{"op": "read", "mode": "public", "size": 1024, "i": 9, "phases": {"access": 65.09125232696533}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 9, "phases": {"challenge": 35.84700310602784, "vp": 173.7194750458002, "access": 65.3563248924911}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 9, "phases": {"challenge": 26.35361533612013, "vp": 183.1673695705831, "access": 73.08077905327082, "header_bytes": 2928, "release": 36.34863579645753}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 9, "phases": {"challenge": 40.373433381319046, "vp": 192.72923283278942, "access": 63.68255615234375, "header_bytes": 2928, "release": 45.849012676626444}}
+{"op": "read", "mode": "public", "size": 10240, "i": 9, "phases": {"access": 64.05974505469203}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 9, "phases": {"challenge": 27.995202224701643, "vp": 219.8007949627936, "access": 63.29408707097173}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 9, "phases": {"challenge": 26.84041392058134, "vp": 190.77102513983846, "access": 74.0092652849853, "header_bytes": 15216, "release": 45.02583388239145}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 9, "phases": {"challenge": 32.77195617556572, "vp": 182.3016731068492, "access": 88.9761745929718, "header_bytes": 15216, "release": 46.30756191909313}}
+{"op": "read", "mode": "public", "size": 102400, "i": 9, "phases": {"access": 62.860064674168825}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 9, "phases": {"challenge": 28.665429912507534, "vp": 197.20845902338624, "access": 59.852913953363895}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 9, "phases": {"challenge": 32.739680260419846, "vp": 185.29829708859324, "access": 79.32241726666689, "header_bytes": 138096, "release": 43.78487356007099}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 9, "phases": {"challenge": 31.94821299985051, "vp": 202.84291915595531, "access": 77.8925409540534, "header_bytes": 138096, "release": 44.62855402380228}}
+{"op": "write", "mode": "public", "size": 1024, "i": 9, "phases": {"access": 64.27068309858441}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 9, "phases": {"challenge": 30.780532397329807, "vp": 191.6691968217492, "access": 53.15061891451478}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 9, "phases": {"challenge": 33.07793568819761, "vp": 193.72129393741488, "write": 94.98766716569662}}
+{"op": "write", "mode": "public", "size": 10240, "i": 9, "phases": {"access": 69.49589401483536}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 9, "phases": {"challenge": 36.57205728814006, "vp": 210.30765818431973, "access": 51.801335997879505}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 9, "phases": {"challenge": 29.439826030284166, "vp": 186.6738311946392, "write": 98.63692987710238}}
+{"op": "write", "mode": "public", "size": 102400, "i": 9, "phases": {"access": 62.129223719239235}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 9, "phases": {"challenge": 28.984627220779657, "vp": 230.07823014631867, "access": 49.932447262108326}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 9, "phases": {"challenge": 28.95113918930292, "vp": 203.14227091148496, "write": 125.69938087835908}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 9, "phases": {"access": 60.16104808077216}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 9, "phases": {"challenge": 30.610898975282907, "vp": 192.385611589998, "access": 51.181507762521505}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 9, "phases": {"challenge": 28.55586213991046, "vp": 222.55612770095468, "write": 198.7271043471992}}
+{"op": "read", "mode": "public", "size": 1024, "i": 10, "phases": {"access": 50.34703062847257}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 10, "phases": {"challenge": 27.379324194043875, "vp": 193.04959662258625, "access": 69.66463383287191}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 10, "phases": {"challenge": 27.737829834222794, "vp": 182.77666298672557, "access": 76.70419290661812, "header_bytes": 2928, "release": 37.14938694611192}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 10, "phases": {"challenge": 30.48494504764676, "vp": 165.48415599390864, "access": 66.50651060044765, "header_bytes": 2928, "release": 43.352297972887754}}
+{"op": "read", "mode": "public", "size": 10240, "i": 10, "phases": {"access": 58.646400924772024}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 10, "phases": {"challenge": 28.139306232333183, "vp": 190.87057001888752, "access": 55.85039500147104}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 10, "phases": {"challenge": 26.72917302697897, "vp": 167.208569124341, "access": 74.20272892341018, "header_bytes": 15216, "release": 42.07191476598382}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 10, "phases": {"challenge": 27.598575688898563, "vp": 178.17379720509052, "access": 77.9082402586937, "header_bytes": 15216, "release": 37.854956928640604}}
+{"op": "read", "mode": "public", "size": 102400, "i": 10, "phases": {"access": 55.73041597381234}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 10, "phases": {"challenge": 27.758709155023098, "vp": 173.4910011291504, "access": 64.02209820225835}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 10, "phases": {"challenge": 28.430812992155552, "vp": 211.52587421238422, "access": 75.07798913866282, "header_bytes": 138096, "release": 36.79771302267909}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 10, "phases": {"challenge": 26.995499152690172, "vp": 187.5917469151318, "access": 81.87184203416109, "header_bytes": 138096, "release": 44.34040701016784}}
+{"op": "write", "mode": "public", "size": 1024, "i": 10, "phases": {"access": 63.404768239706755}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 10, "phases": {"challenge": 28.499803971499205, "vp": 188.09668999165297, "access": 51.42931314185262}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 10, "phases": {"challenge": 34.11906585097313, "vp": 188.92701482400298, "write": 106.61452636122704}}
+{"op": "write", "mode": "public", "size": 10240, "i": 10, "phases": {"access": 57.02207190915942}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 10, "phases": {"challenge": 29.959886334836483, "vp": 172.8686047717929, "access": 49.3603739887476}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 10, "phases": {"challenge": 30.126003082841635, "vp": 197.65750505030155, "write": 102.58384700864553}}
+{"op": "write", "mode": "public", "size": 102400, "i": 10, "phases": {"access": 60.60077156871557}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 10, "phases": {"challenge": 26.22136240825057, "vp": 184.66060794889927, "access": 51.30102206021547}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 10, "phases": {"challenge": 32.99503121525049, "vp": 184.45893190801144, "write": 114.39733672887087}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 10, "phases": {"access": 52.758381236344576}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 10, "phases": {"challenge": 28.82192423567176, "vp": 186.75977503880858, "access": 54.28599612787366}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 10, "phases": {"challenge": 29.72523123025894, "vp": 200.37147589027882, "write": 165.7992759719491}}
+{"op": "read", "mode": "public", "size": 1024, "i": 11, "phases": {"access": 84.4048629514873}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 11, "phases": {"challenge": 62.933549750596285, "vp": 235.5690118856728, "access": 61.995710246264935}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 11, "phases": {"challenge": 29.507159255445004, "vp": 197.10857421159744, "access": 90.03332490101457, "header_bytes": 2928, "release": 36.48748714476824}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 11, "phases": {"challenge": 26.950770989060402, "vp": 198.55322176590562, "access": 75.5558181554079, "header_bytes": 2928, "release": 38.55485189706087}}
+{"op": "read", "mode": "public", "size": 10240, "i": 11, "phases": {"access": 77.00544223189354}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 11, "phases": {"challenge": 33.144774846732616, "vp": 218.68814108893275, "access": 89.51117610558867}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 11, "phases": {"challenge": 26.516609359532595, "vp": 182.4881020002067, "access": 107.80716128647327, "header_bytes": 15216, "release": 35.344816744327545}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 11, "phases": {"challenge": 41.745136957615614, "vp": 203.76875717192888, "access": 86.08109597116709, "header_bytes": 15216, "release": 44.67182885855436}}
+{"op": "read", "mode": "public", "size": 102400, "i": 11, "phases": {"access": 60.36317069083452}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 11, "phases": {"challenge": 26.597013231366873, "vp": 168.63948199898005, "access": 80.41939791291952}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 11, "phases": {"challenge": 26.876284275203943, "vp": 203.40736210346222, "access": 86.08595794066787, "header_bytes": 138096, "release": 44.45380298420787}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 11, "phases": {"challenge": 29.294165316969156, "vp": 184.96633833274245, "access": 80.06243593990803, "header_bytes": 138096, "release": 49.12279825657606}}
+{"op": "write", "mode": "public", "size": 1024, "i": 11, "phases": {"access": 55.45555893331766}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 11, "phases": {"challenge": 30.86432022973895, "vp": 180.739251896739, "access": 49.162193201482296}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 11, "phases": {"challenge": 32.17219701036811, "vp": 194.57180891186, "write": 86.10374294221401}}
+{"op": "write", "mode": "public", "size": 10240, "i": 11, "phases": {"access": 57.645668275654316}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 11, "phases": {"challenge": 25.769404135644436, "vp": 184.91194676607847, "access": 48.48154075443745}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 11, "phases": {"challenge": 30.220576096326113, "vp": 193.80414299666882, "write": 105.94957275316119}}
+{"op": "write", "mode": "public", "size": 102400, "i": 11, "phases": {"access": 48.27783117070794}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 11, "phases": {"challenge": 25.864135939627886, "vp": 226.54135432094336, "access": 58.406091295182705}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 11, "phases": {"challenge": 29.554461129009724, "vp": 218.25897973030806, "write": 105.32592982053757}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 11, "phases": {"access": 54.62879594415426}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 11, "phases": {"challenge": 26.218728628009558, "vp": 185.93379016965628, "access": 55.07999425753951}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 11, "phases": {"challenge": 32.127467915415764, "vp": 188.66446800529957, "write": 168.3820579200983}}
+{"op": "read", "mode": "public", "size": 1024, "i": 12, "phases": {"access": 45.06312403827906}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 12, "phases": {"challenge": 24.037922266870737, "vp": 213.1516272202134, "access": 61.88532570376992}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 12, "phases": {"challenge": 25.079098995774984, "vp": 195.48009475693107, "access": 69.24880482256413, "header_bytes": 2928, "release": 31.155479606240988}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 12, "phases": {"challenge": 35.112792160362005, "vp": 190.34509593620896, "access": 68.33457108587027, "header_bytes": 2928, "release": 41.18919279426336}}
+{"op": "read", "mode": "public", "size": 10240, "i": 12, "phases": {"access": 59.603242203593254}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 12, "phases": {"challenge": 28.87149713933468, "vp": 166.9102399609983, "access": 56.940254755318165}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 12, "phases": {"challenge": 22.15174213051796, "vp": 182.70883616060019, "access": 78.30973388627172, "header_bytes": 15216, "release": 33.87114917859435}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 12, "phases": {"challenge": 26.79311903193593, "vp": 186.14910915493965, "access": 70.27058489620686, "header_bytes": 15216, "release": 46.19519924744964}}
+{"op": "read", "mode": "public", "size": 102400, "i": 12, "phases": {"access": 60.99109025672078}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 12, "phases": {"challenge": 30.841536819934845, "vp": 188.11739701777697, "access": 61.96608208119869}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 12, "phases": {"challenge": 27.448778972029686, "vp": 191.0321288742125, "access": 77.68909493461251, "header_bytes": 138096, "release": 35.41623381897807}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 12, "phases": {"challenge": 34.222444985061884, "vp": 167.31850104406476, "access": 76.75362098962069, "header_bytes": 138096, "release": 43.85272599756718}}
+{"op": "write", "mode": "public", "size": 1024, "i": 12, "phases": {"access": 58.3761828020215}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 12, "phases": {"challenge": 28.805125039070845, "vp": 183.04926296696067, "access": 66.53578905388713}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 12, "phases": {"challenge": 33.244502265006304, "vp": 179.55493787303567, "write": 101.11255804076791}}
+{"op": "write", "mode": "public", "size": 10240, "i": 12, "phases": {"access": 59.004634618759155}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 12, "phases": {"challenge": 29.249842278659344, "vp": 176.64201790466905, "access": 53.08096902444959}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 12, "phases": {"challenge": 28.384189121425152, "vp": 167.13307378813624, "write": 94.5487511344254}}
+{"op": "write", "mode": "public", "size": 102400, "i": 12, "phases": {"access": 48.64792013540864}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 12, "phases": {"challenge": 22.992886137217283, "vp": 165.8263560384512, "access": 50.02939701080322}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 12, "phases": {"challenge": 28.660436160862446, "vp": 188.64498799666762, "write": 99.30048696696758}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 12, "phases": {"access": 56.54185218736529}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 12, "phases": {"challenge": 30.874988064169884, "vp": 209.74512165412307, "access": 60.45252177864313}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 12, "phases": {"challenge": 29.435690958052874, "vp": 194.18623391538858, "write": 152.55639515817165}}
+{"op": "read", "mode": "public", "size": 1024, "i": 13, "phases": {"access": 43.35855832323432}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 13, "phases": {"challenge": 27.96547906473279, "vp": 197.57598685100675, "access": 58.82941884920001}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 13, "phases": {"challenge": 23.457803763449192, "vp": 184.9949867464602, "access": 69.03518177568913, "header_bytes": 2928, "release": 33.155994955450296}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 13, "phases": {"challenge": 27.55774836987257, "vp": 185.0009821355343, "access": 72.47642520815134, "header_bytes": 2928, "release": 40.46050878241658}}
+{"op": "read", "mode": "public", "size": 10240, "i": 13, "phases": {"access": 54.800264071673155}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 13, "phases": {"challenge": 27.030753903090954, "vp": 177.08624992519617, "access": 69.37772780656815}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 13, "phases": {"challenge": 23.262582253664732, "vp": 196.49094296619296, "access": 70.92356216162443, "header_bytes": 15216, "release": 34.08187022432685}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 13, "phases": {"challenge": 28.668520040810108, "vp": 171.73004616051912, "access": 65.55492710322142, "header_bytes": 15216, "release": 39.65931199491024}}
+{"op": "read", "mode": "public", "size": 102400, "i": 13, "phases": {"access": 57.33743915334344}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 13, "phases": {"challenge": 26.856807991862297, "vp": 205.02953696995974, "access": 58.91061807051301}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 13, "phases": {"challenge": 24.122499860823154, "vp": 194.59142768755555, "access": 72.52315478399396, "header_bytes": 138096, "release": 34.89779029041529}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 13, "phases": {"challenge": 31.225509010255337, "vp": 182.0907248184085, "access": 77.35011400654912, "header_bytes": 138096, "release": 51.34205287322402}}
+{"op": "write", "mode": "public", "size": 1024, "i": 13, "phases": {"access": 58.386096730828285}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 13, "phases": {"challenge": 22.951541002839804, "vp": 169.14935130625963, "access": 55.316617246717215}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 13, "phases": {"challenge": 33.1105669029057, "vp": 187.1308209374547, "write": 88.62216677516699}}
+{"op": "write", "mode": "public", "size": 10240, "i": 13, "phases": {"access": 54.44504972547293}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 13, "phases": {"challenge": 31.606311909854412, "vp": 195.04771986976266, "access": 50.660785753279924}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 13, "phases": {"challenge": 38.83447404950857, "vp": 205.0936659798026, "write": 88.80185941234231}}
+{"op": "write", "mode": "public", "size": 102400, "i": 13, "phases": {"access": 51.167833153158426}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 13, "phases": {"challenge": 29.52189603820443, "vp": 187.40660278126597, "access": 67.39164376631379}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 13, "phases": {"challenge": 44.04380824416876, "vp": 183.21619788184762, "write": 98.96464413031936}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 13, "phases": {"access": 51.14023294299841}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 13, "phases": {"challenge": 34.036207012832165, "vp": 177.18159733340144, "access": 52.20699496567249}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 13, "phases": {"challenge": 29.204450082033873, "vp": 186.384460888803, "write": 164.99303886666894}}
+{"op": "read", "mode": "public", "size": 1024, "i": 14, "phases": {"access": 48.887351993471384}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 14, "phases": {"challenge": 28.13316509127617, "vp": 178.96918207406998, "access": 58.72349813580513}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 14, "phases": {"challenge": 25.588180869817734, "vp": 188.32517880946398, "access": 67.89111206308007, "header_bytes": 2928, "release": 32.3379160836339}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 14, "phases": {"challenge": 28.1003899872303, "vp": 179.91872411221266, "access": 71.93358801305294, "header_bytes": 2928, "release": 44.892612379044294}}
+{"op": "read", "mode": "public", "size": 10240, "i": 14, "phases": {"access": 53.977816831320524}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 14, "phases": {"challenge": 29.81581399217248, "vp": 199.82097810134292, "access": 56.53035081923008}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 14, "phases": {"challenge": 23.445136845111847, "vp": 198.12614005059004, "access": 72.40894483402371, "header_bytes": 15216, "release": 33.13386533409357}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 14, "phases": {"challenge": 28.11133721843362, "vp": 181.76101380959153, "access": 65.28036808595061, "header_bytes": 15216, "release": 43.72318275272846}}
+{"op": "read", "mode": "public", "size": 102400, "i": 14, "phases": {"access": 60.03720639273524}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 14, "phases": {"challenge": 35.99858516827226, "vp": 191.44375203177333, "access": 56.9707783870399}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 14, "phases": {"challenge": 31.129798386245966, "vp": 184.3512230552733, "access": 73.65520717576146, "header_bytes": 138096, "release": 36.83418408036232}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 14, "phases": {"challenge": 30.15378024429083, "vp": 188.43050207942724, "access": 76.73615403473377, "header_bytes": 138096, "release": 43.20709779858589}}
+{"op": "write", "mode": "public", "size": 1024, "i": 14, "phases": {"access": 57.80375609174371}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 14, "phases": {"challenge": 32.98003599047661, "vp": 178.2323638908565, "access": 49.28532289341092}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 14, "phases": {"challenge": 36.419961135834455, "vp": 179.59055863320827, "write": 92.8997821174562}}
+{"op": "write", "mode": "public", "size": 10240, "i": 14, "phases": {"access": 76.66440913453698}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 14, "phases": {"challenge": 46.718503814190626, "vp": 175.0792763195932, "access": 67.093251273036}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 14, "phases": {"challenge": 29.38578464090824, "vp": 191.46822998300195, "write": 91.91551432013512}}
+{"op": "write", "mode": "public", "size": 102400, "i": 14, "phases": {"access": 50.31090509146452}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 14, "phases": {"challenge": 25.872807018458843, "vp": 195.9010111168027, "access": 53.750388789922}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 14, "phases": {"challenge": 28.977878391742706, "vp": 182.79378302395344, "write": 94.7575569152832}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 14, "phases": {"access": 54.93903299793601}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 14, "phases": {"challenge": 24.405707139521837, "vp": 184.1250821016729, "access": 53.7325912155211}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 14, "phases": {"challenge": 25.208271108567715, "vp": 198.06864578276873, "write": 152.06256182864308}}
+{"op": "read", "mode": "public", "size": 1024, "i": 15, "phases": {"access": 51.21144372969866}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 15, "phases": {"challenge": 24.02866305783391, "vp": 198.1068830937147, "access": 58.446594048291445}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 15, "phases": {"challenge": 24.903382640331984, "vp": 177.74576740339398, "access": 65.23189414292574, "header_bytes": 2928, "release": 38.68412273004651}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 15, "phases": {"challenge": 23.700387682765722, "vp": 179.99456310644746, "access": 65.01328013837337, "header_bytes": 2928, "release": 39.261313155293465}}
+{"op": "read", "mode": "public", "size": 10240, "i": 15, "phases": {"access": 58.97438805550337}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 15, "phases": {"challenge": 22.857322357594967, "vp": 188.59837483614683, "access": 61.117660254240036}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 15, "phases": {"challenge": 24.818074889481068, "vp": 200.8674661628902, "access": 73.59022600576282, "header_bytes": 15216, "release": 36.02438420057297}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 15, "phases": {"challenge": 29.209300875663757, "vp": 191.72238279134035, "access": 70.4095158725977, "header_bytes": 15216, "release": 46.729839872568846}}
+{"op": "read", "mode": "public", "size": 102400, "i": 15, "phases": {"access": 61.87752867117524}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 15, "phases": {"challenge": 27.446939144283533, "vp": 190.40685379877687, "access": 57.024747133255005}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 15, "phases": {"challenge": 23.85148359462619, "vp": 179.45317272096872, "access": 71.08328677713871, "header_bytes": 138096, "release": 36.92862298339605}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 15, "phases": {"challenge": 42.64425719156861, "vp": 204.20998707413673, "access": 73.6497100442648, "header_bytes": 138096, "release": 46.67063197121024}}
+{"op": "write", "mode": "public", "size": 1024, "i": 15, "phases": {"access": 55.84930535405874}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 15, "phases": {"challenge": 28.416660148650408, "vp": 197.33108719810843, "access": 48.469522036612034}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 15, "phases": {"challenge": 29.125422704964876, "vp": 197.05791166052222, "write": 96.21363272890449}}
+{"op": "write", "mode": "public", "size": 10240, "i": 15, "phases": {"access": 57.82497674226761}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 15, "phases": {"challenge": 24.16617376729846, "vp": 218.34424789994955, "access": 55.434409994632006}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 15, "phases": {"challenge": 30.44193098321557, "vp": 181.32045213133097, "write": 90.97292367368937}}
+{"op": "write", "mode": "public", "size": 102400, "i": 15, "phases": {"access": 47.03722568228841}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 15, "phases": {"challenge": 25.92627191916108, "vp": 193.75786883756518, "access": 50.83050625398755}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 15, "phases": {"challenge": 30.750881880521774, "vp": 182.78759205713868, "write": 98.18267403170466}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 15, "phases": {"access": 56.11166590824723}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 15, "phases": {"challenge": 29.740335885435343, "vp": 187.6988778822124, "access": 69.12824185565114}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 15, "phases": {"challenge": 33.613584004342556, "vp": 190.40894508361816, "write": 156.9293811917305}}
+{"op": "read", "mode": "public", "size": 1024, "i": 16, "phases": {"access": 49.787143245339394}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 16, "phases": {"challenge": 28.751131147146225, "vp": 202.34475610777736, "access": 58.12298506498337}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 16, "phases": {"challenge": 23.471394553780556, "vp": 189.85585030168295, "access": 65.1370701380074, "header_bytes": 2928, "release": 31.70599928125739}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 16, "phases": {"challenge": 27.656816877424717, "vp": 206.481768283993, "access": 67.51945009455085, "header_bytes": 2928, "release": 38.43458602204919}}
+{"op": "read", "mode": "public", "size": 10240, "i": 16, "phases": {"access": 58.507004752755165}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 16, "phases": {"challenge": 28.377569280564785, "vp": 198.33784876391292, "access": 65.14876894652843}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 16, "phases": {"challenge": 34.66446604579687, "vp": 196.8384557403624, "access": 78.16141378134489, "header_bytes": 15216, "release": 35.21981183439493}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 16, "phases": {"challenge": 27.948047965765, "vp": 176.11633613705635, "access": 74.4354440830648, "header_bytes": 15216, "release": 50.805150996893644}}
+{"op": "read", "mode": "public", "size": 102400, "i": 16, "phases": {"access": 55.60646392405033}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 16, "phases": {"challenge": 26.834505144506693, "vp": 187.89077689871192, "access": 56.90411198884249}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 16, "phases": {"challenge": 28.105328790843487, "vp": 183.31218138337135, "access": 92.99785876646638, "header_bytes": 138096, "release": 37.466797046363354}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 16, "phases": {"challenge": 30.40807694196701, "vp": 194.32145031169057, "access": 72.43758300319314, "header_bytes": 138096, "release": 48.69510419666767}}
+{"op": "write", "mode": "public", "size": 1024, "i": 16, "phases": {"access": 56.26676883548498}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 16, "phases": {"challenge": 32.94471092522144, "vp": 201.0218007490039, "access": 50.92074442654848}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 16, "phases": {"challenge": 30.011655762791634, "vp": 200.40073478594422, "write": 94.0846181474626}}
+{"op": "write", "mode": "public", "size": 10240, "i": 16, "phases": {"access": 51.93863995373249}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 16, "phases": {"challenge": 26.317848823964596, "vp": 205.56969521567225, "access": 55.43919140473008}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 16, "phases": {"challenge": 29.59008887410164, "vp": 173.23482502251863, "write": 96.07390407472849}}
+{"op": "write", "mode": "public", "size": 102400, "i": 16, "phases": {"access": 51.945401821285486}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 16, "phases": {"challenge": 30.687253922224045, "vp": 197.80007377266884, "access": 49.3999607861042}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 16, "phases": {"challenge": 27.496681082993746, "vp": 200.16981288790703, "write": 96.9592621549964}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 16, "phases": {"access": 62.535288743674755}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 16, "phases": {"challenge": 32.13504608720541, "vp": 196.65332697331905, "access": 50.467933062464}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 16, "phases": {"challenge": 29.79216491803527, "vp": 198.1761446222663, "write": 152.6994789019227}}
+{"op": "read", "mode": "public", "size": 1024, "i": 17, "phases": {"access": 63.22691682726145}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 17, "phases": {"challenge": 33.700261265039444, "vp": 216.06600796803832, "access": 57.80487321317196}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 17, "phases": {"challenge": 23.44391355291009, "vp": 195.66793739795685, "access": 89.88649770617485, "header_bytes": 2928, "release": 39.58840295672417}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 17, "phases": {"challenge": 26.626663748174906, "vp": 200.13270201161504, "access": 70.91065496206284, "header_bytes": 2928, "release": 42.342166882008314}}
+{"op": "read", "mode": "public", "size": 10240, "i": 17, "phases": {"access": 59.67269418761134}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 17, "phases": {"challenge": 28.434472158551216, "vp": 191.57414603978395, "access": 59.54564781859517}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 17, "phases": {"challenge": 29.06932309269905, "vp": 193.81216308102012, "access": 64.06776141375303, "header_bytes": 15216, "release": 28.75983715057373}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 17, "phases": {"challenge": 24.222618900239468, "vp": 201.83403510600328, "access": 66.46999018266797, "header_bytes": 15216, "release": 41.169555857777596}}
+{"op": "read", "mode": "public", "size": 102400, "i": 17, "phases": {"access": 59.89378597587347}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 17, "phases": {"challenge": 27.37189270555973, "vp": 200.1336682587862, "access": 60.75953459367156}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 17, "phases": {"challenge": 27.77369786053896, "vp": 195.00844599679112, "access": 71.64621306583285, "header_bytes": 138096, "release": 40.89310206472874}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 17, "phases": {"challenge": 24.330317974090576, "vp": 203.52851366624236, "access": 73.83703580126166, "header_bytes": 138096, "release": 41.03034734725952}}
+{"op": "write", "mode": "public", "size": 1024, "i": 17, "phases": {"access": 76.02859381586313}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 17, "phases": {"challenge": 29.914932791143656, "vp": 198.39275581762195, "access": 56.87880702316761}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 17, "phases": {"challenge": 28.70017196983099, "vp": 172.76693880558014, "write": 85.15819208696485}}
+{"op": "write", "mode": "public", "size": 10240, "i": 17, "phases": {"access": 56.821750942617655}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 17, "phases": {"challenge": 26.265606749802828, "vp": 188.82341915741563, "access": 47.807502560317516}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 17, "phases": {"challenge": 32.5260111130774, "vp": 189.0020309947431, "write": 90.41764633730054}}
+{"op": "write", "mode": "public", "size": 102400, "i": 17, "phases": {"access": 53.1859640032053}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 17, "phases": {"challenge": 28.086563106626272, "vp": 184.1150908730924, "access": 49.908832646906376}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 17, "phases": {"challenge": 27.21246564760804, "vp": 183.71771927922964, "write": 94.46177026256919}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 17, "phases": {"access": 62.46327189728618}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 17, "phases": {"challenge": 26.47804096341133, "vp": 193.95103165879846, "access": 58.102298993617296}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 17, "phases": {"challenge": 26.36252110823989, "vp": 181.17087893188, "write": 160.4402009397745}}
+{"op": "read", "mode": "public", "size": 1024, "i": 18, "phases": {"access": 45.91322224587202}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 18, "phases": {"challenge": 22.991349920630455, "vp": 190.3308890759945, "access": 60.91829901561141}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 18, "phases": {"challenge": 25.661915075033903, "vp": 187.8251750022173, "access": 88.21390476077795, "header_bytes": 2928, "release": 31.815791968256235}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 18, "phases": {"challenge": 25.99164890125394, "vp": 175.2658737823367, "access": 76.45171880722046, "header_bytes": 2928, "release": 46.19957273826003}}
+{"op": "read", "mode": "public", "size": 10240, "i": 18, "phases": {"access": 52.067544776946306}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 18, "phases": {"challenge": 29.02598585933447, "vp": 224.84418097883463, "access": 59.963992331176996}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 18, "phases": {"challenge": 23.802772164344788, "vp": 197.51091115176678, "access": 66.97370577603579, "header_bytes": 15216, "release": 32.54165593534708}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 18, "phases": {"challenge": 27.442033868283033, "vp": 199.8667879961431, "access": 69.67576080933213, "header_bytes": 15216, "release": 39.69153901562095}}
+{"op": "read", "mode": "public", "size": 102400, "i": 18, "phases": {"access": 65.07174670696259}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 18, "phases": {"challenge": 29.719023033976555, "vp": 186.3729963079095, "access": 59.43370098248124}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 18, "phases": {"challenge": 22.34200481325388, "vp": 209.163264837116, "access": 77.60093221440911, "header_bytes": 138096, "release": 43.85724803432822}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 18, "phases": {"challenge": 33.11143908649683, "vp": 198.06095026433468, "access": 79.47294600307941, "header_bytes": 138096, "release": 53.19396313279867}}
+{"op": "write", "mode": "public", "size": 1024, "i": 18, "phases": {"access": 67.07881996408105}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 18, "phases": {"challenge": 30.780300963670015, "vp": 210.76378505676985, "access": 49.39889907836914}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 18, "phases": {"challenge": 28.01662217825651, "vp": 190.78061496838927, "write": 98.18693995475769}}
+{"op": "write", "mode": "public", "size": 10240, "i": 18, "phases": {"access": 57.57140414789319}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 18, "phases": {"challenge": 27.120300102978945, "vp": 199.0219890139997, "access": 48.98263281211257}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 18, "phases": {"challenge": 28.114841785281897, "vp": 190.9544006921351, "write": 87.92875427752733}}
+{"op": "write", "mode": "public", "size": 102400, "i": 18, "phases": {"access": 52.716142032295465}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 18, "phases": {"challenge": 29.495742172002792, "vp": 188.28522181138396, "access": 46.99755692854524}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 18, "phases": {"challenge": 27.27581700310111, "vp": 190.94491191208363, "write": 100.14813812449574}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 18, "phases": {"access": 55.88187323883176}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 18, "phases": {"challenge": 24.442201014608145, "vp": 185.86728675290942, "access": 55.53401680663228}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 18, "phases": {"challenge": 30.371482018381357, "vp": 204.864002764225, "write": 147.22673408687115}}
+{"op": "read", "mode": "public", "size": 1024, "i": 19, "phases": {"access": 48.06716088205576}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 19, "phases": {"challenge": 30.210361815989017, "vp": 189.82592318207026, "access": 63.76716820523143}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 19, "phases": {"challenge": 27.45832083746791, "vp": 188.15021263435483, "access": 75.64736995846033, "header_bytes": 2928, "release": 32.85337518900633}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 19, "phases": {"challenge": 30.989627819508314, "vp": 195.0658312998712, "access": 66.71447306871414, "header_bytes": 2928, "release": 55.33258244395256}}
+{"op": "read", "mode": "public", "size": 10240, "i": 19, "phases": {"access": 59.62692014873028}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 19, "phases": {"challenge": 29.88923480734229, "vp": 185.44557597488165, "access": 68.55897419154644}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 19, "phases": {"challenge": 24.840590078383684, "vp": 201.34440110996366, "access": 70.64424268901348, "header_bytes": 15216, "release": 29.793174006044865}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 19, "phases": {"challenge": 28.676804155111313, "vp": 203.90645787119865, "access": 70.15319215133786, "header_bytes": 15216, "release": 46.12449184060097}}
+{"op": "read", "mode": "public", "size": 102400, "i": 19, "phases": {"access": 50.719006918370724}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 19, "phases": {"challenge": 26.57530875876546, "vp": 183.89378488063812, "access": 61.16990000009537}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 19, "phases": {"challenge": 28.528165072202682, "vp": 201.60518726333976, "access": 85.2332329377532, "header_bytes": 138096, "release": 42.0100768096745}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 19, "phases": {"challenge": 31.934314407408237, "vp": 191.18868000805378, "access": 69.45801572874188, "header_bytes": 138096, "release": 44.51754782348871}}
+{"op": "write", "mode": "public", "size": 1024, "i": 19, "phases": {"access": 59.777643997222185}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 19, "phases": {"challenge": 27.73646079003811, "vp": 207.32432790100574, "access": 45.49054382368922}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 19, "phases": {"challenge": 27.740956749767065, "vp": 175.36318907514215, "write": 82.77729572728276}}
+{"op": "write", "mode": "public", "size": 10240, "i": 19, "phases": {"access": 50.29994901269674}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 19, "phases": {"challenge": 24.76253267377615, "vp": 186.69868865981698, "access": 46.906459145247936}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 19, "phases": {"challenge": 26.3843210414052, "vp": 187.43920186534524, "write": 112.12532501667738}}
+{"op": "write", "mode": "public", "size": 102400, "i": 19, "phases": {"access": 48.15622931346297}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 19, "phases": {"challenge": 26.614096015691757, "vp": 190.4002451337874, "access": 45.666984748095274}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 19, "phases": {"challenge": 27.178792282938957, "vp": 193.15933296456933, "write": 94.23973923549056}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 19, "phases": {"access": 59.84456092119217}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 19, "phases": {"challenge": 26.445633731782436, "vp": 171.66684614494443, "access": 48.30470075830817}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 19, "phases": {"challenge": 27.975487057119608, "vp": 180.5164348334074, "write": 152.26043900474906}}
+{"op": "read", "mode": "public", "size": 1024, "i": 20, "phases": {"access": 51.41639290377498}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 20, "phases": {"challenge": 32.728688325732946, "vp": 186.52037996798754, "access": 58.322262950241566}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 20, "phases": {"challenge": 23.733336944133043, "vp": 197.9181901551783, "access": 69.4858874194324, "header_bytes": 2928, "release": 32.70297683775425}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 20, "phases": {"challenge": 29.068773612380028, "vp": 192.51515436917543, "access": 66.23935513198376, "header_bytes": 2928, "release": 44.275233056396246}}
+{"op": "read", "mode": "public", "size": 10240, "i": 20, "phases": {"access": 62.118726782500744}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 20, "phases": {"challenge": 28.326611034572124, "vp": 198.68810987100005, "access": 58.243713807314634}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 20, "phases": {"challenge": 31.001543160527945, "vp": 199.88426798954606, "access": 67.61881010606885, "header_bytes": 15216, "release": 29.83988495543599}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 20, "phases": {"challenge": 29.442959930747747, "vp": 184.54748205840588, "access": 64.7487617097795, "header_bytes": 15216, "release": 41.72596521675587}}
+{"op": "read", "mode": "public", "size": 102400, "i": 20, "phases": {"access": 54.42283023148775}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 20, "phases": {"challenge": 28.635423630475998, "vp": 181.67751980945468, "access": 71.42683817073703}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 20, "phases": {"challenge": 43.033852241933346, "vp": 187.34950479120016, "access": 74.03499213978648, "header_bytes": 138096, "release": 36.56957903876901}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 20, "phases": {"challenge": 28.774903155863285, "vp": 186.2929780036211, "access": 74.45405935868621, "header_bytes": 138096, "release": 45.296612195670605}}
+{"op": "write", "mode": "public", "size": 1024, "i": 20, "phases": {"access": 52.41237673908472}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 20, "phases": {"challenge": 29.337581247091293, "vp": 188.90278693288565, "access": 46.61469999700785}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 20, "phases": {"challenge": 29.090526048094034, "vp": 191.2323641590774, "write": 93.7263872474432}}
+{"op": "write", "mode": "public", "size": 10240, "i": 20, "phases": {"access": 50.39165215566754}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 20, "phases": {"challenge": 23.735221941024065, "vp": 188.87365004047751, "access": 47.26064298301935}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 20, "phases": {"challenge": 29.188015032559633, "vp": 201.51472138240933, "write": 98.7978600896895}}
+{"op": "write", "mode": "public", "size": 102400, "i": 20, "phases": {"access": 56.61211162805557}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 20, "phases": {"challenge": 26.267213746905327, "vp": 210.2072830311954, "access": 51.81602295488119}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 20, "phases": {"challenge": 23.807749152183533, "vp": 199.73326288163662, "write": 114.79312973096967}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 20, "phases": {"access": 58.796497993171215}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 20, "phases": {"challenge": 28.87775283306837, "vp": 199.4745908305049, "access": 50.12513976544142}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 20, "phases": {"challenge": 27.892799116671085, "vp": 217.9347099736333, "write": 149.96698312461376}}
+{"op": "read", "mode": "public", "size": 1024, "i": 21, "phases": {"access": 46.22348211705685}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 21, "phases": {"challenge": 27.32113003730774, "vp": 188.78369498997927, "access": 63.373487908393145}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 21, "phases": {"challenge": 25.50338488072157, "vp": 201.41504798084497, "access": 70.76274091377854, "header_bytes": 2928, "release": 33.92852330580354}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 21, "phases": {"challenge": 27.579978108406067, "vp": 196.07896404340863, "access": 91.93396707996726, "header_bytes": 2928, "release": 40.43895471841097}}
+{"op": "read", "mode": "public", "size": 10240, "i": 21, "phases": {"access": 58.40483261272311}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 21, "phases": {"challenge": 26.903475169092417, "vp": 200.36508981138468, "access": 54.3470592238009}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 21, "phases": {"challenge": 26.373328641057014, "vp": 201.67565112933517, "access": 95.9124299697578, "header_bytes": 15216, "release": 33.58787624165416}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 21, "phases": {"challenge": 25.74164140969515, "vp": 192.35303672030568, "access": 63.87718580663204, "header_bytes": 15216, "release": 40.68483132869005}}
+{"op": "read", "mode": "public", "size": 102400, "i": 21, "phases": {"access": 53.19609073922038}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 21, "phases": {"challenge": 21.191520150750875, "vp": 192.94990180060267, "access": 64.31310391053557}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 21, "phases": {"challenge": 27.865448035299778, "vp": 182.55550879985094, "access": 73.16065719351172, "header_bytes": 138096, "release": 37.65713982284069}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 21, "phases": {"challenge": 28.489565011113882, "vp": 209.06329527497292, "access": 73.18729721009731, "header_bytes": 138096, "release": 42.21446206793189}}
+{"op": "write", "mode": "public", "size": 1024, "i": 21, "phases": {"access": 62.215193174779415}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 21, "phases": {"challenge": 25.1977420412004, "vp": 191.51607621461153, "access": 47.80942294746637}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 21, "phases": {"challenge": 32.53463003784418, "vp": 217.45830588042736, "write": 84.39119718968868}}
+{"op": "write", "mode": "public", "size": 10240, "i": 21, "phases": {"access": 63.970138784497976}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 21, "phases": {"challenge": 23.0491547845304, "vp": 194.04984591528773, "access": 50.233828369528055}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 21, "phases": {"challenge": 25.440202094614506, "vp": 225.135185290128, "write": 93.92062295228243}}
+{"op": "write", "mode": "public", "size": 102400, "i": 21, "phases": {"access": 50.75639206916094}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 21, "phases": {"challenge": 34.21754902228713, "vp": 204.80316085740924, "access": 50.326231867074966}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 21, "phases": {"challenge": 29.162170831114054, "vp": 200.88599575683475, "write": 109.59285218268633}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 21, "phases": {"access": 56.334739085286856}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 21, "phases": {"challenge": 25.043658446520567, "vp": 192.79160117730498, "access": 52.945101633667946}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 21, "phases": {"challenge": 28.831191826611757, "vp": 188.57170594856143, "write": 155.00066988170147}}
+{"op": "read", "mode": "public", "size": 1024, "i": 22, "phases": {"access": 45.07527966052294}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 22, "phases": {"challenge": 27.215351350605488, "vp": 213.32415798678994, "access": 60.25184178724885}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 22, "phases": {"challenge": 24.69829609617591, "vp": 206.2913402915001, "access": 70.30656514689326, "header_bytes": 2928, "release": 30.094683170318604}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 22, "phases": {"challenge": 27.96738315373659, "vp": 190.01497980207205, "access": 68.25645314529538, "header_bytes": 2928, "release": 36.08851181343198}}
+{"op": "read", "mode": "public", "size": 10240, "i": 22, "phases": {"access": 61.385790817439556}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 22, "phases": {"challenge": 27.62118587270379, "vp": 183.78190603107214, "access": 64.94061881676316}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 22, "phases": {"challenge": 29.462236911058426, "vp": 196.5992315672338, "access": 67.28166900575161, "header_bytes": 15216, "release": 36.28130303695798}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 22, "phases": {"challenge": 32.140650786459446, "vp": 191.05670182034373, "access": 68.83807433769107, "header_bytes": 15216, "release": 41.62237932905555}}
+{"op": "read", "mode": "public", "size": 102400, "i": 22, "phases": {"access": 58.97188792005181}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 22, "phases": {"challenge": 29.098260682076216, "vp": 211.40094893053174, "access": 63.32025770097971}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 22, "phases": {"challenge": 27.94809779152274, "vp": 185.93610916286707, "access": 77.42999074980617, "header_bytes": 138096, "release": 36.87376203015447}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 22, "phases": {"challenge": 30.717428773641586, "vp": 189.00716211646795, "access": 76.26596419140697, "header_bytes": 138096, "release": 46.039200853556395}}
+{"op": "write", "mode": "public", "size": 1024, "i": 22, "phases": {"access": 52.90856584906578}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 22, "phases": {"challenge": 26.026345789432526, "vp": 203.5159063525498, "access": 47.0070238225162}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 22, "phases": {"challenge": 29.11312459036708, "vp": 204.84079467132688, "write": 82.18954689800739}}
+{"op": "write", "mode": "public", "size": 10240, "i": 22, "phases": {"access": 49.85298216342926}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 22, "phases": {"challenge": 23.137625772506, "vp": 195.32386679202318, "access": 47.93359711766243}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 22, "phases": {"challenge": 30.121820978820324, "vp": 202.99240807071328, "write": 84.71703017130494}}
+{"op": "write", "mode": "public", "size": 102400, "i": 22, "phases": {"access": 49.19092496857047}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 22, "phases": {"challenge": 27.40371087566018, "vp": 204.1466822847724, "access": 47.65819478780031}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 22, "phases": {"challenge": 28.32423895597458, "vp": 195.02181699499488, "write": 86.49890404194593}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 22, "phases": {"access": 53.81716787815094}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 22, "phases": {"challenge": 23.9214482717216, "vp": 196.49527221918106, "access": 50.62076402828097}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 22, "phases": {"challenge": 28.994812164455652, "vp": 202.51461304724216, "write": 157.80117083340883}}
+{"op": "read", "mode": "public", "size": 1024, "i": 23, "phases": {"access": 50.557800102978945}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 23, "phases": {"challenge": 31.64272801950574, "vp": 197.80403887853026, "access": 63.3487761951983}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 23, "phases": {"challenge": 26.35415829718113, "vp": 189.45134012028575, "access": 67.74523528292775, "header_bytes": 2928, "release": 32.59117202833295}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 23, "phases": {"challenge": 37.224826868623495, "vp": 186.24776974320412, "access": 64.8835226893425, "header_bytes": 2928, "release": 39.292661007493734}}
+{"op": "read", "mode": "public", "size": 10240, "i": 23, "phases": {"access": 61.851863749325275}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 23, "phases": {"challenge": 29.67929281294346, "vp": 191.22639577835798, "access": 80.8695163577795}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 23, "phases": {"challenge": 32.64799201861024, "vp": 181.86690285801888, "access": 73.49691074341536, "header_bytes": 15216, "release": 28.34390802308917}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 23, "phases": {"challenge": 28.58155593276024, "vp": 190.19872415810823, "access": 79.75009875372052, "header_bytes": 15216, "release": 40.744395926594734}}
+{"op": "read", "mode": "public", "size": 102400, "i": 23, "phases": {"access": 53.94707387313247}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 23, "phases": {"challenge": 28.319184202700853, "vp": 198.42682080343366, "access": 61.550645623356104}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 23, "phases": {"challenge": 27.84639224410057, "vp": 192.35186511650681, "access": 73.23815394192934, "header_bytes": 138096, "release": 40.77126691117883}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 23, "phases": {"challenge": 30.35377711057663, "vp": 205.34676499664783, "access": 83.40440224856138, "header_bytes": 138096, "release": 38.71222771704197}}
+{"op": "write", "mode": "public", "size": 1024, "i": 23, "phases": {"access": 60.510984156280756}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 23, "phases": {"challenge": 29.222427867352962, "vp": 204.31103510782123, "access": 63.302061054855585}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 23, "phases": {"challenge": 39.470357820391655, "vp": 206.6466761752963, "write": 94.93630705401301}}
+{"op": "write", "mode": "public", "size": 10240, "i": 23, "phases": {"access": 71.11389702185988}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 23, "phases": {"challenge": 32.668255269527435, "vp": 189.21697419136763, "access": 49.43716200068593}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 23, "phases": {"challenge": 32.36547112464905, "vp": 192.90062878280878, "write": 83.39714305475354}}
+{"op": "write", "mode": "public", "size": 102400, "i": 23, "phases": {"access": 61.815885826945305}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 23, "phases": {"challenge": 32.375633250921965, "vp": 188.23302583768964, "access": 58.760711923241615}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 23, "phases": {"challenge": 30.122894793748856, "vp": 194.95947426185012, "write": 98.60074240714312}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 23, "phases": {"access": 67.46343476697803}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 23, "phases": {"challenge": 28.189766686409712, "vp": 203.01477378234267, "access": 49.93710108101368}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 23, "phases": {"challenge": 27.80481893569231, "vp": 206.61467919126153, "write": 165.4917048290372}}
+{"op": "read", "mode": "public", "size": 1024, "i": 24, "phases": {"access": 45.32576398923993}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 24, "phases": {"challenge": 25.754923932254314, "vp": 193.095947150141, "access": 57.29953572154045}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 24, "phases": {"challenge": 21.903292275965214, "vp": 189.4409148953855, "access": 65.91221829876304, "header_bytes": 2928, "release": 32.493199687451124}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 24, "phases": {"challenge": 27.0235538482666, "vp": 193.8094231300056, "access": 70.69582398980856, "header_bytes": 2928, "release": 44.18205330148339}}
+{"op": "read", "mode": "public", "size": 10240, "i": 24, "phases": {"access": 51.141612231731415}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 24, "phases": {"challenge": 23.343266919255257, "vp": 178.65813104435802, "access": 60.40713610127568}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 24, "phases": {"challenge": 23.55712139979005, "vp": 213.16878870129585, "access": 63.97253694012761, "header_bytes": 15216, "release": 30.89467901736498}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 24, "phases": {"challenge": 26.572808623313904, "vp": 214.83238134533167, "access": 69.08759893849492, "header_bytes": 15216, "release": 38.52159297093749}}
+{"op": "read", "mode": "public", "size": 102400, "i": 24, "phases": {"access": 51.15231825038791}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 24, "phases": {"challenge": 27.38907001912594, "vp": 193.27693991363049, "access": 58.31496696919203}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 24, "phases": {"challenge": 28.27879087999463, "vp": 234.54648535698652, "access": 73.84658558294177, "header_bytes": 138096, "release": 38.677257020026445}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 24, "phases": {"challenge": 27.938191313296556, "vp": 191.84668688103557, "access": 72.48756801709533, "header_bytes": 138096, "release": 56.63308501243591}}
+{"op": "write", "mode": "public", "size": 1024, "i": 24, "phases": {"access": 61.99937593191862}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 24, "phases": {"challenge": 28.66262523457408, "vp": 194.1164070740342, "access": 46.00221710279584}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 24, "phases": {"challenge": 33.752583898603916, "vp": 186.65130017325282, "write": 88.25916005298495}}
+{"op": "write", "mode": "public", "size": 10240, "i": 24, "phases": {"access": 49.346627201884985}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 24, "phases": {"challenge": 24.018055759370327, "vp": 216.929588932544, "access": 48.40703494846821}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 24, "phases": {"challenge": 25.40352614596486, "vp": 218.6059900559485, "write": 87.63154596090317}}
+{"op": "write", "mode": "public", "size": 102400, "i": 24, "phases": {"access": 53.356689400970936}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 24, "phases": {"challenge": 26.892609894275665, "vp": 195.20788826048374, "access": 52.06651194021106}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 24, "phases": {"challenge": 27.89196791127324, "vp": 202.1243730559945, "write": 91.1516910418868}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 24, "phases": {"access": 53.69318276643753}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 24, "phases": {"challenge": 25.270020123571157, "vp": 191.92354707047343, "access": 52.66493232920766}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 24, "phases": {"challenge": 26.412348728626966, "vp": 204.70736688002944, "write": 163.38803293183446}}
+{"op": "read", "mode": "public", "size": 1024, "i": 25, "phases": {"access": 66.47867430001497}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 25, "phases": {"challenge": 24.525298736989498, "vp": 199.31247690692544, "access": 60.46056421473622}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 25, "phases": {"challenge": 23.743238765746355, "vp": 203.56058375909925, "access": 71.02740975096822, "header_bytes": 2928, "release": 40.46347597613931}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 25, "phases": {"challenge": 26.68216312304139, "vp": 197.43764214217663, "access": 87.05034898594022, "header_bytes": 2928, "release": 45.21323414519429}}
+{"op": "read", "mode": "public", "size": 10240, "i": 25, "phases": {"access": 56.28705816343427}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 25, "phases": {"challenge": 31.44885879009962, "vp": 196.58307591453195, "access": 61.519221868366}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 25, "phases": {"challenge": 27.810425963252783, "vp": 195.56068163365126, "access": 76.12766837701201, "header_bytes": 15216, "release": 35.36324808374047}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 25, "phases": {"challenge": 30.9483059681952, "vp": 213.59089436009526, "access": 66.77807308733463, "header_bytes": 15216, "release": 35.295840818434954}}
+{"op": "read", "mode": "public", "size": 102400, "i": 25, "phases": {"access": 53.140420001000166}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 25, "phases": {"challenge": 30.940267257392406, "vp": 192.18360213562846, "access": 58.26557893306017}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 25, "phases": {"challenge": 24.18642584234476, "vp": 199.17559484019876, "access": 71.72077894210815, "header_bytes": 138096, "release": 37.99324482679367}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 25, "phases": {"challenge": 28.63707486540079, "vp": 203.11044482514262, "access": 72.67904188483953, "header_bytes": 138096, "release": 41.41016909852624}}
+{"op": "write", "mode": "public", "size": 1024, "i": 25, "phases": {"access": 63.56949778273702}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 25, "phases": {"challenge": 30.99075797945261, "vp": 193.92489222809672, "access": 48.739484045654535}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 25, "phases": {"challenge": 28.985611628741026, "vp": 214.23312881961465, "write": 86.11062495037913}}
+{"op": "write", "mode": "public", "size": 10240, "i": 25, "phases": {"access": 56.49055074900389}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 25, "phases": {"challenge": 24.474662728607655, "vp": 196.48436177521944, "access": 47.95158468186855}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 25, "phases": {"challenge": 33.09610299766064, "vp": 236.33702378720045, "write": 94.41626025363803}}
+{"op": "write", "mode": "public", "size": 102400, "i": 25, "phases": {"access": 45.51152279600501}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 25, "phases": {"challenge": 26.03919105604291, "vp": 192.79278488829732, "access": 60.77691726386547}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 25, "phases": {"challenge": 35.94209300354123, "vp": 209.09892115741968, "write": 89.42122804000974}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 25, "phases": {"access": 52.52496991306543}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 25, "phases": {"challenge": 27.228621765971184, "vp": 179.20699901878834, "access": 60.94599096104503}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 25, "phases": {"challenge": 30.595205258578062, "vp": 196.03422190994024, "write": 146.73311728984118}}
+{"op": "read", "mode": "public", "size": 1024, "i": 26, "phases": {"access": 42.89633687585592}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 26, "phases": {"challenge": 25.58529796078801, "vp": 213.46686873584986, "access": 66.01704424247146}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 26, "phases": {"challenge": 24.962985888123512, "vp": 198.02428921684623, "access": 69.16562793776393, "header_bytes": 2928, "release": 36.43155796453357}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 26, "phases": {"challenge": 27.632473036646843, "vp": 206.6147541627288, "access": 76.37642836198211, "header_bytes": 2928, "release": 40.31627578660846}}
+{"op": "read", "mode": "public", "size": 10240, "i": 26, "phases": {"access": 59.92783885449171}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 26, "phases": {"challenge": 28.514890000224113, "vp": 201.6573096625507, "access": 63.16332705318928}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 26, "phases": {"challenge": 30.039450153708458, "vp": 225.18505668267608, "access": 71.62371790036559, "header_bytes": 15216, "release": 37.159592378884554}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 26, "phases": {"challenge": 30.40936216711998, "vp": 202.42003118619323, "access": 86.19746705517173, "header_bytes": 15216, "release": 33.00115931779146}}
+{"op": "read", "mode": "public", "size": 102400, "i": 26, "phases": {"access": 61.51973409578204}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 26, "phases": {"challenge": 25.841744150966406, "vp": 189.8169140331447, "access": 53.95503621548414}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 26, "phases": {"challenge": 25.813034269958735, "vp": 204.2360519990325, "access": 77.57034059613943, "header_bytes": 138096, "release": 35.52003391087055}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 26, "phases": {"challenge": 29.6456809155643, "vp": 208.32430617883801, "access": 74.2624388076365, "header_bytes": 138096, "release": 46.84206796810031}}
+{"op": "write", "mode": "public", "size": 1024, "i": 26, "phases": {"access": 58.390322141349316}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 26, "phases": {"challenge": 31.83712065219879, "vp": 203.46321491524577, "access": 47.604497987776995}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 26, "phases": {"challenge": 27.393305208534002, "vp": 207.53387501463294, "write": 85.48378013074398}}
+{"op": "write", "mode": "public", "size": 10240, "i": 26, "phases": {"access": 51.947015803307295}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 26, "phases": {"challenge": 27.79142325744033, "vp": 195.32315898686647, "access": 48.14986186102033}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 26, "phases": {"challenge": 30.094077810645103, "vp": 220.3880208544433, "write": 87.40770677104592}}
+{"op": "write", "mode": "public", "size": 102400, "i": 26, "phases": {"access": 59.56330895423889}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 26, "phases": {"challenge": 24.890937842428684, "vp": 198.6413300037384, "access": 49.338305834680796}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 26, "phases": {"challenge": 34.849617164582014, "vp": 195.90538600459695, "write": 94.72498204559088}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 26, "phases": {"access": 56.989955715835094}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 26, "phases": {"challenge": 28.559126425534487, "vp": 199.97794413939118, "access": 76.71089190989733}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 26, "phases": {"challenge": 28.328001964837313, "vp": 197.28741981089115, "write": 180.7284839451313}}
+{"op": "read", "mode": "public", "size": 1024, "i": 27, "phases": {"access": 45.54807813838124}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 27, "phases": {"challenge": 26.714390609413385, "vp": 216.6126207448542, "access": 60.37424597889185}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 27, "phases": {"challenge": 25.484417099505663, "vp": 217.53594605252147, "access": 102.76801092550159, "header_bytes": 2928, "release": 44.85044814646244}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 27, "phases": {"challenge": 40.94268009066582, "vp": 220.67274758592248, "access": 76.30807813256979, "header_bytes": 2928, "release": 43.70409017428756}}
+{"op": "read", "mode": "public", "size": 10240, "i": 27, "phases": {"access": 53.0086918734014}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 27, "phases": {"challenge": 28.224042151123285, "vp": 212.85219909623265, "access": 58.64804610610008}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 27, "phases": {"challenge": 29.886614065617323, "vp": 208.57394998893142, "access": 70.41973900049925, "header_bytes": 15216, "release": 45.2377013862133}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 27, "phases": {"challenge": 29.157972894608974, "vp": 214.7563942708075, "access": 73.1644919142127, "header_bytes": 15216, "release": 57.20872711390257}}
+{"op": "read", "mode": "public", "size": 102400, "i": 27, "phases": {"access": 57.79358232393861}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 27, "phases": {"challenge": 24.29705997928977, "vp": 267.89571065455675, "access": 71.34575489908457}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 27, "phases": {"challenge": 32.40465000271797, "vp": 221.4112770743668, "access": 80.33027313649654, "header_bytes": 138096, "release": 42.484542820602655}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 27, "phases": {"challenge": 37.53647208213806, "vp": 228.5000360570848, "access": 87.04641414806247, "header_bytes": 138096, "release": 41.06295434758067}}
+{"op": "write", "mode": "public", "size": 1024, "i": 27, "phases": {"access": 75.62010688707232}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 27, "phases": {"challenge": 30.221669003367424, "vp": 215.36631789058447, "access": 62.641589902341366}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 27, "phases": {"challenge": 35.96463240683079, "vp": 211.66634978726506, "write": 108.13411697745323}}
+{"op": "write", "mode": "public", "size": 10240, "i": 27, "phases": {"access": 67.47946096584201}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 27, "phases": {"challenge": 25.49226488918066, "vp": 202.04829005524516, "access": 59.61087578907609}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 27, "phases": {"challenge": 37.08055475726724, "vp": 225.4992569796741, "write": 94.20783538371325}}
+{"op": "write", "mode": "public", "size": 102400, "i": 27, "phases": {"access": 55.86660094559193}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 27, "phases": {"challenge": 25.438355281949043, "vp": 193.27857019379735, "access": 46.97343707084656}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 27, "phases": {"challenge": 25.838053785264492, "vp": 216.77196910604835, "write": 96.68208612129092}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 27, "phases": {"access": 55.61289703473449}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 27, "phases": {"challenge": 28.474791906774044, "vp": 215.4273591004312, "access": 57.77499917894602}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 27, "phases": {"challenge": 30.86384106427431, "vp": 196.78459595888853, "write": 160.0812617689371}}
+{"op": "read", "mode": "public", "size": 1024, "i": 28, "phases": {"access": 46.17379233241081}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 28, "phases": {"challenge": 27.36061019822955, "vp": 221.66191320866346, "access": 62.715067993849516}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 28, "phases": {"challenge": 23.969230242073536, "vp": 217.90606481954455, "access": 69.68816509470344, "header_bytes": 2928, "release": 35.65718187019229}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 28, "phases": {"challenge": 27.594429906457663, "vp": 223.6855048686266, "access": 85.67746728658676, "header_bytes": 2928, "release": 45.94019101932645}}
+{"op": "read", "mode": "public", "size": 10240, "i": 28, "phases": {"access": 60.589396860450506}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 28, "phases": {"challenge": 31.20825905352831, "vp": 216.88994579017162, "access": 55.76715897768736}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 28, "phases": {"challenge": 27.417445089668036, "vp": 222.5192068144679, "access": 72.27408979088068, "header_bytes": 15216, "release": 31.18802420794964}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 28, "phases": {"challenge": 27.577729895710945, "vp": 218.22430798783898, "access": 79.70730913802981, "header_bytes": 15216, "release": 40.017296094447374}}
+{"op": "read", "mode": "public", "size": 102400, "i": 28, "phases": {"access": 55.79386558383703}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 28, "phases": {"challenge": 28.790362179279327, "vp": 216.97740396484733, "access": 59.03420131653547}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 28, "phases": {"challenge": 27.776858769357204, "vp": 206.77507715299726, "access": 72.65287404879928, "header_bytes": 138096, "release": 37.43253881111741}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 28, "phases": {"challenge": 27.988317888230085, "vp": 206.06855303049088, "access": 73.95390002056956, "header_bytes": 138096, "release": 52.121479995548725}}
+{"op": "write", "mode": "public", "size": 1024, "i": 28, "phases": {"access": 54.12135925143957}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 28, "phases": {"challenge": 27.46322611346841, "vp": 188.29831387847662, "access": 47.62264806777239}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 28, "phases": {"challenge": 28.54463318362832, "vp": 229.8746993765235, "write": 85.73798928409815}}
+{"op": "write", "mode": "public", "size": 10240, "i": 28, "phases": {"access": 69.08019073307514}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 28, "phases": {"challenge": 27.452745009213686, "vp": 209.89786507561803, "access": 55.11184921488166}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 28, "phases": {"challenge": 30.046280939131975, "vp": 202.55629112944007, "write": 90.15240799635649}}
+{"op": "write", "mode": "public", "size": 102400, "i": 28, "phases": {"access": 53.9475460536778}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 28, "phases": {"challenge": 25.945686735212803, "vp": 204.94318520650268, "access": 62.39235308021307}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 28, "phases": {"challenge": 33.12405711039901, "vp": 218.85260893031955, "write": 96.40306187793612}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 28, "phases": {"access": 52.01305076479912}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 28, "phases": {"challenge": 29.222574084997177, "vp": 201.7984646372497, "access": 61.47136306390166}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 28, "phases": {"challenge": 29.741378966718912, "vp": 210.41946299374104, "write": 152.83934585750103}}
+{"op": "read", "mode": "public", "size": 1024, "i": 29, "phases": {"access": 47.659638337790966}}
+{"op": "read", "mode": "vc", "size": 1024, "i": 29, "phases": {"challenge": 35.86166771128774, "vp": 202.96134892851114, "access": 64.7607110440731}}
+{"op": "read", "mode": "nr", "size": 1024, "i": 29, "phases": {"challenge": 29.227179009467363, "vp": 209.34855239465833, "access": 66.64623413234949, "header_bytes": 2928, "release": 34.87677872180939}}
+{"op": "read", "mode": "nr-ttp", "size": 1024, "i": 29, "phases": {"challenge": 33.58663385733962, "vp": 227.15301113203168, "access": 70.34479454159737, "header_bytes": 2928, "release": 42.21898131072521}}
+{"op": "read", "mode": "public", "size": 10240, "i": 29, "phases": {"access": 53.55978291481733}}
+{"op": "read", "mode": "vc", "size": 10240, "i": 29, "phases": {"challenge": 25.646711699664593, "vp": 201.39288809150457, "access": 71.6178989969194}}
+{"op": "read", "mode": "nr", "size": 10240, "i": 29, "phases": {"challenge": 31.28373622894287, "vp": 212.41948194801807, "access": 70.35082578659058, "header_bytes": 15216, "release": 34.93308136239648}}
+{"op": "read", "mode": "nr-ttp", "size": 10240, "i": 29, "phases": {"challenge": 27.801859192550182, "vp": 217.80711179599166, "access": 76.79712073877454, "header_bytes": 15216, "release": 40.197158232331276}}
+{"op": "read", "mode": "public", "size": 102400, "i": 29, "phases": {"access": 54.36260672286153}}
+{"op": "read", "mode": "vc", "size": 102400, "i": 29, "phases": {"challenge": 27.478875126689672, "vp": 200.561149045825, "access": 60.86728302761912}}
+{"op": "read", "mode": "nr", "size": 102400, "i": 29, "phases": {"challenge": 26.40570094808936, "vp": 222.23643818870187, "access": 73.75153666362166, "header_bytes": 138096, "release": 36.192504689097404}}
+{"op": "read", "mode": "nr-ttp", "size": 102400, "i": 29, "phases": {"challenge": 26.145259849727154, "vp": 217.71497698500752, "access": 74.89851303398609, "header_bytes": 138096, "release": 41.66755871847272}}
+{"op": "write", "mode": "public", "size": 1024, "i": 29, "phases": {"access": 60.71841903030872}}
+{"op": "write", "mode": "vc", "size": 1024, "i": 29, "phases": {"challenge": 36.35173896327615, "vp": 195.32277528196573, "access": 65.1336070150137}}
+{"op": "write", "mode": "nr", "size": 1024, "i": 29, "phases": {"challenge": 31.35506622493267, "vp": 208.2133200019598, "write": 106.92766495049}}
+{"op": "write", "mode": "public", "size": 10240, "i": 29, "phases": {"access": 55.33337313681841}}
+{"op": "write", "mode": "vc", "size": 10240, "i": 29, "phases": {"challenge": 23.398312740027905, "vp": 225.89277382940054, "access": 48.067119903862476}}
+{"op": "write", "mode": "nr", "size": 10240, "i": 29, "phases": {"challenge": 30.548597685992718, "vp": 204.74813366308808, "write": 93.52742927148938}}
+{"op": "write", "mode": "public", "size": 102400, "i": 29, "phases": {"access": 55.56536093354225}}
+{"op": "write", "mode": "vc", "size": 102400, "i": 29, "phases": {"challenge": 28.169784229248762, "vp": 202.29643117636442, "access": 45.32320238649845}}
+{"op": "write", "mode": "nr", "size": 102400, "i": 29, "phases": {"challenge": 31.140753999352455, "vp": 221.69011505320668, "write": 101.88645729795098}}
+{"op": "write", "mode": "public", "size": 1048576, "i": 29, "phases": {"access": 54.69454638659954}}
+{"op": "write", "mode": "vc", "size": 1048576, "i": 29, "phases": {"challenge": 32.25222509354353, "vp": 241.79595382884145, "access": 52.00114194303751}}
+{"op": "write", "mode": "nr", "size": 1048576, "i": 29, "phases": {"challenge": 28.30901090055704, "vp": 216.08780836686492, "write": 157.32788760215044}}

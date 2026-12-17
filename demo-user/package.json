@@ -5,40 +5,14 @@
   "main": "index.js",
   "license": "MIT",
   "dependencies": {
-    "@hyperledger/anoncreds-nodejs": "^0.2.2",
-    "@hyperledger/aries-askar-nodejs": "^0.2.1",
-    "@hyperledger/indy-vdr-nodejs": "^0.2.2",
-    "@sphereon/pex": "file:./../lib/sphereon-pex-3.3.3.tgz",
-    "@sphereon/pex-models": "file:./../lib/sphereon-pex-models-2.2.4.tgz",
-    "@veramo/core": "^6.0.0",
-    "@veramo/credential-ld": "^6.0.0",
-    "@veramo/credential-w3c": "^6.0.0",
-    "@veramo/data-store": "^6.0.0",
-    "@veramo/did-comm": "^6.0.0",
-    "@veramo/did-manager": "^6.0.0",
-    "@veramo/did-provider-ethr": "^6.0.0",
-    "@veramo/did-provider-key": "^6.0.0",
-    "@veramo/did-resolver": "^6.0.0",
-    "@veramo/key-manager": "^6.0.0",
-    "@veramo/kms-local": "^6.0.0",
-    "@veramo/message-handler": "^6.0.0",
-    "did-resolver": "^4.1.0",
-    "ethr-did-resolver": "^10.1.5",
-    "inquirer": "^8.2.5",
-    "prompt-sync": "^4.2.0",
-    "config": "*",
-    "qrcode": "^1.5.3",
-    "sqlite3": "^5.1.7",
-    "typeorm": "^0.3.20",
-    "web-did-resolver": "^2.0.27"
+    "@credo-ts/askar": "0.7.5",
+    "@credo-ts/core": "file:./../lib/credo-ts-core-0.7.5.tgz",
+    "@credo-ts/didcomm": "file:./../lib/credo-ts-didcomm-0.7.5.tgz",
+    "@credo-ts/node": "0.7.5",
+    "@openwallet-foundation/askar-nodejs": "0.6.1",
+    "config": "*"
   },
   "devDependencies": {
-    "@credo-ts/anoncreds": "^0.5.3",
-    "@credo-ts/askar": "file:./../lib/credo-ts-askar-0.5.3.tgz",
-    "@credo-ts/cheqd": "^0.5.3",
-    "@credo-ts/core": "file:./../lib/credo-ts-core-0.5.3.tgz",
-    "@credo-ts/indy-vdr": "^0.5.3",
-    "@credo-ts/node": "^0.5.3",
     "@types/figlet": "^1.5.4",
     "@types/inquirer": "^8.2.6",
     "clear": "^0.1.0",
@@ -47,10 +21,8 @@
     "typescript": "^5.4.5"
   },
   "resolutions": {
-    "@digitalcredentials/vc": "file:./../lib/digitalcredentials-vc-7.0.0.tgz",
-    "@sphereon/pex": "file:./../lib/sphereon-pex-3.3.3.tgz",
-    "@sphereon/pex-models": "file:./../lib/sphereon-pex-models-2.2.4.tgz",
-    "@credo-ts/core": "file:./../lib/credo-ts-core-0.5.3.tgz",
-    "@credo-ts/askar": "file:./../lib/credo-ts-askar-0.5.3.tgz"
+    "@credo-ts/core": "file:./../lib/credo-ts-core-0.7.5.tgz",
+    "@credo-ts/didcomm": "file:./../lib/credo-ts-didcomm-0.7.5.tgz",
+    "@openwallet-foundation/askar-shared": "0.6.1"
   }
 }

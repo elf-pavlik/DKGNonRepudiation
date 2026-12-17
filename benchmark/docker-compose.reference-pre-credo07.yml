@@ -1,0 +1,63 @@
+# Reference environment for the stack before the Credo 0.7 migration (Credo 0.5, CSS 7), to be used with
+# the docker-compose.yml of that version and the images tagged vera-pre-credo07/* when it was replaced:
+#
+#   docker compose -p dkgnonrepudiation -f ../DKGNonRepudiation/docker-compose.yml \
+#     -f benchmark/docker-compose.reference-pre-credo07.yml up -d --no-build
+#
+# Same cores, memory limits, tmpfs pod and no tracing as docker-compose.reference.yml.
+
+x-reference-node: &no-tracing
+  NODE_OPTIONS: ""
+
+services:
+  solid-css:
+    image: vera-pre-credo07/solid-css:latest
+    cpuset: "44,45"
+    mem_limit: 3g          # 2 GB for the server + the 1 GB pod tmpfs
+    memswap_limit: 3g
+    environment: *no-tracing
+    entrypoint: ["sh", "-c", "cp -a /data/. /pod/ && exec node bin/server.js \"$$@\"", "css"]
+    command: -c config/file-vc.json -f /pod -b http://localhost:3002/ -p 3002
+    tmpfs:
+      - /pod:size=1g
+
+  demo-app-1:
+    image: vera-pre-credo07/demo-app-1:latest
+    cpuset: "46,47"
+    mem_limit: 1g
+    memswap_limit: 1g
+    environment: *no-tracing
+
+  demo-app-2:
+    image: vera-pre-credo07/demo-app-2:latest
+    cpuset: "48,49"
+    mem_limit: 1g
+    memswap_limit: 1g
+    environment: *no-tracing
+
+  demo-user:
+    image: vera-pre-credo07/demo-user:latest
+    cpuset: "50,51"
+    mem_limit: 1g
+    memswap_limit: 1g
+    environment: *no-tracing
+
+  demo-ttp:
+    image: vera-pre-credo07/demo-ttp:latest
+    cpuset: "52"
+    mem_limit: 512m
+    memswap_limit: 512m
+    environment: *no-tracing
+
+  did-host:
+    cpuset: "53"
+    mem_limit: 256m
+    memswap_limit: 256m
+
+  secure-issuer:
+    image: vera-pre-credo07/secure-issuer:latest
+    cpuset: "54"
+    mem_limit: 768m
+    memswap_limit: 768m
+    environment: *no-tracing
+

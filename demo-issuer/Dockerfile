@@ -8,11 +8,9 @@ RUN apt-get update \
 
 RUN corepack enable
 
-COPY lib/credo-ts-askar-0.5.3.tgz lib/
-COPY lib/credo-ts-core-0.5.3.tgz lib/
-COPY lib/digitalcredentials-vc-7.0.0.tgz lib/
-COPY lib/sphereon-pex-3.3.3.tgz lib/
-COPY lib/sphereon-pex-models-2.2.4.tgz lib/
+# Credo 0.7 (VERA fork of core and didcomm) and the shared agent helper.
+COPY lib/credo-ts-core-0.7.5.tgz lib/
+COPY lib/credo-ts-didcomm-0.7.5.tgz lib/
 
 WORKDIR /app/demo-issuer
 
@@ -20,6 +18,8 @@ COPY demo-issuer/package.json ./
 RUN yarn install
 
 COPY demo-issuer/ ./
+COPY lib/vera-agent.js src/vera-agent.js
+COPY lib/vera-contexts src/vera-contexts
 RUN if [ ! -f config/default.json ] && [ -f config/custom.json ]; then cp config/custom.json config/default.json; fi \
     && yarn build \
     && cp dist/main.js public/main.js

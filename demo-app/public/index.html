@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hospital VC Access Console</title>
+  <title>Clinical Records Access</title>
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.js"></script>
   <script defer src="main.js"></script>
   <link rel="stylesheet" href="my-demo.css" />
@@ -12,127 +12,137 @@
 
 <body>
   <header class="app-header">
-    <div class="brand-mark" aria-hidden="true">
-      <span></span>
-    </div>
-    <div>
-      <p class="eyebrow">Secure Hospital Gateway</p>
-      <h1 id="heading">Clinical Records Access</h1>
-    </div>
-    <div class="header-right">
-      <span id="orgBadge" class="org-badge">Loading...</span>
-      <div class="header-status">
-        <span class="status-dot"></span>
-        DIDComm ready
+    <div class="app-header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span></div>
+        <div>
+          <p class="eyebrow">Secure Hospital Gateway</p>
+          <h1 id="heading">Clinical Records Access</h1>
+        </div>
+      </div>
+      <div class="header-right">
+        <span id="orgBadge" class="org-badge">Loading...</span>
+        <span class="header-status"><span class="status-dot"></span>DIDComm ready</span>
       </div>
     </div>
   </header>
 
   <main class="app-shell">
-    <section class="summary-strip" aria-label="Care network status">
-      <div>
-        <span class="summary-label">Department</span>
-        <strong>Emergency Care</strong>
+    <!-- Protocol: where the exchange is, and what the user has to do -->
+    <section class="card workflow-panel" aria-labelledby="workflow-title">
+      <h2 id="workflow-title" class="visually-hidden">Protocol progress</h2>
+      <ol class="workflow-steps" aria-label="Access steps">
+        <li class="workflow-step is-current" data-step="request">
+          <span class="step-index">1</span>
+          <span class="step-text"><strong>Request</strong>The app contacts the resource server.</span>
+        </li>
+        <li class="workflow-step" data-step="login">
+          <span class="step-index">2</span>
+          <span class="step-text"><strong>Wallet login</strong>The user connects through DIDComm.</span>
+        </li>
+        <li class="workflow-step" data-step="approve">
+          <span class="step-index">3</span>
+          <span class="step-text"><strong>Consent</strong>The user signs the Verifiable Presentation.</span>
+        </li>
+        <li class="workflow-step" data-step="view">
+          <span class="step-index">4</span>
+          <span class="step-text"><strong>Exchange</strong>Evidence is exchanged and the key released.</span>
+        </li>
+      </ol>
+
+      <div class="status-line">
+        <div class="loader" aria-hidden="true"></div>
+        <div class="label-loader" role="status">Ready.</div>
       </div>
-      <div>
-        <span class="summary-label">Credential Flow</span>
-        <strong>SSI Wallet Approval</strong>
-      </div>
-      <div>
-        <span class="summary-label">Access Policy</span>
-        <strong>Visible After Verification</strong>
+
+      <div class="workflow-action">
+        <div id="invitation" hidden></div>
+        <div class="workflow-action-buttons">
+          <button id="connectInvitationButton" class="btn btn-primary invitation-connect-button" type="button"
+            hidden>Log in with SSI</button>
+          <p id="invitationAssistMessage" class="invitation-helper" hidden></p>
+        </div>
       </div>
     </section>
 
-    <section id="requests" class="panel">
-      <div class="panel-header">
-        <div>
-          <p class="eyebrow">Protected Resource</p>
-          <h2>Request Patient File</h2>
-        </div>
-      </div>
-
-      <div class="request-bar">
-        <label for="searchBar">Resource URL</label>
-        <div id="searchDiv">
-          <input id="searchBar" name="searchBar" type="text" value="http://localhost:3002/my-pod/test-folder/dual-mode-resource.txt">
-          <button id="getBtn" name="getBtn" type="button">Request Access</button>
-        </div>
-      </div>
-
-      <div class="content-grid">
-        <section class="output-panel" aria-labelledby="response-title">
-          <div class="section-heading">
-            <div>
-              <h3 id="response-title">Protected Patient File</h3>
-              <p class="section-copy">The resource becomes visible only after SSI verification succeeds.</p>
-            </div>
-            <span id="resourceStateLabel">Locked until SSI approval</span>
-          </div>
-          <div id="resourceStage" class="resource-stage" data-state="locked">
-            <div class="resource-chrome">
-              <div class="resource-toolbar" aria-hidden="true">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-              <pre id="responseArea" name="responseArea"></pre>
-            </div>
-            <div id="resourceOverlay" class="resource-overlay">
-              <div class="resource-overlay-card">
-                <p id="resourceOverlayEyebrow" class="resource-overlay-eyebrow">Protected Resource</p>
-                <h4 id="resourceOverlayTitle">Resource locked</h4>
-                <p id="resourceOverlayMessage">The patient file stays hidden until the user logs in with SSI and accepts the credential exchange.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <aside class="workflow-panel" aria-label="SSI verification flow">
-          <div class="section-heading">
-            <div>
-              <h3>SSI Verification</h3>
-              <p class="section-copy">Connect the wallet and approve the exchange to unlock the resource.</p>
-            </div>
-            <span>Wallet flow</span>
-          </div>
-          <div class="progress-track" aria-hidden="true">
-            <div id="workflowProgressFill" class="progress-fill"></div>
-          </div>
-          <div class="workflow-steps" aria-label="Access steps">
-            <div class="workflow-step is-current" data-step="request"><span>1</span>Request access</div>
-            <div class="workflow-step" data-step="login"><span>2</span>Log in with SSI</div>
-            <div class="workflow-step" data-step="approve"><span>3</span>Approve exchange</div>
-            <div class="workflow-step" data-step="view"><span>4</span>View resource</div>
-          </div>
-          <div id="invitation" hidden></div>
-          <button id="connectInvitationButton" class="invitation-connect-button" type="button" hidden>Log In with SSI</button>
-          <p id="invitationAssistMessage" class="invitation-helper" hidden></p>
-          <div class="label-loader">Loading...</div>
-          <div class="container-loader">
-            <div class="loader"></div>
-          </div>
-        </aside>
-      </div>
-
-      <section class="audit-panel" aria-labelledby="audit-title">
-        <div class="section-heading audit-panel-heading">
+    <div class="layout layout--single">
+      <!-- Resource: what to access, and how -->
+      <section class="card resource-card" aria-labelledby="resource-title">
+        <div class="card-header">
           <div>
-            <p class="eyebrow">Internal Audit</p>
-            <h3 id="audit-title">NRO Graph Audit</h3>
-            <p class="section-copy">Only the NonRepudiableOrigin VC received from the CSS is visualized here for the selected protected resource.</p>
+            <p class="card-kicker">Protected resource</p>
+            <h2 id="resource-title">Patient file</h2>
           </div>
-          <div class="audit-panel-actions">
-            <span id="auditGraphCount" class="audit-count">No NRO graphs yet</span>
-            <button id="refreshAuditGraphButton" class="secondary-action audit-refresh-button" type="button">Refresh NRO</button>
+          <span id="resourceStateLabel" class="state-chip">Locked until SSI approval</span>
+        </div>
+
+        <label class="field-label" for="searchBar">Resource URL</label>
+        <input id="searchBar" class="text-input" name="searchBar" type="text"
+          value="http://localhost:3002/my-pod/test-folder/dual-mode-resource.txt">
+
+        <div class="restart-row" hidden>
+          <p class="pane-copy">The exchange is over. Start a new request to read or write again.</p>
+          <button id="restartBtn" class="btn btn-secondary" type="button">New request</button>
+        </div>
+
+        <div class="mode-tabs" role="tablist" aria-label="Operation">
+          <button class="mode-tab is-active" type="button" role="tab" aria-selected="true" data-mode="read">Read</button>
+          <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="write">Write</button>
+        </div>
+
+        <div class="mode-pane" data-pane="read">
+          <p class="pane-copy">Reads the resource. If the server grants a non-repudiable read, you choose who releases the
+            key: the server, or the TTP.</p>
+          <div class="pane-actions">
+            <button id="getBtn" class="btn btn-primary" name="getBtn" type="button">Request access</button>
           </div>
         </div>
 
-        <div class="audit-panel-body">
-          <p id="auditGraphStatus" class="audit-status">The saved graph of the NRO received from the CSS will appear here after a verified exchange.</p>
-          <div id="auditGraphRecords" class="audit-records" aria-live="polite"></div>
+        <div class="mode-pane" data-pane="write" hidden>
+          <label class="field-label" for="writeContent">New content</label>
+          <textarea id="writeContent" class="text-input" name="writeContent" rows="4">Updated record written by the clinic.</textarea>
+          <label class="switch">
+            <input id="withholdKey" type="checkbox">
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-text"><strong>Withhold the key</strong>Simulates the app going offline: the server recovers
+              the key from the TTP after its timeout.</span>
+          </label>
+          <div class="pane-actions">
+            <button id="writeBtn" class="btn btn-primary" name="writeBtn" type="button">Write resource</button>
+          </div>
+        </div>
+
+        <div id="resourceStage" class="resource-stage" data-state="locked">
+          <pre id="responseArea" name="responseArea"></pre>
+          <div id="resourceOverlay" class="resource-overlay">
+            <div class="resource-overlay-card">
+              <p id="resourceOverlayEyebrow" class="resource-overlay-eyebrow">Protected Resource</p>
+              <h4 id="resourceOverlayTitle">Resource locked</h4>
+              <p id="resourceOverlayMessage">The patient file stays hidden until the user logs in with SSI and accepts the
+                credential exchange.</p>
+            </div>
+          </div>
         </div>
       </section>
+
+    </div>
+
+    <!-- Evidence stored by this app -->
+    <section class="card audit-panel" aria-labelledby="audit-title">
+      <div class="card-header">
+        <div>
+          <p class="card-kicker">Internal audit</p>
+          <h2 id="audit-title">Non-repudiation evidence</h2>
+          <p class="card-copy">Credentials signed by the server on the commitment C and verified by this app, for the
+            selected resource: the NRO of each read and the NRR of each write.</p>
+        </div>
+        <div class="audit-panel-actions">
+          <span id="auditGraphCount" class="state-chip">No evidence yet</span>
+          <button id="refreshAuditGraphButton" class="btn btn-secondary" type="button">Refresh</button>
+        </div>
+      </div>
+      <p id="auditGraphStatus" class="audit-status">The evidence will appear here after a non-repudiable read or write.</p>
+      <div id="auditGraphRecords" class="audit-records" aria-live="polite"></div>
     </section>
   </main>
 </body>

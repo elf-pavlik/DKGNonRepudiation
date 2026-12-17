@@ -10,6 +10,12 @@
 //  - h   = H(R, salt)
 //  - h_K = H(K_R)
 //  - C   = H(DID_V, DID_A, DID_U, URI, n_c, H(E), Y, h, h_K)
+//
+// Non-repudiable write (paper Section 2.3.3): the App is the originator and the server the recipient,
+// and the key is wrapped with K_at, the K_ttp the App shares with the TTP. Separate tags keep a write
+// Y/C from ever being accepted as a read one, and vice versa.
+//  - Y_w = kid . AEAD_{K_at}(K_W, DID_V, n_c, H(E))
+//  - C_w = H(DID_A, DID_V, DID_U, URI, n_c, H(E), Y_w, h, h_K)
 
 const {
     createCipheriv,
@@ -37,13 +43,18 @@ const TAG_KTTP = 'VERA-Kttp'
 const TAG_KEX_CSS = 'VERA-KEX-CSS'
 const TAG_KEX_TTP = 'VERA-KEX-TTP'
 const TAG_TTP_RECEIPT = 'VERA-M17'
+const TAG_Y_WRITE = 'VERA-Yw'
+const TAG_C_WRITE = 'VERA-Cw'
+const TAG_TTP_WRITE_RECEIPT = 'VERA-W7'
+const KEY_LENGTH = 32
 
 function toBase64Url(data) {
-    return Buffer.from(data).toString('base64').replace(/\+/gu, '-').replace(/\//gu, '_').replace(/[=]+$/u, '')
+    // Node's native codec: same output as the CSS's toBase64Url (see VeraCrypto.ts).
+    return Buffer.from(data).toString('base64url')
 }
 
 function fromBase64Url(value) {
-    return Buffer.from(value.replace(/-/gu, '+').replace(/_/gu, '/'), 'base64')
+    return Buffer.from(value, 'base64url')
 }
 
 function sha256Hex(data) {
@@ -85,6 +96,32 @@ function hashKey(kR) {
 
 function computeCommitment({didV, didA, didU, uri, nc, hE, Y, h, hK}) {
     return sha256Hex(JSON.stringify([TAG_C, didV, didA, didU, uri, nc, hE, Y, h, hK]))
+}
+
+// Commitment of a non-repudiable write: same fields as C, with the originator (the App) first.
+function computeWriteCommitment({didV, didA, didU, uri, nc, hE, Y, h, hK}) {
+    return sha256Hex(JSON.stringify([TAG_C_WRITE, didA, didV, didU, uri, nc, hE, Y, h, hK]))
+}
+
+// Generates a fresh key and salt, and computes E, H(E), h and h_K for the given resource.
+function encryptResource(resource) {
+    const key = randomBytes(KEY_LENGTH)
+    const salt = toBase64Url(randomBytes(KEY_LENGTH))
+    const E = seal(key, Buffer.from(JSON.stringify({resource, salt}), 'utf8'), TAG_E)
+    return {key, salt, E, hE: hashCiphertext(E), h: hashSaltedResource(resource, salt), hK: hashKey(key)}
+}
+
+// Wraps K_W under K_at, bound to the server the resource is written to, the VPR nonce and the ciphertext.
+function wrapWriteKey({kid, key}, kW, didV, nc, hE) {
+    const plaintext = Buffer.from(JSON.stringify({kW: toBase64Url(kW), didV, nc, hE}), 'utf8')
+    return `${kid}.${seal(key, plaintext, TAG_Y_WRITE)}`
+}
+
+// Opens Y_w with K_at, returning K_W and the DID_V, n_c and H(E) it is bound to.
+function unwrapWriteKey(ttpKey, Y) {
+    const {sealed} = splitKid(Y)
+    const {kW, didV, nc, hE} = JSON.parse(open(ttpKey, sealed, TAG_Y_WRITE).toString('utf8'))
+    return {kW: fromBase64Url(kW), didV, nc, hE}
 }
 
 // Decrypts E with the released K_R and checks it against h. Throws if K_R is wrong, E was
@@ -145,6 +182,7 @@ module.exports = {
     TAG_KEX_CSS,
     TAG_KEX_TTP,
     TAG_TTP_RECEIPT,
+    TAG_TTP_WRITE_RECEIPT,
     toBase64Url,
     fromBase64Url,
     sha256Hex,
@@ -154,6 +192,10 @@ module.exports = {
     hashSaltedResource,
     hashKey,
     computeCommitment,
+    computeWriteCommitment,
+    encryptResource,
+    wrapWriteKey,
+    unwrapWriteKey,
     decryptResource,
     splitKid,
     unwrapKey,

@@ -1,0 +1,63 @@
+# Reference environment for the benchmark: every party gets dedicated physical cores (cpuset, one
+# hyperthread per core), a hard memory limit without swap, and no tracing. The pod storage of the CSS
+# is a fixed-size tmpfs mounted on /pod, so the disk available to it is bounded and its I/O does not
+# depend on the other tenants of the host disk; at every start the pod shipped in the image (/data)
+# is copied into it. Its pages count against the memory limit of the CSS.
+#
+#   docker compose -p dkgnonrepudiation -f docker-compose.yml -f benchmark/docker-compose.reference.yml up -d
+#   benchmark/run_reference.sh
+#
+# Back to the normal demo: the same `up -d` without the second -f.
+#
+# Cores 44-55 of the host (56 cores / 112 threads, Xeon w9-3495X): 44-45 CSS, 46-47 app 1,
+# 48-49 app 2, 50-51 wallet, 52 TTP, 53 did-host, 54 issuer, 55 the benchmark client.
+
+x-reference-node: &no-tracing
+  NODE_OPTIONS: ""
+
+services:
+  solid-css:
+    cpuset: "44,45"
+    mem_limit: 3g          # 2 GB for the server + the 1 GB pod tmpfs
+    memswap_limit: 3g
+    environment: *no-tracing
+    entrypoint: ["sh", "-c", "cp -a /data/. /pod/ && exec node bin/server.js \"$$@\"", "css"]
+    command: -c config/file-vc.json -f /pod -b http://localhost:3002/ -p 3002
+    tmpfs:
+      - /pod:size=1g
+
+  demo-app-1:
+    cpuset: "46,47"
+    mem_limit: 1g
+    memswap_limit: 1g
+    environment: *no-tracing
+
+  demo-app-2:
+    cpuset: "48,49"
+    mem_limit: 1g
+    memswap_limit: 1g
+    environment: *no-tracing
+
+  demo-user:
+    cpuset: "50,51"
+    mem_limit: 1g
+    memswap_limit: 1g
+    environment: *no-tracing
+
+  demo-ttp:
+    cpuset: "52"
+    mem_limit: 512m
+    memswap_limit: 512m
+    environment: *no-tracing
+
+  did-host:
+    cpuset: "53"
+    mem_limit: 256m
+    memswap_limit: 256m
+
+  secure-issuer:
+    cpuset: "54"
+    mem_limit: 768m
+    memswap_limit: 768m
+    environment: *no-tracing
+

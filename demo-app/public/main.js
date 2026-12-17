@@ -1,5 +1,8 @@
 const searchBar = document.querySelector('#searchBar');
 const getBtn = document.querySelector('#getBtn');
+const writeBtn = document.querySelector('#writeBtn');
+const writeContent = document.querySelector('#writeContent');
+const withholdKey = document.querySelector('#withholdKey');
 const responseArea = document.querySelector('#responseArea');
 const invitationContainer = document.querySelector('#invitation');
 let connectInvitationButton = document.querySelector('#connectInvitationButton');
@@ -318,356 +321,170 @@ function getPrimaryProof(credential) {
     return undefined;
 }
 
-function buildAuditChipMarkup(values, fallbackLabel) {
-    if (!values.length) {
-        return `<span class="audit-chip">${escapeHtml(fallbackLabel)}</span>`;
+// What a stored record is evidence of. The records are the credentials signed by the server and
+// verified by this app: the NRO of a read, or the NRR of a write.
+function describeEvidence(credential) {
+    const types = getCredentialTypes(credential);
+    if (types.some((type) => /Destination/i.test(type))) {
+        return {kind: 'NRR', operation: 'write', label: 'Receipt of a write',
+            meaning: 'The server acknowledges that it received the resource written by this app.'};
+    }
+    return {kind: 'NRO', operation: 'read', label: 'Origin of a read',
+        meaning: 'The server attests that it released the resource to this app.'};
+}
+
+function lastSegment(value) {
+    try {
+        const parsed = new URL(String(value));
+        return parsed.pathname.split('/').filter(Boolean).pop() || parsed.hostname;
+    } catch {
+        return String(value ?? '');
+    }
+}
+
+// Short, human-readable name of a did:web (its host and path), or just the fragment of a key id.
+function shortDid(value) {
+    if (!value) {
+        return 'Not available';
+    }
+    const [did, fragment] = String(value).split('#');
+    const parts = did.split(':');
+    const name = parts[0] === 'did' && parts[1] === 'web' ? parts.slice(2).join(':') : did;
+    const readable = name.replace(/^raw\.githubusercontent\.com:biagioboi:/, '').replace(/:public$/, '').replace(/:main$/, '');
+    return fragment ? `#${fragment}` : readable;
+}
+
+// Node values are cut to what fits in the box (13px monospace); the full value is in the tooltip.
+const NODE_VALUE_CHARS = 26;
+
+function svgNode({x, y, w = 230, h = 58, caption, value, full, variant}) {
+    return `
+        <g class="evidence-node evidence-node--${variant}">
+            <title>${escapeHtml(`${caption}: ${full ?? value}`)}</title>
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"></rect>
+            <text class="evidence-node-caption" x="${x + 14}" y="${y + 21}">${escapeHtml(caption)}</text>
+            <text class="evidence-node-value" x="${x + 14}" y="${y + 42}">${escapeHtml(truncateMiddle(value, NODE_VALUE_CHARS - 9, 8))}</text>
+        </g>`;
+}
+
+// Straight edge between the borders of two nodes, with its predicate on a pill at the midpoint.
+function svgEdge(from, to, label) {
+    const x1 = from.x + (to.x > from.x + from.w / 2 ? from.w : to.x + to.w < from.x + from.w / 2 ? 0 : from.w / 2);
+    const y1 = from.y + (x1 === from.x + from.w / 2 ? (to.y > from.y ? from.h : 0) : from.h / 2);
+    const x2 = to.x + (from.x > to.x + to.w / 2 ? to.w : from.x + from.w < to.x + to.w / 2 ? 0 : to.w / 2);
+    const y2 = to.y + (x2 === to.x + to.w / 2 ? (from.y > to.y ? to.h : 0) : to.h / 2);
+    const mx = (x1 + x2) / 2;
+    const my = (y1 + y2) / 2;
+    const width = label.length * 6.4 + 14;
+    return `
+        <g class="evidence-edge">
+            <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#evidence-arrow)"></line>
+            <rect x="${mx - width / 2}" y="${my - 11}" width="${width}" height="22" rx="11"></rect>
+            <text x="${mx}" y="${my + 4}">${escapeHtml(label)}</text>
+        </g>`;
+}
+
+// One graph for the whole credential: who signed it, about whom, on which commitment, and with which proof.
+function buildEvidenceGraphSvg(record) {
+    const credential = record.nro ?? {};
+    const evidence = describeEvidence(credential);
+    const proof = getPrimaryProof(credential) ?? {};
+    const issuerDid = record.issuerDid ?? credential.issuer;
+    const subjectDid = getCredentialSubjectId(credential) ?? record.requesterDid;
+    const commitment = getPrimaryCredentialSubject(credential)?.signedHash ?? record.messageHash;
+    const verificationMethod = getCredentialVerificationMethod(credential) ?? record.signerKid;
+
+    const n = {
+        issuer: {x: 20, y: 40, caption: 'Signed by (server)', value: shortDid(issuerDid), full: issuerDid, variant: 'identity'},
+        credential: {x: 385, y: 40, caption: `${evidence.kind} credential`, value: getCredentialTypes(credential)[0] ?? evidence.kind,
+            full: credential.id, variant: 'credential'},
+        subject: {x: 750, y: 40, caption: 'Issued to (app)', value: shortDid(subjectDid), full: subjectDid, variant: 'identity'},
+        commitment: {x: 750, y: 160, caption: 'Commitment C', value: commitment ?? 'Not available', full: commitment, variant: 'hash'},
+        proof: {x: 385, y: 160, caption: 'Proof', value: `${proof.type ?? 'Not available'}`, full: JSON.stringify(proof), variant: 'proof'},
+        key: {x: 20, y: 160, caption: 'Verification key', value: shortDid(verificationMethod), full: verificationMethod, variant: 'identity'},
+        signature: {x: 385, y: 280, caption: 'Signature (JWS)',
+            value: proof.jws ?? 'Not available', full: proof.jws, variant: 'signature'},
+    };
+    for (const node of Object.values(n)) {
+        node.w = 230;
+        node.h = 58;
     }
 
-    return values
-        .map((value) => `<span class="audit-chip">${escapeHtml(value)}</span>`)
-        .join('');
+    return `
+        <svg class="evidence-graph" viewBox="0 0 1000 356" role="img" aria-label="Graph of the ${escapeHtml(evidence.kind)} credential ${escapeHtml(credential.id ?? '')}">
+            <defs>
+                <marker id="evidence-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z"></path>
+                </marker>
+            </defs>
+            ${svgEdge(n.credential, n.issuer, 'issuer')}
+            ${svgEdge(n.credential, n.subject, 'credentialSubject')}
+            ${svgEdge(n.subject, n.commitment, 'signedHash')}
+            ${svgEdge(n.credential, n.proof, 'proof')}
+            ${svgEdge(n.proof, n.key, 'verificationMethod')}
+            ${svgEdge(n.proof, n.signature, 'jws')}
+            ${Object.values(n).map(svgNode).join('')}
+        </svg>`;
 }
 
-function buildAuditGraphSvg(record) {
-    const nroCredential = record.nro ?? {};
-    const issuerDid = record.issuerDid ?? nroCredential.issuer;
-    const subjectDid = getCredentialSubjectId(nroCredential) ?? record.requesterDid;
-    const signedHash = nroCredential.signedHash ?? record.messageHash;
-    const verificationMethod = getCredentialVerificationMethod(nroCredential) ?? record.signerKid;
-    const nroType = getCredentialTypes(nroCredential)[0] ?? 'NonRepudiableOrigin';
-
-    const nodes = [
-        {
-            id: 'issuer',
-            label: 'Issuer',
-            title: 'Credential Issuer',
-            subtitle: formatDidOrUri(issuerDid),
-            fullValue: issuerDid,
-            variant: 'identity',
-            x: 170,
-            y: 40,
-        },
-        {
-            id: 'subject',
-            label: 'Subject',
-            title: 'Credential Subject',
-            subtitle: formatDidOrUri(subjectDid),
-            fullValue: subjectDid,
-            variant: 'identity',
-            x: 60,
-            y: 142,
-        },
-        {
-            id: 'nro',
-            label: 'NRO VC',
-            title: 'NonRepudiableOrigin VC',
-            subtitle: nroType,
-            fullValue: JSON.stringify(nroCredential),
-            variant: 'nro',
-            x: 170,
-            y: 142,
-        },
-        {
-            id: 'hash',
-            label: 'Hash',
-            title: 'Signed Hash',
-            subtitle: truncateMiddle(signedHash, 10, 8),
-            fullValue: signedHash,
-            variant: 'hash',
-            x: 280,
-            y: 142,
-        },
-        {
-            id: 'proof',
-            label: 'Proof',
-            title: 'Verification Method',
-            subtitle: formatDidOrUri(verificationMethod),
-            fullValue: verificationMethod,
-            variant: 'proof',
-            x: 170,
-            y: 242,
-        },
-    ];
-
-    const nodeById = new Map(nodes.map((node) => [node.id, node]));
-    const edges = [
-        {from: 'issuer', to: 'nro', label: 'issuedBy', labelX: 180, labelY: 88},
-        {from: 'subject', to: 'nro', label: 'subject', labelX: 105, labelY: 126},
-        {from: 'nro', to: 'hash', label: 'signedHash', labelX: 218, labelY: 126},
-        {from: 'nro', to: 'proof', label: 'proof', labelX: 183, labelY: 198},
-    ];
-
+function buildDetailRow(label, value, {mono = true} = {}) {
     return `
-        <svg class="audit-graph-svg" viewBox="0 0 340 282" role="img" aria-label="NRO knowledge graph for audit record ${escapeHtml(record.id)}">
-            ${edges.map((edge) => {
-                const from = nodeById.get(edge.from);
-                const to = nodeById.get(edge.to);
-                return `
-                    <line class="audit-graph-link" x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}"></line>
-                    <text class="audit-graph-label" x="${edge.labelX}" y="${edge.labelY}">${escapeHtml(edge.label)}</text>
-                `;
-            }).join('')}
-            ${nodes.map((node) => `
-                <g class="audit-graph-node audit-graph-node--${node.variant}">
-                    <title>${escapeHtml(`${node.title}: ${node.fullValue ?? 'Not available'}`)}</title>
-                    <circle cx="${node.x}" cy="${node.y}" r="${node.id === 'nro' ? 36 : 28}"></circle>
-                    <text x="${node.x}" y="${node.y - 4}">
-                        <tspan x="${node.x}" dy="0">${escapeHtml(node.label)}</tspan>
-                        <tspan x="${node.x}" dy="12">${escapeHtml(truncateMiddle(node.subtitle, 11, 8))}</tspan>
-                    </text>
-                </g>
-            `).join('')}
-        </svg>
-    `;
-}
-
-function buildProofGraphSvg(record) {
-    const nroCredential = record.nro ?? {};
-    const proof = getPrimaryProof(nroCredential) ?? {};
-    const verificationMethod = typeof proof?.verificationMethod === 'string'
-        ? proof.verificationMethod
-        : record.signerKid;
-    const proofPurpose = typeof proof?.proofPurpose === 'string'
-        ? proof.proofPurpose
-        : 'assertionMethod';
-    const proofCreated = typeof proof?.created === 'string'
-        ? proof.created
-        : record.verifiedAt;
-    const proofType = typeof proof?.type === 'string'
-        ? proof.type
-        : 'Linked Data Proof';
-    const proofJws = typeof proof?.jws === 'string'
-        ? proof.jws
-        : undefined;
-
-    const nodes = [
-        {
-            id: 'proof',
-            label: 'Proof',
-            title: 'Credential Proof',
-            subtitle: proofType,
-            fullValue: JSON.stringify(proof),
-            variant: 'proof',
-            x: 170,
-            y: 54,
-        },
-        {
-            id: 'method',
-            label: 'Method',
-            title: 'Verification Method',
-            subtitle: formatDidOrUri(verificationMethod),
-            fullValue: verificationMethod,
-            variant: 'identity',
-            x: 62,
-            y: 168,
-        },
-        {
-            id: 'purpose',
-            label: 'Purpose',
-            title: 'Proof Purpose',
-            subtitle: proofPurpose,
-            fullValue: proofPurpose,
-            variant: 'meta',
-            x: 170,
-            y: 168,
-        },
-        {
-            id: 'created',
-            label: 'Created',
-            title: 'Proof Creation Time',
-            subtitle: formatAuditDate(proofCreated),
-            fullValue: proofCreated,
-            variant: 'meta',
-            x: 278,
-            y: 168,
-        },
-        {
-            id: 'signature',
-            label: 'JWS',
-            title: 'Proof Signature',
-            subtitle: truncateMiddle(proofJws ?? 'Not available', 10, 8),
-            fullValue: proofJws,
-            variant: 'signature',
-            x: 170,
-            y: 260,
-        },
-    ];
-
-    const nodeById = new Map(nodes.map((node) => [node.id, node]));
-    const edges = [
-        {from: 'proof', to: 'method', label: 'verificationMethod', labelX: 78, labelY: 112},
-        {from: 'proof', to: 'purpose', label: 'proofPurpose', labelX: 183, labelY: 118},
-        {from: 'proof', to: 'created', label: 'created', labelX: 264, labelY: 112},
-        {from: 'proof', to: 'signature', label: 'jws', labelX: 181, labelY: 214},
-    ];
-
-    return `
-        <svg class="audit-graph-svg audit-graph-svg--proof" viewBox="0 0 340 300" role="img" aria-label="Proof graph for audit record ${escapeHtml(record.id)}">
-            ${edges.map((edge) => {
-                const from = nodeById.get(edge.from);
-                const to = nodeById.get(edge.to);
-                return `
-                    <line class="audit-graph-link" x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}"></line>
-                    <text class="audit-graph-label" x="${edge.labelX}" y="${edge.labelY}">${escapeHtml(edge.label)}</text>
-                `;
-            }).join('')}
-            ${nodes.map((node) => `
-                <g class="audit-graph-node audit-graph-node--${node.variant}">
-                    <title>${escapeHtml(`${node.title}: ${node.fullValue ?? 'Not available'}`)}</title>
-                    <circle cx="${node.x}" cy="${node.y}" r="${node.id === 'proof' ? 34 : 28}"></circle>
-                    <text x="${node.x}" y="${node.y - 4}">
-                        <tspan x="${node.x}" dy="0">${escapeHtml(node.label)}</tspan>
-                        <tspan x="${node.x}" dy="12">${escapeHtml(truncateMiddle(node.subtitle, 11, 8))}</tspan>
-                    </text>
-                </g>
-            `).join('')}
-        </svg>
-    `;
-}
-
-function buildAuditFactMarkup(label, value) {
-    return `
-        <div class="audit-fact">
-            <span class="audit-fact-label">${escapeHtml(label)}</span>
-            <p class="audit-fact-value" title="${escapeHtml(value ?? 'Not available')}">${escapeHtml(value ?? 'Not available')}</p>
-        </div>
-    `;
-}
-
-function buildAuditDetailItemMarkup(label, value, {fullWidth = false, code = false} = {}) {
-    const normalizedValue = value ?? 'Not available';
-
-    return `
-        <div class="audit-detail-item${fullWidth ? ' audit-detail-item--full' : ''}">
-            <span class="audit-detail-label">${escapeHtml(label)}</span>
-            ${code
-                ? `<pre class="audit-detail-code">${escapeHtml(normalizedValue)}</pre>`
-                : `<p class="audit-detail-value" title="${escapeHtml(normalizedValue)}">${escapeHtml(normalizedValue)}</p>`}
-        </div>
-    `;
-}
-
-function buildAuditNodeSectionMarkup({title, subtitle, items, modifier = ''}) {
-    return `
-        <section class="audit-node-section${modifier ? ` audit-node-section--${modifier}` : ''}">
-            <div class="audit-node-section-heading">
-                <strong>${escapeHtml(title)}</strong>
-                <span>${escapeHtml(subtitle)}</span>
-            </div>
-            <div class="audit-node-grid">
-                ${items.join('')}
-            </div>
-        </section>
-    `;
+        <dt>${escapeHtml(label)}</dt>
+        <dd class="${mono ? 'is-mono' : ''}">${escapeHtml(value ?? 'Not available')}</dd>`;
 }
 
 function buildAuditCardMarkup(record, index) {
-    const nroCredential = record.nro ?? {};
-    const subjectNode = getPrimaryCredentialSubject(nroCredential) ?? {};
-    const issuerDid = record.issuerDid ?? nroCredential.issuer;
-    const subjectDid = getCredentialSubjectId(nroCredential) ?? record.requesterDid;
-    const subjectResource = typeof subjectNode?.requestedResource === 'string'
-        ? subjectNode.requestedResource
-        : record.requestedResource;
-    const signedHash = nroCredential.signedHash ?? record.messageHash;
-    const proof = getPrimaryProof(nroCredential) ?? {};
-    const verificationMethod = getCredentialVerificationMethod(nroCredential) ?? record.signerKid;
-    const credentialId = typeof nroCredential?.id === 'string' ? nroCredential.id : 'Not available';
-    const issuanceDate = typeof nroCredential?.issuanceDate === 'string'
-        ? formatAuditDate(nroCredential.issuanceDate)
-        : 'Not available';
-    const proofType = typeof proof?.type === 'string' ? proof.type : 'Not available';
-    const proofPurpose = typeof proof?.proofPurpose === 'string' ? proof.proofPurpose : 'Not available';
-    const proofCreated = typeof proof?.created === 'string' ? formatAuditDate(proof.created) : 'Not available';
-    const proofJws = typeof proof?.jws === 'string' ? proof.jws : 'Not available';
-    const proofJson = Object.keys(proof).length ? JSON.stringify(proof, null, 2) : 'Not available';
-    const subjectJson = Object.keys(subjectNode).length ? JSON.stringify(subjectNode, null, 2) : 'Not available';
-    const credentialTypes = getCredentialTypes(nroCredential);
-
-    const issuerSection = buildAuditNodeSectionMarkup({
-        title: 'Issuer Node',
-        subtitle: 'Details of the node that issued the NRO VC.',
-        items: [
-            buildAuditDetailItemMarkup('Issuer DID', issuerDid),
-            buildAuditDetailItemMarkup('Credential ID', credentialId),
-            buildAuditDetailItemMarkup('Issuance Date', issuanceDate),
-        ],
-    });
-
-    const subjectSection = buildAuditNodeSectionMarkup({
-        title: 'Subject Node',
-        subtitle: 'Details of the credential subject linked by the NRO.',
-        items: [
-            buildAuditDetailItemMarkup('Subject DID', subjectDid),
-            buildAuditDetailItemMarkup('Requested Resource', subjectResource),
-            buildAuditDetailItemMarkup('Subject Payload', subjectJson, {fullWidth: true, code: true}),
-        ],
-    });
-
-    const proofSection = buildAuditNodeSectionMarkup({
-        title: 'Proof Node',
-        subtitle: 'Details of the proof graph embedded in the NRO VC.',
-        modifier: 'proof',
-        items: [
-            buildAuditDetailItemMarkup('Proof Type', proofType),
-            buildAuditDetailItemMarkup('Verification Method', verificationMethod),
-            buildAuditDetailItemMarkup('Proof Purpose', proofPurpose),
-            buildAuditDetailItemMarkup('Proof Created', proofCreated),
-            buildAuditDetailItemMarkup('Signed Hash', signedHash),
-            buildAuditDetailItemMarkup('Credential Type', credentialTypes.join(', ') || 'NonRepudiableOrigin'),
-            buildAuditDetailItemMarkup('JWS', proofJws, {fullWidth: true, code: true}),
-            buildAuditDetailItemMarkup('Proof Payload', proofJson, {fullWidth: true, code: true}),
-        ],
-    });
+    const credential = record.nro ?? {};
+    const evidence = describeEvidence(credential);
+    const proof = getPrimaryProof(credential) ?? {};
+    const issuerDid = record.issuerDid ?? credential.issuer;
+    const subjectDid = getCredentialSubjectId(credential) ?? record.requesterDid;
+    const commitment = getPrimaryCredentialSubject(credential)?.signedHash ?? record.messageHash;
 
     return `
-        <article class="audit-record-card audit-record-card--nro">
-            <div class="audit-record-header">
-                <div>
-                    <p class="eyebrow">CSS Credential</p>
-                    <h4>NRO Graph ${index + 1}</h4>
-                </div>
-                <span class="audit-record-time">${escapeHtml(formatAuditDate(record.verifiedAt))}</span>
+        <details class="evidence-card evidence-card--${evidence.kind.toLowerCase()}"${index === 0 ? ' open' : ''}>
+            <summary class="evidence-summary">
+                <span class="evidence-badge">${escapeHtml(evidence.kind)}</span>
+                <span class="evidence-summary-main">
+                    <strong>${escapeHtml(evidence.label)} · ${escapeHtml(lastSegment(record.requestedResource))}</strong>
+                    <span>${escapeHtml(evidence.meaning)}</span>
+                </span>
+                <span class="evidence-summary-meta">
+                    <span>${escapeHtml(formatAuditDate(record.verifiedAt))}</span>
+                    <code title="${escapeHtml(commitment)}">C ${escapeHtml(truncateMiddle(commitment, 8, 6))}</code>
+                </span>
+            </summary>
+            <div class="evidence-body">
+                <div class="evidence-graph-frame">${buildEvidenceGraphSvg(record)}</div>
+                <dl class="evidence-details">
+                    ${buildDetailRow('Resource', record.requestedResource)}
+                    ${buildDetailRow('Signed by', issuerDid)}
+                    ${buildDetailRow('Issued to', subjectDid)}
+                    ${buildDetailRow('Commitment C', commitment)}
+                    ${buildDetailRow('Credential ID', credential.id)}
+                    ${buildDetailRow('Issued', formatAuditDate(credential.issuanceDate), {mono: false})}
+                    ${buildDetailRow('Verified by this app', formatAuditDate(record.verifiedAt), {mono: false})}
+                    ${buildDetailRow('Proof', `${proof.type ?? 'Not available'} · ${proof.proofPurpose ?? ''}`, {mono: false})}
+                    ${buildDetailRow('Verification key', proof.verificationMethod ?? record.signerKid)}
+                </dl>
+                <details class="evidence-raw">
+                    <summary>Raw credential (JSON)</summary>
+                    <pre>${escapeHtml(JSON.stringify(credential, null, 2))}</pre>
+                </details>
             </div>
-            <div class="audit-record-body">
-                <div class="audit-graph-stack">
-                    <section class="audit-graph-section">
-                        <div class="audit-graph-section-heading">
-                            <strong>NRO Graph</strong>
-                            <span>The credential and its direct relationships.</span>
-                        </div>
-                        <div class="audit-graph-viewport">
-                            ${buildAuditGraphSvg(record)}
-                        </div>
-                    </section>
-                    <section class="audit-graph-section">
-                        <div class="audit-graph-section-heading">
-                            <strong>Proof Subgraph</strong>
-                            <span>The internal structure of the proof embedded in the NRO.</span>
-                        </div>
-                        <div class="audit-graph-viewport audit-graph-viewport--proof">
-                            ${buildProofGraphSvg(record)}
-                        </div>
-                    </section>
-                </div>
-                <div class="audit-details-stack">
-                    ${issuerSection}
-                    ${subjectSection}
-                    ${proofSection}
-                </div>
-            </div>
-        </article>
+        </details>
     `;
 }
 
 function renderAuditGraphRecords(records, requestedResource) {
     if (!records.length) {
         auditGraphRecords.innerHTML = '';
-        setAuditGraphCountLabel('0 NRO graphs');
+        auditGraphStatus.hidden = false;
+        setAuditGraphCountLabel('No evidence');
         setAuditGraphStatus(
             requestedResource
-                ? `No saved NRO graph was found yet for ${requestedResource}. Complete a verified exchange with the CSS and refresh this panel.`
-                : 'No saved NRO graphs were found yet. Complete a verified exchange with the CSS and refresh this panel.',
+                ? `No evidence stored yet for ${lastSegment(requestedResource)}. Complete a non-repudiable read or write and refresh.`
+                : 'No evidence stored yet. Complete a non-repudiable read or write and refresh.',
             'neutral'
         );
         return;
@@ -683,13 +500,10 @@ function renderAuditGraphRecords(records, requestedResource) {
         .map((record, index) => buildAuditCardMarkup(record, index))
         .join('');
 
-    setAuditGraphCountLabel(`${sortedRecords.length} saved ${sortedRecords.length === 1 ? 'NRO graph' : 'NRO graphs'}`);
-    setAuditGraphStatus(
-        requestedResource
-            ? `Showing ${sortedRecords.length} saved ${sortedRecords.length === 1 ? 'NRO graph' : 'NRO graphs'} for the current protected resource.`
-            : `Showing ${sortedRecords.length} saved ${sortedRecords.length === 1 ? 'NRO graph' : 'NRO graphs'} across all protected resources.`,
-        'success'
-    );
+    const reads = sortedRecords.filter((record) => describeEvidence(record.nro).kind === 'NRO').length;
+    const writes = sortedRecords.length - reads;
+    setAuditGraphCountLabel(`${reads} NRO · ${writes} NRR`);
+    auditGraphStatus.hidden = true;
 }
 
 async function refreshAuditGraphs({requestedResource = searchBar.value} = {}) {
@@ -697,13 +511,9 @@ async function refreshAuditGraphs({requestedResource = searchBar.value} = {}) {
     const currentRequestId = ++auditGraphRequestId;
 
     refreshAuditGraphButton.disabled = true;
-    setAuditGraphCountLabel('Loading NRO...');
-    setAuditGraphStatus(
-        normalizedResource
-            ? `Loading the saved NRO graph for ${normalizedResource}...`
-            : 'Loading the saved NRO graphs...',
-        'loading'
-    );
+    setAuditGraphCountLabel('Loading...');
+    auditGraphStatus.hidden = false;
+    setAuditGraphStatus('Loading the stored evidence...', 'loading');
 
     try {
         const response = await fetchJson(buildAuditQueryUrl({requestedResource: normalizedResource}));
@@ -719,8 +529,9 @@ async function refreshAuditGraphs({requestedResource = searchBar.value} = {}) {
         }
 
         auditGraphRecords.innerHTML = '';
-        setAuditGraphCountLabel('NRO query failed');
-        setAuditGraphStatus('Unable to load the saved NRO graphs from the internal audit endpoint.', 'error');
+        setAuditGraphCountLabel('Query failed');
+        auditGraphStatus.hidden = false;
+        setAuditGraphStatus('Unable to load the stored evidence from the internal audit endpoint.', 'error');
     } finally {
         if (currentRequestId === auditGraphRequestId) {
             refreshAuditGraphButton.disabled = false;
@@ -866,7 +677,7 @@ function showInvitationSetupState() {
     invitationContainer.appendChild(invitationCard);
     connectInvitationButton.hidden = false;
     connectInvitationButton.disabled = true;
-    connectInvitationButton.textContent = 'Log In with SSI';
+    connectInvitationButton.textContent = 'Log in with SSI';
     connectInvitationButton.dataset.invitationUrl = '';
     setInvitationAssistMessage('Preparing the wallet sign-in. The button will become available in a moment.');
     setResourceOverlayState({
@@ -919,8 +730,52 @@ function finalizeUnlockedState(resourceContent) {
     setWorkflowProgress('view', true);
     setWorkflowStatus('Access granted. The protected resource is now visible.');
     setLoaderState('loaded');
-    getBtn.disabled = false;
+    setActionsEnabled(true);
+    setFlowPhase('done');
     void refreshAuditGraphs({requestedResource: searchBar.value});
+}
+
+// End of a non-repudiable write: either applied by the server (key released by this app), or
+// pending until the server recovers the key from the TTP.
+function finalizeWriteState(result) {
+    const applied = result.status === 'applied';
+    responseArea.textContent = applied
+        ? `Write applied by the server (HTTP ${result.serverStatus}).\n\nCommitment C\n${result.commitment}\n\nThe NRR signed by the server is stored below, in the evidence.`
+        : `NRR received, key withheld.\n\nCommitment C\n${result.commitment}\n\n${result.message}`;
+    resourceStage.classList.add('has-content');
+    setResourceOverlayState({
+        label: applied ? 'Write applied' : 'Write pending (TTP)',
+        eyebrow: applied ? 'Write completed' : 'Waiting for the TTP',
+        title: applied ? 'Resource written' : 'Key withheld',
+        message: applied
+            ? 'The server verified the NRO, returned its NRR and applied the write.'
+            : 'The server holds the encrypted resource and will recover the key from the TTP.',
+        state: 'unlocked',
+        hideAfterMs: 1200,
+    });
+    setWorkflowProgress('view', true);
+    setWorkflowStatus(applied
+        ? 'Write applied. The NRR of the server is stored in the evidence.'
+        : 'NRR received. The server will apply the write once the TTP releases the key.');
+    setLoaderState('loaded');
+    setActionsEnabled(true);
+    setFlowPhase('done');
+    void refreshAuditGraphs({requestedResource: searchBar.value});
+}
+
+function setActionsEnabled(enabled) {
+    getBtn.disabled = !enabled;
+    writeBtn.disabled = !enabled;
+}
+
+// The Read/Write controls are shown only before an exchange starts. While it runs they are hidden,
+// and once it is over they are replaced by a "New request" button; after an error they come back
+// directly, so that the request can be retried.
+function setFlowPhase(phase) {
+    const card = document.querySelector('.resource-card');
+    card.dataset.phase = phase;
+    searchBar.readOnly = phase !== 'idle';
+    document.querySelector('.restart-row').hidden = phase !== 'done';
 }
 
 function handleAccessError(error, fallbackMessage = 'Unable to unlock the protected resource.') {
@@ -953,7 +808,8 @@ function handleAccessError(error, fallbackMessage = 'Unable to unlock the protec
     setWorkflowProgress('request');
     setWorkflowStatus(`${fallbackMessage}${detail}`);
     setLoaderState('hidden');
-    getBtn.disabled = false;
+    setActionsEnabled(true);
+    setFlowPhase('idle');
 }
 
 function ensureInvitationControls() {
@@ -962,7 +818,7 @@ function ensureInvitationControls() {
         connectInvitationButton.type = 'button';
         connectInvitationButton.id = 'connectInvitationButton';
         connectInvitationButton.className = 'invitation-connect-button';
-        connectInvitationButton.textContent = 'Log In with SSI';
+        connectInvitationButton.textContent = 'Log in with SSI';
         connectInvitationButton.hidden = true;
         invitationContainer.insertAdjacentElement('afterend', connectInvitationButton);
     }
@@ -1104,7 +960,7 @@ function clearInvitation() {
     invitationContainer.hidden = true;
     connectInvitationButton.hidden = true;
     connectInvitationButton.disabled = false;
-    connectInvitationButton.textContent = 'Log In with SSI';
+    connectInvitationButton.textContent = 'Log in with SSI';
     connectInvitationButton.dataset.invitationUrl = '';
     setInvitationAssistMessage('');
 }
@@ -1124,14 +980,14 @@ function renderInvitation(invitation) {
 
     const invitationText = document.createElement('p');
     invitationText.textContent = invitation.qrcode
-        ? 'Scan the QR code with the SSI wallet or use the button below to continue.'
-        : 'Use the button below to continue the secure SSI wallet connection.';
+        ? 'Scan the QR code with the SSI wallet, or log in with the wallet extension.'
+        : 'Log in with the wallet extension to continue the secure connection.';
     invitationCard.appendChild(invitationText);
 
     invitationContainer.appendChild(invitationCard);
     connectInvitationButton.dataset.invitationUrl = invitation.url;
     connectInvitationButton.hidden = false;
-    connectInvitationButton.textContent = 'Log In with SSI';
+    connectInvitationButton.textContent = 'Log in with SSI';
     setInvitationAssistMessage('Scan the QR code or launch the wallet extension to continue.');
 
     if (invitation.qrcode) {
@@ -1146,7 +1002,32 @@ function renderInvitation(invitation) {
 
 resetResourcePreview();
 setWorkflowProgress('request');
-setWorkflowStatus('Click Request Access to start the SSI verification flow.');
+setWorkflowStatus('Choose Read or Write, then start the exchange.');
+
+setFlowPhase('idle');
+
+document.querySelector('#restartBtn').addEventListener('click', () => {
+    clearInvitation();
+    resetResourcePreview();
+    setWorkflowProgress('request');
+    setWorkflowStatus('Choose Read or Write, then start the exchange.');
+    setLoaderState('hidden');
+    setFlowPhase('idle');
+});
+
+// Read / Write tabs: one pane per operation, sharing the resource URL and the viewer.
+document.querySelectorAll('.mode-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+        document.querySelectorAll('.mode-tab').forEach((other) => {
+            const active = other === tab;
+            other.classList.toggle('is-active', active);
+            other.setAttribute('aria-selected', String(active));
+        });
+        document.querySelectorAll('.mode-pane').forEach((pane) => {
+            pane.hidden = pane.dataset.pane !== tab.dataset.mode;
+        });
+    });
+});
 setLoaderState('hidden');
 void refreshAuditGraphs({requestedResource: searchBar.value});
 
@@ -1159,10 +1040,10 @@ async function applyBranding() {
             document.title = `${identity.orgName} - Access Console`;
             const headingEl = document.querySelector('#heading');
             if (headingEl) {
-                headingEl.textContent = `${identity.orgName} - Clinical Records Access`;
+                headingEl.textContent = 'Clinical Records Access';
             }
         }
-        const eyebrowEl = document.querySelector('.eyebrow');
+        const eyebrowEl = document.querySelector('.app-header .eyebrow');
         if (eyebrowEl && identity.orgEyebrow) {
             eyebrowEl.textContent = identity.orgEyebrow;
         }
@@ -1193,7 +1074,8 @@ getBtn.onclick = async function () {
     issuer = identity.issuer;
     appName = identity.client;
 
-    getBtn.disabled = true;
+    setActionsEnabled(false);
+    setFlowPhase('running');
     clearInvitation();
     showPreparationState();
 
@@ -1207,6 +1089,27 @@ getBtn.onclick = async function () {
     //VcBasedrequestsFake();
     //Send requests following protocol - without user input and measure average time taken
     //speedTests(500);
+};
+
+writeBtn.onclick = async function () {
+    if (writeBtn.disabled || getBtn.disabled) {
+        return;
+    }
+
+    const identity = await fetchThisAppIdentity();
+    user = identity.agent;
+    issuer = identity.issuer;
+    appName = identity.client;
+
+    setActionsEnabled(false);
+    setFlowPhase('running');
+    clearInvitation();
+    showPreparationState();
+    try {
+        await VcBasedWriteDID();
+    } catch (error) {
+        handleAccessError(error, 'Unable to write the protected resource.');
+    }
 };
 
 document.addEventListener('click', async (event) => {
@@ -1454,6 +1357,8 @@ async function VcBasedrequestsDID() {
     // release the decryption key, then sign the NRR accordingly.
     setWorkflowStatus('Non-repudiable read only. Waiting for the user to choose who releases the decryption key...');
     setProgressPercent(85);
+    // E is the body of the response; the header carries Y, h, h_K and the NRO.
+    const encryptedResourceBody = await vpResponse.text();
     const useTtp = await askReleaseChoice();
     setWorkflowStatus(`Releasing the decryption key via the ${useTtp ? 'trusted third party' : 'Solid server'}...`);
     setProgressPercent(92);
@@ -1461,9 +1366,81 @@ async function VcBasedrequestsDID() {
         method: "POST",
         headers: {'Content-Type': 'application/json'},
         // The VPR carries DID_V (owner) and n_c (challenge), which the app needs to recompute C.
-        body: JSON.stringify({url, agent: user, encryptedResource: encryptedResourceHeader, vpr: serializedProofRequest, useTtp})
+        body: JSON.stringify({url, agent: user, encryptedResource: encryptedResourceHeader, E: encryptedResourceBody, vpr: serializedProofRequest, useTtp})
     });
     finalizeUnlockedState(releaseResult.content);
+}
+
+// Non-repudiable write (paper Section 2.3.3). Same authentication as the read - wallet login, `didvc`
+// request, VP from the user - but on a PUT. The app backend then runs the exchange with the server:
+// E, Y_w, h, h_K and its NRO (w1), the NRR of the server (w2), and the release of K_W (w3), unless the
+// key is withheld, in which case the server recovers it from the TTP.
+async function VcBasedWriteDID() {
+    const url = searchBar.value;
+    const content = writeContent.value;
+
+    showInvitationSetupState();
+    await delay(1000);
+    const invitation = await fetchJson(`${appBaseUrl}/generateInvitation`);
+    renderInvitation(invitation);
+
+    setWorkflowStatus('Invitation ready. Waiting for the user to log in with the SSI wallet...');
+    const identity = await fetchJson(`${appBaseUrl}/connectionIdentity?connectionId=${encodeURIComponent(invitation.connectionId)}`);
+    clearInvitation();
+    user = identity.did;
+
+    setWorkflowStatus(`Logged in as ${user}. Asking to write the resource...`);
+    const initialResponse = await fetch(url, {
+        method: "PUT",
+        headers: {
+            'didvc': 'true',
+            'agent': user,
+            'client': appName,
+            'issuer': issuer,
+            'Cache-Control': 'no-cache'
+        }
+    });
+    if (initialResponse.status !== 401) {
+        const errorMessage = await initialResponse.text().catch(() => '');
+        throw new Error(errorMessage || `Write request failed with status ${initialResponse.status}.`);
+    }
+
+    const didcommAuthenticate = parseDidcommAuthenticateHeader(initialResponse.headers.get('Www-Authenticate'));
+    const serializedProofRequest = didcommAuthenticate.proofRequest;
+    if (!serializedProofRequest) {
+        throw new Error('The resource server did not return a proof request.');
+    }
+    const proofRequest = deserializeProofRequest(serializedProofRequest);
+    if (proofRequest.presentation_definition?.requestACP?.target && url !== proofRequest.presentation_definition.requestACP.target) {
+        throw new Error("The resource server returned a mismatched target.");
+    }
+
+    const proofRequestPayload = buildProofRequestPayload(proofRequest, serializedProofRequest, invitation.connectionId);
+    showWalletApprovalState();
+    setWorkflowStatus('Writing requires a credential. Waiting for the user to approve sharing it...');
+    const proof = await postFormJson(`${appBaseUrl}/requestUserCredential`, proofRequestPayload);
+    showResourceUnlockingState();
+
+    const withhold = withholdKey.checked;
+    setWorkflowStatus(withhold
+        ? 'Sending the encrypted resource and the NRO; the key is withheld, the server will turn to the TTP...'
+        : 'Sending the encrypted resource and the NRO, then releasing the key...');
+    setProgressPercent(90);
+    const result = await fetchJson(`${appBaseUrl}/completeNonRepudiableWrite`, {
+        method: "POST",
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            url,
+            agent: user,
+            vpr: serializedProofRequest,
+            vp: JSON.stringify(proof),
+            content,
+            contentType: 'text/plain',
+            method: 'PUT',
+            withholdKey: withhold,
+        })
+    });
+    finalizeWriteState(result);
 }
 
 //Sends request to User app and ask for a VP

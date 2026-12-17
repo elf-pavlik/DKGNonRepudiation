@@ -1,0 +1,1 @@
+TTP write resolution (ms): [39, 32, 30, 33, 30] median 32

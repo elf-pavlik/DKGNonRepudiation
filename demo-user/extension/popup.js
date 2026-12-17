@@ -19,6 +19,9 @@ const launchParams = new URLSearchParams(window.location.search)
 const launchedInvitationUrl = launchParams.get('invitationUrl')
 const shouldAutoConnectInvitation = launchParams.get('autoConnect') === '1'
 let hasHandledLaunchedInvitation = false
+// Signature of what is on screen: re-rendering only when it changes keeps the selected credential
+// and the open sections while the wallet is polled.
+let lastRenderSignature = ''
 
 async function api(path, options = {}) {
   const response = await fetch(`${API_BASE}${path}`, {
@@ -56,246 +59,210 @@ function shortValue(value, fallback = 'Not available') {
   return `${value.slice(0, 24)}...${value.slice(-18)}`
 }
 
-function displayResource(value) {
-  if (!value) return 'Not available'
+// Readable name of a did:web: its host, without the path suffixes used by this demo.
+function didName(value, fallback = 'Unknown') {
+  if (!value) return fallback
+  const parts = String(value).split('#')[0].split(':')
+  if (parts[0] !== 'did') return value
+  if (parts[1] !== 'web') return shortValue(value)
+  const host = parts[2] || value
+  if (host === 'raw.githubusercontent.com') return parts.slice(4, 5).join('') || host
+  return host
+}
 
+function resourceName(value) {
   try {
     const url = new URL(value)
-    return `${url.origin}${url.pathname}`
-  } catch (error) {
-    return value
+    return {name: url.pathname.split('/').filter(Boolean).pop() || url.pathname, where: url.host}
+  } catch {
+    return {name: value || 'Unknown resource', where: ''}
   }
 }
 
-function describeProofRequester(proof) {
-  const connection = proof.connection || {}
-  return connection.label || connection.did || connection.invitationDid || proof.id || 'Not available'
+function timeAgo(value) {
+  const date = new Date(value)
+  if (!value || Number.isNaN(date.getTime())) return ''
+  const seconds = Math.round((Date.now() - date.getTime()) / 1000)
+  if (seconds < 45) return 'just now'
+  if (seconds < 3600) return `${Math.round(seconds / 60)} min ago`
+  if (seconds < 86400) return `${Math.round(seconds / 3600)} h ago`
+  return date.toLocaleDateString()
 }
 
-function renderProofRequestSummary(proof) {
-  const acpRequest = proof.acpRequest || {}
-
+function chip(label, value, {title = value, tone = ''} = {}) {
   return `
-    <section class="request-summary">
-      <div class="request-summary-header">
-        <strong>What is being requested</strong>
-        <span>Review these details before sharing a proof.</span>
-      </div>
-      <dl class="request-summary-grid">
-        <div class="request-summary-item">
-          <dt>Requested by</dt>
-          <dd>${escapeHtml(shortValue(describeProofRequester(proof)))}</dd>
-        </div>
-        <div class="request-summary-item">
-          <dt>Proof holder</dt>
-          <dd>${escapeHtml(shortValue(acpRequest.agent))}</dd>
-        </div>
-        <div class="request-summary-item">
-          <dt>Resource owner</dt>
-          <dd>${escapeHtml(shortValue(acpRequest.owner))}</dd>
-        </div>
-        <div class="request-summary-item">
-          <dt>Credential issuer</dt>
-          <dd>${escapeHtml(shortValue(acpRequest.issuer))}</dd>
-        </div>
-        <div class="request-summary-item">
-          <dt>Proof creator</dt>
-          <dd>${escapeHtml(shortValue(acpRequest.creator))}</dd>
-        </div>
-      </dl>
-    </section>
-  `
+    <span class="chip ${tone ? `chip-${tone}` : ''}" title="${escapeHtml(title || '')}">
+      <span class="chip-label">${escapeHtml(label)}</span>${escapeHtml(value)}
+    </span>`
 }
 
 function credentialTitle(credentialOption) {
   const types = Array.isArray(credentialOption.summary?.types) ? credentialOption.summary.types : []
-  return types[0] || credentialOption.type || 'Credential'
+  const type = types[0] || credentialOption.types?.[0] || credentialOption.type || 'Credential'
+  // ExampleDegreeCredential -> Example Degree Credential
+  return String(type).replace(/([a-z])([A-Z])/g, '$1 $2')
 }
 
-function credentialSubtitle(credentialOption) {
-  const parts = []
-  const descriptors = Array.isArray(credentialOption.descriptors) ? credentialOption.descriptors : []
-  if (credentialOption.summary?.issuer) parts.push(shortValue(credentialOption.summary.issuer))
-  if (descriptors.length > 0) {
-    parts.push(descriptors.map((descriptor) => descriptor.name || descriptor.id).join(', '))
+// camelCase / PascalCase -> "Camel case"
+function humanize(value) {
+  const words = String(value).replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_-]+/g, ' ').trim()
+  return words.charAt(0).toUpperCase() + words.slice(1)
+}
+
+// The claims of a credential, flattened to [label, value] pairs: {degree: {name: 'Engineering'}}
+// becomes ['Degree name', 'Engineering'].
+function claimPairs(credential) {
+  const subject = credential?.credentialSubject || credential?.subject || {}
+  const claims = subject.claims || subject
+  const pairs = []
+  const walk = (value, path) => {
+    if (value && typeof value === 'object' && !Array.isArray(value)) {
+      for (const [key, nested] of Object.entries(value)) {
+        if (key !== 'id') walk(nested, [...path, key])
+      }
+      return
+    }
+    const shown = Array.isArray(value) ? value.join(', ') : String(value)
+    pairs.push([humanize(path.join(' ')), /^[A-Z][a-z]+[A-Z]/.test(shown) ? humanize(shown) : shown])
   }
-  return parts.join(' • ') || credentialOption.id
+  walk(claims, [])
+  return pairs
 }
 
-function renderTagList(items = []) {
-  if (!Array.isArray(items) || items.length === 0) return ''
+// The main claim values, in one short line (used in the request card).
+function credentialClaims(credential) {
+  return claimPairs(credential).filter(([label]) => !/type$/i.test(label)).map(([label, value]) => `${label}: ${value}`)
+}
+
+function formatDate(value) {
+  const date = new Date(value)
+  return !value || Number.isNaN(date.getTime()) ? undefined : date.toLocaleDateString()
+}
+
+// What a stored credential says and how it is secured, as chips instead of the raw JSON.
+function credentialChips(credential, record = {}) {
+  const proof = Array.isArray(credential?.proof) ? credential.proof[0] : credential?.proof
+  const claims = claimPairs(credential).map(([label, value]) => chip(label, value, {tone: 'claim'}))
+  const meta = [
+    chip('Issuer', didName(record.issuer || credential?.issuer?.id || credential?.issuer), {title: record.issuer || credential?.issuer}),
+    formatDate(credential?.issuanceDate) ? chip('Issued', formatDate(credential.issuanceDate)) : '',
+    credential?.expirationDate ? chip('Expires', formatDate(credential.expirationDate)) : '',
+    proof?.type ? chip('Signed with', humanize(proof.type.replace(/Signature\d+$/, '')), {title: proof.type}) : '',
+    proof ? chip('Status', 'Signed', {tone: 'ok'}) : '',
+  ]
   return `
-    <div class="tag-list">
-      ${items.map((item) => `<span class="tag">${escapeHtml(item)}</span>`).join('')}
-    </div>
-  `
+    <div class="chip-row chip-row-tight">${claims.join('')}</div>
+    <div class="chip-row chip-row-tight">${meta.join('')}</div>`
 }
 
 function renderWalletOverview(state) {
   const currentConnection = state.currentConnection || {}
   const stats = state.stats || {}
+  const pendingTotal = (stats.pendingOffers ?? 0) + (stats.pendingProofs ?? 0)
 
-  walletOverview.className = 'meta-grid overview-grid'
-  walletOverview.innerHTML = `
-    <div>
-      <dt>Wallet DID</dt>
-      <dd class="mono">${escapeHtml(shortValue(state.did))}</dd>
-    </div>
-    <div>
-      <dt>Connection</dt>
-      <dd>${escapeHtml(currentConnection.label || shortValue(currentConnection.invitationDid || currentConnection.id))}</dd>
-    </div>
-    <div>
-      <dt>Stored</dt>
-      <dd>${escapeHtml(String(stats.credentials ?? 0))} credentials</dd>
-    </div>
-    <div>
-      <dt>Pending</dt>
-      <dd>${escapeHtml(String((stats.pendingOffers ?? 0) + (stats.pendingProofs ?? 0)))} actions</dd>
-    </div>
-  `
+  walletOverview.innerHTML = [
+    chip('You', didName(state.did), {title: state.did}),
+    chip('App', currentConnection.label || didName(currentConnection.invitationDid, 'None'),
+      {title: currentConnection.invitationDid || currentConnection.id || 'No connection'}),
+    chip('Credentials', String(stats.credentials ?? 0)),
+    chip('Pending', String(pendingTotal), {tone: pendingTotal > 0 ? 'attention' : ''}),
+  ].join('')
 }
 
 function renderCredentialOffers(offers) {
-  return offers.map((offer) => `
-    <article class="item">
-      <div class="item-header">
-        <div>
-          <strong>Credential Offer</strong>
-          <small>${escapeHtml(offer.credentialId || offer.recordId || offer.id)}</small>
+  return offers.map((offer) => {
+    const credential = offer.credential || {}
+    const types = Array.isArray(credential.type) ? credential.type.filter((type) => type !== 'VerifiableCredential') : []
+    const id = offer.recordId || offer.id
+    return `
+      <article class="request-card">
+        <div class="request-head">
+          <span class="request-icon" aria-hidden="true">＋</span>
+          <div>
+            <strong><span class="who">${escapeHtml(didName(credential.issuer?.id || credential.issuer))}</span> offers you a credential</strong>
+            <span class="muted">${escapeHtml(timeAgo(offer.createdAt))}</span>
+          </div>
         </div>
-        <span class="pill">Pending</span>
-      </div>
-      <dl class="meta-grid">
-        <div>
-          <dt>Issuer</dt>
-          <dd>${escapeHtml(shortValue(offer.credential?.issuer?.id || offer.credential?.issuer))}</dd>
+        <div class="credential-option is-static credential-card">
+          <strong>${escapeHtml(types[0] ? humanize(types[0]) : 'Credential')}</strong>
+          ${credentialChips(credential)}
         </div>
-        <div>
-          <dt>Received</dt>
-          <dd>${escapeHtml(formatDateTime(offer.createdAt))}</dd>
+        <div class="actions">
+          <button class="btn btn-secondary" data-action="decline-credential" data-id="${id}">Decline</button>
+          <button class="btn btn-primary" data-action="accept-credential" data-id="${id}">Accept</button>
         </div>
-      </dl>
-      ${renderTagList(Array.isArray(offer.credential?.type) ? offer.credential.type.filter((type) => type !== 'VerifiableCredential') : [])}
-      <details class="details-block">
-        <summary>Credential data</summary>
-        <pre>${escapeHtml(pretty(offer.credential))}</pre>
-      </details>
-      <div class="actions">
-        <button data-action="accept-credential" data-id="${offer.recordId || offer.id}">Accept</button>
-        <button class="danger" data-action="decline-credential" data-id="${offer.recordId || offer.id}">Decline</button>
-      </div>
-    </article>
-  `)
+      </article>
+    `
+  })
 }
 
 function renderProofRequests(proofs) {
   return proofs.map((proof) => {
+    const acp = proof.acpRequest || {}
     const availableCredentials = Array.isArray(proof.availableCredentials) ? proof.availableCredentials : []
     const isLoadingCredentials = proof.isLoadingCredentials === true
-    const credentialsLoadError = proof.credentialsLoadError
-    const options = availableCredentials.map((credential) => `
-      <option value="${credential.id}">
-        ${escapeHtml(credentialTitle(credential))} - ${escapeHtml(credentialSubtitle(credential))}
-      </option>
-    `).join('')
+    const resource = resourceName(acp.target)
+    const app = proof.connection?.label || didName(acp.client)
+    const acceptDisabled = isLoadingCredentials || availableCredentials.length === 0 ? 'disabled' : ''
 
-    const credentialCards = availableCredentials.map((credential) => {
+    const options = availableCredentials.map((credential, index) => {
       const descriptors = Array.isArray(credential.descriptors) ? credential.descriptors : []
-
+      const purpose = descriptors.map((descriptor) => descriptor.name || descriptor.id).join(', ')
       return `
-      <article class="credential-card">
-        <div class="credential-card-header">
-          <strong>${escapeHtml(credentialTitle(credential))}</strong>
-          <span class="item-id">${escapeHtml(credential.id)}</span>
-        </div>
-        <p class="supporting-text">${escapeHtml(credentialSubtitle(credential))}</p>
-        <div class="tag-list">
-          ${descriptors.map((descriptor) => `<span class="tag">${escapeHtml(descriptor.name || descriptor.id)}</span>`).join('')}
-        </div>
-      <details class="details-block">
-        <summary>Credential preview</summary>
-          <pre>${escapeHtml(pretty(credential.credential))}</pre>
-        </details>
-      </article>
-    `
+        <label class="credential-option">
+          <input type="radio" name="proof-credential-${proof.id}" value="${escapeHtml(credential.id)}" ${index === 0 ? 'checked' : ''}>
+          <span class="credential-option-body">
+            <strong>${escapeHtml(credentialTitle(credential))}</strong>
+            <span class="muted">Issued by ${escapeHtml(didName(credential.summary?.issuer || credential.credential?.issuer))}</span>
+            <span class="claims">${escapeHtml(credentialClaims(credential.credential).join(' · '))}</span>
+            ${purpose ? `<span class="purpose">${escapeHtml(purpose)}</span>` : ''}
+          </span>
+        </label>`
     }).join('')
 
-    const acceptDisabled = isLoadingCredentials || availableCredentials.length === 0 ? 'disabled' : ''
-    const requestType = Array.isArray(proof.acpRequest?.type) ? proof.acpRequest.type.join(', ') : proof.acpRequest?.type
-    const pillClass = isLoadingCredentials ? 'pill-warn' : (proof.areRequirementsSatisfied ? 'pill-ok' : 'pill-warn')
-    const pillLabel = isLoadingCredentials ? 'Checking wallet' : (proof.areRequirementsSatisfied ? 'Ready' : 'Needs review')
-
     return `
-      <article class="item proof-item">
-        <div class="item-header">
+      <article class="request-card">
+        <div class="request-head">
+          <span class="request-icon" aria-hidden="true">?</span>
           <div>
-            <strong>Proof Request</strong>
-            <small>${proof.connection?.label || proof.connection?.invitationDid || proof.id}</small>
-          </div>
-          <span class="pill ${pillClass}">
-            ${pillLabel}
-          </span>
-        </div>
-
-        <div class="proof-hero">
-          <div class="proof-hero-item">
-            <span class="proof-hero-label">Resource</span>
-            <strong class="proof-hero-value">${escapeHtml(displayResource(proof.acpRequest?.target))}</strong>
-          </div>
-          <div class="proof-hero-item">
-            <span class="proof-hero-label">Requested by app</span>
-            <strong class="proof-hero-value">${escapeHtml(shortValue(proof.acpRequest?.client))}</strong>
+            <strong><span class="who">${escapeHtml(app)}</span> asks for your credential</strong>
+            <span class="muted">${escapeHtml(timeAgo(proof.createdAt))}</span>
           </div>
         </div>
 
-        ${renderProofRequestSummary(proof)}
+        <div class="resource-line">
+          <span class="muted">To access</span>
+          <strong title="${escapeHtml(acp.target || '')}">${escapeHtml(resource.name)}</strong>
+          ${resource.where ? `<span class="muted">on ${escapeHtml(resource.where)}</span>` : ''}
+        </div>
 
-        <dl class="meta-grid">
-          <div>
-            <dt>Request Type</dt>
-            <dd>${escapeHtml(requestType || 'ACPContext')}</dd>
-          </div>
-          <div>
-            <dt>Received</dt>
-            <dd>${escapeHtml(formatDateTime(proof.createdAt))}</dd>
-          </div>
-          <div>
-            <dt>Matches</dt>
-            <dd>${escapeHtml(String(availableCredentials.length))} credentials</dd>
-          </div>
-        </dl>
+        <div class="chip-row chip-row-tight">
+          ${chip('Server', didName(acp.owner), {title: acp.owner})}
+          ${chip('App', didName(acp.client), {title: acp.client})}
+        </div>
 
-        <details class="details-block" open>
-          <summary>Matching credentials</summary>
-          ${isLoadingCredentials ? `
-            <p class="empty-copy">Checking wallet credentials for this request...</p>
-          ` : credentialsLoadError ? `
-            <p class="empty-copy">${escapeHtml(credentialsLoadError)}</p>
-          ` : availableCredentials.length > 0 ? `
-            <label class="input-label" for="proof-select-${proof.id}">Credential to share</label>
-            <select id="proof-select-${proof.id}" data-proof-select="${proof.id}">
-              ${options}
-            </select>
-            <div class="credential-list">
-              ${credentialCards}
-            </div>
-          ` : `
-            <p class="empty-copy">No matching credential found for this request.</p>
-          `}
-        </details>
+        <div class="choose">
+          <span class="input-label">You will share</span>
+          ${isLoadingCredentials ? '<p class="supporting-text">Checking your credentials...</p>'
+            : proof.credentialsLoadError ? `<p class="supporting-text">${escapeHtml(proof.credentialsLoadError)}</p>`
+            : availableCredentials.length ? options
+            : '<p class="supporting-text warning">You hold no credential matching this request.</p>'}
+        </div>
 
         <details class="details-block">
-          <summary>Request payload</summary>
-          <pre>${escapeHtml(pretty({
-            acpRequest: proof.acpRequest,
-            requirements: proof.requirements,
-          }))}</pre>
+          <summary>Technical details</summary>
+          <dl class="tech-list">
+            <dt>Resource</dt><dd>${escapeHtml(acp.target || '')}</dd>
+            <dt>App</dt><dd>${escapeHtml(acp.client || '')}</dd>
+            <dt>Server</dt><dd>${escapeHtml(acp.owner || '')}</dd>
+            <dt>Holder</dt><dd>${escapeHtml(acp.agent || '')}</dd>
+            <dt>Issuer</dt><dd>${escapeHtml(acp.issuer || '')}</dd>
+          </dl>
         </details>
 
         <div class="actions">
-          <button data-action="accept-proof" data-id="${proof.id}" ${acceptDisabled}>Accept</button>
-          <button class="danger" data-action="decline-proof" data-id="${proof.id}">Decline</button>
+          <button class="btn btn-secondary" data-action="decline-proof" data-id="${proof.id}">Decline</button>
+          <button class="btn btn-primary" data-action="accept-proof" data-id="${proof.id}" ${acceptDisabled}>Share credential</button>
         </div>
       </article>
     `
@@ -303,7 +270,7 @@ function renderProofRequests(proofs) {
 }
 
 function renderStoredCredentials(storedCredentials) {
-  credentialCount.textContent = `${storedCredentials.length} stored`
+  credentialCount.textContent = String(storedCredentials.length)
 
   if (storedCredentials.length === 0) {
     credentials.className = 'empty-state'
@@ -313,43 +280,15 @@ function renderStoredCredentials(storedCredentials) {
 
   credentials.className = 'stack'
   credentials.innerHTML = storedCredentials.map((record) => `
-    <article class="item">
-      <div class="item-header">
-        <div>
-          <strong>${escapeHtml(record.types?.[0] || 'Credential')}</strong>
-          <small>${escapeHtml(record.credentialId || record.id)}</small>
-        </div>
-        <span class="pill pill-ok">Stored</span>
-      </div>
-      <dl class="meta-grid">
-        <div>
-          <dt>Issuer</dt>
-          <dd>${escapeHtml(shortValue(record.issuer))}</dd>
-        </div>
-        <div>
-          <dt>Subject</dt>
-          <dd class="mono">${escapeHtml(shortValue(record.subjectId))}</dd>
-        </div>
-        <div>
-          <dt>Stored At</dt>
-          <dd>${escapeHtml(formatDateTime(record.createdAt))}</dd>
-        </div>
-        <div>
-          <dt>Record</dt>
-          <dd class="mono">${escapeHtml(shortValue(record.recordId || record.id))}</dd>
-        </div>
-      </dl>
-      ${renderTagList(record.types || [])}
-      <details class="details-block">
-        <summary>Credential data</summary>
-        <pre>${escapeHtml(pretty(record.credential))}</pre>
-      </details>
+    <article class="credential-option is-static credential-card">
+      <strong>${escapeHtml(credentialTitle(record))}</strong>
+      ${credentialChips(record.credential, record)}
     </article>
   `).join('')
 }
 
 function renderActivity(activities) {
-  activityCount.textContent = `${activities.length} events`
+  activityCount.textContent = String(activities.length)
 
   if (activities.length === 0) {
     activityFeed.className = 'empty-state'
@@ -357,23 +296,13 @@ function renderActivity(activities) {
     return
   }
 
-  activityFeed.className = 'stack'
-  activityFeed.innerHTML = activities.slice(0, 12).map((activity) => `
-    <article class="item activity-item">
-      <div class="item-header">
-        <div>
-          <strong>${escapeHtml(activity.message)}</strong>
-          <small>${escapeHtml(formatDateTime(activity.createdAt))}</small>
-        </div>
-        <span class="tag">${escapeHtml(activity.type || 'event')}</span>
-      </div>
-      ${activity.details ? `
-        <details class="details-block">
-          <summary>Details</summary>
-          <pre>${escapeHtml(pretty(activity.details))}</pre>
-        </details>
-      ` : ''}
-    </article>
+  activityFeed.className = 'timeline'
+  activityFeed.innerHTML = activities.slice(0, 15).map((activity) => `
+    <div class="timeline-item">
+      <span class="timeline-dot ${/declin|fail|error/i.test(activity.type || '') ? 'is-bad' : /accept|complet|stored/i.test(activity.type || '') ? 'is-good' : ''}"></span>
+      <span class="timeline-text">${escapeHtml(activity.message)}</span>
+      <time title="${escapeHtml(formatDateTime(activity.createdAt))}">${escapeHtml(timeAgo(activity.createdAt))}</time>
+    </div>
   `).join('')
 }
 
@@ -469,6 +398,10 @@ async function refresh() {
   readyStatus.textContent = state.ready ? 'Ready' : 'Starting'
   requestCredentialButton.disabled = !state.ready
   walletUpdatedAt.textContent = state.updatedAt ? formatDateTime(state.updatedAt) : 'Waiting'
+  const signature = JSON.stringify([state.ready, state.did, state.currentConnection, state.stats, state.credentialOffers,
+    state.proofRequests, state.credentials?.length, state.activities?.[0]?.id])
+  if (signature === lastRenderSignature) return state
+  lastRenderSignature = signature
   renderWalletOverview(state)
 
   const offers = Object.entries(state.credentialOffers || {}).map(([recordId, offer]) => ({
@@ -489,7 +422,8 @@ async function refresh() {
     ...renderCredentialOffers(offers),
     ...renderProofRequests(proofs),
   ]
-  pendingCount.textContent = `${sections.length} pending`
+  pendingCount.textContent = String(sections.length)
+  pendingCount.classList.toggle('count-attention', sections.length > 0)
 
   if (sections.length === 0) {
     pending.className = 'empty-state'
@@ -565,10 +499,10 @@ document.addEventListener('click', async (event) => {
     }
 
     if (action === 'accept-proof') {
-      const select = document.querySelector(`[data-proof-select="${id}"]`)
+      const selected = document.querySelector(`input[name="proof-credential-${id}"]:checked`)
       await api(`/api/proofs/${id}/accept`, {
         method: 'POST',
-        body: JSON.stringify({credentialRecordId: select?.value}),
+        body: JSON.stringify({credentialRecordId: selected?.value}),
       })
     }
 
@@ -576,6 +510,7 @@ document.addEventListener('click', async (event) => {
       await api(`/api/proofs/${id}/decline`, {method: 'POST'})
     }
 
+    lastRenderSignature = ''
     await refresh()
   } catch (error) {
     message.textContent = error.message

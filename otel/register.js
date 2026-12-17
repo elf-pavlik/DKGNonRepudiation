@@ -92,8 +92,17 @@ function captureBodies() {
       Server.prototype.emit = function (event, ...args) {
         if (event === 'request' && args.length >= 2) {
           const [req, res] = args;
+          // Observes the chunks as they are emitted to the real reader, instead of adding a 'data'
+          // listener: a listener would switch the stream to flowing mode and drain the body before
+          // the server reads it (e.g. the E of a non-repudiable write, or any PUT/POST body).
           try {
-            req.on('data', (chunk) => append(requestBodies, res, chunk));
+            const reqEmit = req.emit;
+            req.emit = function (reqEvent, chunk) {
+              if (reqEvent === 'data') {
+                try { append(requestBodies, res, chunk); } catch { /* ignore */ }
+              }
+              return reqEmit.apply(this, arguments);
+            };
           } catch { /* ignore */ }
         }
         return emit.apply(this, arguments);
@@ -131,8 +140,8 @@ function captureBodies() {
 }
 
 const headerLists = {
-  requestHeaders: ['agent', 'client', 'issuer', 'didvc', 'vp', 'signedresource', 'ttpreceipt', 'x-forwarded-host', 'x-forwarded-proto'],
-  responseHeaders: ['www-authenticate', 'encryptedresource', 'keyfordecrypt'],
+  requestHeaders: ['agent', 'client', 'issuer', 'didvc', 'vp', 'signedresource', 'ttpreceipt', 'encryptedresource', 'keyfordecrypt', 'x-forwarded-host', 'x-forwarded-proto'],
+  responseHeaders: ['www-authenticate', 'encryptedresource', 'keyfordecrypt', 'signedresource'],
 };
 
 const instrumentations = getNodeAutoInstrumentations({

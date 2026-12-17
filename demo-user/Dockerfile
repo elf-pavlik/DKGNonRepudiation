@@ -8,11 +8,9 @@ RUN apt-get update \
 
 RUN corepack enable
 
-COPY lib/credo-ts-askar-0.5.3.tgz lib/
-COPY lib/credo-ts-core-0.5.3.tgz lib/
-COPY lib/digitalcredentials-vc-7.0.0.tgz lib/
-COPY lib/sphereon-pex-3.3.3.tgz lib/
-COPY lib/sphereon-pex-models-2.2.4.tgz lib/
+# Credo 0.7 (VERA fork of core and didcomm).
+COPY lib/credo-ts-core-0.7.5.tgz lib/
+COPY lib/credo-ts-didcomm-0.7.5.tgz lib/
 
 WORKDIR /app/demo-user
 
@@ -22,6 +20,10 @@ RUN yarn install
 COPY demo-user/app.js ./
 COPY demo-user/public ./public
 COPY demo-user/config ./config
+
+# Shared agent helper and JSON-LD contexts (single source in lib/).
+COPY lib/vera-agent.js ./vera-agent.js
+COPY lib/vera-contexts ./vera-contexts
 
 EXPOSE 3006 3007
 

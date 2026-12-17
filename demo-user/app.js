@@ -1,49 +1,21 @@
+// Patient wallet (DIDComm holder). Credo 0.7 (VERA fork), agent built by lib/vera-agent.js.
 const {
-    ConnectionsModule,
-    DidsModule,
-    V2ProofProtocol,
-    V2CredentialProtocol,
-    ProofsModule,
-    AutoAcceptProof,
-    AutoAcceptCredential,
-    CredentialsModule,
-    WsOutboundTransport,
-    Agent,
-    Key,
-    HttpOutboundTransport,
-    KeyType, ConnectionEventTypes, DidExchangeState, TypedArrayEncoder, ProofEventTypes, ProofState,
-    DifPresentationExchangeProofFormatService, JsonLdCredentialFormatService, DidDocumentBuilder,
-    getEd25519VerificationKey2018, W3cCredentialsModule, CredentialEventTypes, WebDidResolver, DidCommV1Service, ConsoleLogger,
-    LogLevel, WalletKeyExistsError
-} = require('@credo-ts/core')
-const {
-    AnonCredsCredentialFormatService,
-    AnonCredsModule,
-    AnonCredsProofFormatService,
-    LegacyIndyCredentialFormatService,
-    LegacyIndyProofFormatService,
-    V1CredentialProtocol,
-    V1ProofProtocol, DataIntegrityCredentialFormatService,
-} = require('@credo-ts/anoncreds')
+    DidCommConnectionEventTypes,
+    DidCommCredentialEventTypes,
+    DidCommCredentialState,
+    DidCommDidExchangeState,
+    DidCommProofEventTypes,
+    DidCommProofState,
+} = require('@credo-ts/didcomm')
 const sys_config = require('config');
-const QRCode = require('qrcode')
 const http = require('http')
 const fs = require('fs')
 const path = require('path')
+const {createVeraAgent, importDidWeb} = require('./vera-agent')
 
-const {agentDependencies, HttpInboundTransport} = require('@credo-ts/node')
-const {IndyVdrIndyDidResolver, IndyVdrAnonCredsRegistry, IndyVdrModule} = require('@credo-ts/indy-vdr')
-const {indyVdr} = require('@hyperledger/indy-vdr-nodejs')
-const {ariesAskar} = require('@hyperledger/aries-askar-nodejs')
-const {AskarModule} = require('@credo-ts/askar')
-const {anoncreds} = require('@hyperledger/anoncreds-nodejs')
-const {AnonCredsRsModule} = require('@credo-ts/anoncreds')
-const {defaultDocumentLoader} = require('@credo-ts/core/build/modules/vc/data-integrity/libraries/documentLoader')
-const getGenesisTransaction = async (url) => {
-    const response = await fetch(url)
-    return await response.text()
-}
 const holderPublicDid = process.env.DEMO_USER_PUBLIC_DID || 'did:web:bboi.solidcommunity.net:public'
+// Label sent to the other party in DID exchange requests.
+const WALLET_LABEL = 'Patient Wallet'
 let holderDidDocumentJson
 let holderVerificationMethodId
 
@@ -119,7 +91,7 @@ async function requestCredentialFromSecureIssuer(agent, issuerBaseUrl) {
     }
 
     const normalizedInvitationUrl = normalizeHostInvitationUrl(responseJson.url)
-    const invitation = await agent.oob.receiveInvitationFromUrl(normalizedInvitationUrl)
+    const invitation = await agent.didcomm.oob.receiveInvitationFromUrl(normalizedInvitationUrl, {ourDid: holderPublicDid, label: WALLET_LABEL})
 
     addActivity('issuer-request', 'Credential requested from secure issuer.', {
         issuerBaseUrl,
@@ -182,7 +154,7 @@ function sortByCreatedAtDescending(left, right) {
 }
 
 function serializeStoredCredential(record) {
-    const credential = record?.credential
+    const credential = record?.encoded
     const summary = getCredentialSummary(credential)
 
     return {
@@ -201,7 +173,7 @@ function serializeStoredCredential(record) {
 
 async function getWalletSnapshot(agent) {
     const credentialRecords = agent
-        ? await agent.w3cCredentials.getAllCredentialRecords()
+        ? await agent.w3cCredentials.getAll()
         : []
 
     const credentials = credentialRecords
@@ -224,7 +196,7 @@ async function getWalletSnapshot(agent) {
 
 async function buildProofRequestState(agent, proofRecord) {
     const proofRecordId = proofRecord.id
-    const formatData = await agent.proofs.getFormatData(proofRecordId)
+    const formatData = await agent.didcomm.proofs.getFormatData(proofRecordId)
 
     return {
         id: proofRecordId,
@@ -245,8 +217,8 @@ async function buildProofRequestState(agent, proofRecord) {
 }
 
 async function loadProofRequestCredentials(agent, proofRecordId) {
-    const credentialsForRequest = await agent.proofs.getCredentialsForRequest({
-        proofRecordId,
+    const credentialsForRequest = await agent.didcomm.proofs.getCredentialsForRequest({
+        proofExchangeRecordId: proofRecordId,
     })
     const presentationExchange = credentialsForRequest.proofFormats.presentationExchange
     const availableCredentialsById = {}
@@ -255,7 +227,7 @@ async function loadProofRequestCredentials(agent, proofRecordId) {
         for (const submissionEntry of requirement.submissionEntry) {
             for (const credentialEntry of submissionEntry.verifiableCredentials) {
                 const credentialRecord = credentialEntry.credentialRecord
-                const credentialSubjectId = getCredentialSubjectId(credentialRecord.credential)
+                const credentialSubjectId = getCredentialSubjectId(credentialRecord.encoded)
 
                 if (credentialSubjectId && credentialSubjectId !== holderPublicDid) {
                     continue
@@ -275,9 +247,9 @@ async function loadProofRequestCredentials(agent, proofRecordId) {
 
                 availableCredentialsById[credentialRecord.id] = {
                     id: credentialRecord.id,
-                    type: credentialEntry.type,
-                    credential: credentialRecord.credential,
-                    summary: getCredentialSummary(credentialRecord.credential),
+                    type: credentialEntry.claimFormat,
+                    credential: credentialRecord.encoded,
+                    summary: getCredentialSummary(credentialRecord.encoded),
                     descriptors: [descriptor],
                 }
             }
@@ -306,8 +278,8 @@ async function loadProofRequestCredentials(agent, proofRecordId) {
 }
 
 async function buildProofAcceptanceFormats(agent, proofRecordId, credentialRecordId) {
-    const selectedCredentials = await agent.proofs.selectCredentialsForRequest({
-        proofRecordId,
+    const selectedCredentials = await agent.didcomm.proofs.selectCredentialsForRequest({
+        proofExchangeRecordId: proofRecordId,
     })
     const selectedProofFormats = selectedCredentials.proofFormats
     const selectedPresentationExchange = selectedProofFormats?.presentationExchange
@@ -316,8 +288,8 @@ async function buildProofAcceptanceFormats(agent, proofRecordId, credentialRecor
         return selectedProofFormats
     }
 
-    const credentialsForRequest = await agent.proofs.getCredentialsForRequest({
-        proofRecordId,
+    const credentialsForRequest = await agent.didcomm.proofs.getCredentialsForRequest({
+        proofExchangeRecordId: proofRecordId,
     })
 
     let matched = false
@@ -329,14 +301,14 @@ async function buildProofAcceptanceFormats(agent, proofRecordId, credentialRecor
 
             if (!selectedCredential) continue
 
-            const selectedCredentialSubjectId = getCredentialSubjectId(selectedCredential.credentialRecord.credential)
+            const selectedCredentialSubjectId = getCredentialSubjectId(selectedCredential.credentialRecord.encoded)
             if (selectedCredentialSubjectId && selectedCredentialSubjectId !== holderPublicDid) {
                 throw new Error(
                     `Selected credential subject ${selectedCredentialSubjectId} does not match wallet DID ${holderPublicDid}.`
                 )
             }
 
-            selectedPresentationExchange.credentials[submissionEntry.inputDescriptorId] = [selectedCredential.credentialRecord]
+            selectedPresentationExchange.credentials[submissionEntry.inputDescriptorId] = [selectedCredential]
             matched = true
         }
     }
@@ -348,107 +320,20 @@ async function buildProofAcceptanceFormats(agent, proofRecordId, credentialRecor
     return selectedProofFormats
 }
 
-async function buildHolderDidDocument(agent, did) {
-    let ed25519Key
-
-    try {
-        ed25519Key = await agent.wallet.createKey({
-            keyType: KeyType.Ed25519,
-            privateKey: TypedArrayEncoder.fromString(sys_config.get('wallet.seed_private_key'))
-        })
-    } catch (error) {
-        if (!(error instanceof WalletKeyExistsError)) {
-            throw error
-        }
-
-        const [existingDid] = await agent.dids.getCreatedDids({method: 'web', did})
-        const existingVerificationMethod = existingDid?.didDocument?.verificationMethod?.find(
-            (verificationMethod) => verificationMethod.type === 'Ed25519VerificationKey2018' && verificationMethod.publicKeyBase58
-        )
-
-        if (!existingVerificationMethod?.publicKeyBase58) {
-            throw error
-        }
-
-        ed25519Key = Key.fromPublicKeyBase58(existingVerificationMethod.publicKeyBase58, KeyType.Ed25519)
-    }
-
-    const verificationMethod = getEd25519VerificationKey2018({
-        key: ed25519Key,
-        id: `${did}#${ed25519Key.fingerprint}`,
-        controller: did,
-    })
-
-    const didDocument = new DidDocumentBuilder(did)
-        .addService(new DidCommV1Service({
-            id: '#inline-0',
-            serviceEndpoint: sys_config.get('wallet.endpoint'),
-            type: 'did-communication',
-            recipientKeys: [verificationMethod.id],
-            routingKeys: [],
-        }))
-        .addVerificationMethod(verificationMethod)
-        .addAuthentication(verificationMethod.id)
-        .addAssertionMethod(verificationMethod.id)
-        .build()
-
-    return {
-        didDocument,
-        verificationMethodId: verificationMethod.id,
-    }
-}
-
-const initializeUserAgentWeb = async (ledgerUrl, endPoint) => {
-
-    const genesisTransactionsBCovrinTestNet = await getGenesisTransaction(ledgerUrl)
-
-    const config = {
-        label: 'SecureUserWallettttt',
-        walletConfig: {
-            id: sys_config.get('wallet.id'),//'SecureUserWalletNuovo',
-            key: sys_config.get('wallet.key'),//'solidserver000000000000000000000',
-        },
+const initializeUserAgentWeb = async (endPoint) => {
+    const agent = createVeraAgent({
+        label: WALLET_LABEL,
+        store: {id: sys_config.get('wallet.id'), key: sys_config.get('wallet.key')},
         endpoints: [endPoint],
-        autoUpdateStorageOnStartup: true,
-        logger: new ConsoleLogger(LogLevel.debug)
-    }
-
-    // A new instance of an agent is created here
-    const agent = new Agent({
-        config,
-        dependencies: agentDependencies,
-        modules: getAskarAnonCredsIndyModules(genesisTransactionsBCovrinTestNet)
+        inboundPort: 3006,
     })
-
-
-    // Register a simple `WebSocket` outbound transport - not needed
-    agent.registerOutboundTransport(new WsOutboundTransport())
-
-    // Register a simple `Http` outbound transport
-    agent.registerOutboundTransport(new HttpOutboundTransport())
-
-    // Register a simple `Http` inbound transport
-    agent.registerInboundTransport(new HttpInboundTransport({port: 3006}))
-
-
-    // Initialize the agent
     await agent.initialize()
 
-
-    const { didDocument, verificationMethodId } = await buildHolderDidDocument(agent, holderPublicDid)
-
+    // The DID document (with its DIDComm service) is served by did-host: the wallet only imports its key.
+    const {verificationMethodId} = await importDidWeb(agent, holderPublicDid, sys_config.get('wallet.seed_private_key'))
     holderVerificationMethodId = verificationMethodId
-    holderDidDocumentJson = didDocument.toJSON()
     walletState.did = holderPublicDid
-
-    console.log(JSON.stringify(holderDidDocumentJson))
-
-    await agent.dids.import({
-        did: holderPublicDid,
-        didDocument,
-        overwrite: true,
-    })
-
+    console.log(`Wallet ready as ${holderPublicDid} (${verificationMethodId})`)
 
     return agent
 }
@@ -456,7 +341,7 @@ const initializeUserAgentWeb = async (ledgerUrl, endPoint) => {
 
 async function startEverything() {
     console.log("Welcome to your wallet")
-    const agent = await initializeUserAgentWeb(sys_config.get('wallet.ledger_url'), sys_config.get('wallet.endpoint'));
+    const agent = await initializeUserAgentWeb(sys_config.get('wallet.endpoint'));
     walletAgent = agent
     walletState.ready = true
     await setUpListners(agent)
@@ -466,10 +351,10 @@ async function startEverything() {
 }
 
 async function setUpListners(agent) {
-    agent.events.on(ConnectionEventTypes.ConnectionStateChanged, ({payload}) => {
+    agent.events.on(DidCommConnectionEventTypes.DidCommConnectionStateChanged, ({payload}) => {
         runAsyncTask('wallet connection state change', async () => {
             console.log(payload)
-            if (payload.connectionRecord.state !== DidExchangeState.Completed) return
+            if (payload.connectionRecord.state !== DidCommDidExchangeState.Completed) return
 
             current_connection.id = payload.connectionRecord.id
             current_connection.did = payload.connectionRecord.did
@@ -480,21 +365,21 @@ async function setUpListners(agent) {
         })
     })
 
-    agent.events.on(CredentialEventTypes.CredentialStateChanged, ({payload}) => {
+    agent.events.on(DidCommCredentialEventTypes.DidCommCredentialStateChanged, ({payload}) => {
         runAsyncTask('wallet credential state change', async () => {
-            const status = payload.credentialRecord.state
-            const credentialRecordId = payload.credentialRecord.id
+            const status = payload.credentialExchangeRecord.state
+            const credentialRecordId = payload.credentialExchangeRecord.id
 
-            if (status === "offer-received") {
+            if (status === DidCommCredentialState.OfferReceived) {
                 console.log("You are going to receive these credentials: ")
-                const formatData = await agent.credentials.getFormatData(credentialRecordId)
+                const formatData = await agent.didcomm.credentials.getFormatData(credentialRecordId)
                 const credential = formatData.offer.jsonld.credential
                 console.log(JSON.stringify(credential, undefined, 2))
                 walletState.credentialOffers[credentialRecordId] = {
                     id: credentialRecordId,
                     recordId: credentialRecordId,
                     credentialId: credential?.id,
-                    connectionId: payload.credentialRecord.connectionId,
+                    connectionId: payload.credentialExchangeRecord.connectionId,
                     state: status,
                     credential,
                     createdAt: new Date().toISOString(),
@@ -502,19 +387,19 @@ async function setUpListners(agent) {
                 addActivity('credential-offer', 'Credential offer received.', walletState.credentialOffers[credentialRecordId])
             }
 
-            if (status === "credential-received") {
-                await agent.credentials.acceptCredential({credentialRecordId})
+            if (status === DidCommCredentialState.CredentialReceived) {
+                await agent.didcomm.credentials.acceptCredential({credentialExchangeRecordId: credentialRecordId})
                 delete walletState.credentialOffers[credentialRecordId]
                 addActivity('credential-received', 'Credential received and stored.', {credentialRecordId})
             }
         })
     })
 
-    agent.events.on(ProofEventTypes.ProofStateChanged, ({payload}) => {
+    agent.events.on(DidCommProofEventTypes.ProofStateChanged, ({payload}) => {
         runAsyncTask('wallet proof state change', async () => {
             const proofRecordId = payload.proofRecord.id
             const status = payload.proofRecord.state
-            if (status !== ProofState.RequestReceived) return
+            if (status !== DidCommProofState.RequestReceived) return
 
             console.clear()
             console.log(
@@ -571,14 +456,6 @@ async function setUpListners(agent) {
     })
 }
 
-
-async function receiveConnectionRequest(invitationUrl) {
-    this.agent.connections
-    const {connectionRecord} = await this.agent.oob.receiveInvitationFromUrl(invitationUrl, {
-        ourDid: 'did:web:bboi.solidcommunity.net:public'
-    })
-    return connectionRecord
-}
 
 // Replaces only genuine cycles (an object that is its own ancestor along the current path) with
 // '[Circular]', tracked via a path stack - not a "seen anywhere in the whole tree" set, which
@@ -656,7 +533,8 @@ function startWalletWebApp(agent) {
                     return
                 }
                 const normalizedInvitationUrl = normalizeHostInvitationUrl(invitationUrl)
-                const invitation = await agent.oob.receiveInvitationFromUrl(normalizedInvitationUrl)
+                // The connection uses the wallet's public did:web, so the app learns (and verifies) who is connecting.
+                const invitation = await agent.didcomm.oob.receiveInvitationFromUrl(normalizedInvitationUrl, {ourDid: holderPublicDid, label: WALLET_LABEL})
                 addActivity('invitation', 'Invitation URL received.', {
                     connectionId: invitation?.connectionRecord?.id,
                     invitationUrl,
@@ -690,10 +568,10 @@ function startWalletWebApp(agent) {
                     return
                 }
                 if (action === 'accept') {
-                    await agent.credentials.acceptOffer({credentialRecordId})
+                    await agent.didcomm.credentials.acceptOffer({credentialExchangeRecordId: credentialRecordId})
                     addActivity('credential-accepted', 'Credential offer accepted.', {credentialRecordId})
                 } else {
-                    await agent.credentials.declineOffer(credentialRecordId)
+                    await agent.didcomm.credentials.declineOffer({credentialExchangeRecordId: credentialRecordId})
                     addActivity('credential-declined', 'Credential offer declined.', {credentialRecordId})
                 }
                 delete walletState.credentialOffers[credentialRecordId]
@@ -711,14 +589,14 @@ function startWalletWebApp(agent) {
                         return
                     }
                     const proofFormats = await buildProofAcceptanceFormats(agent, proofRecordId, credentialRecordId)
-                    await agent.proofs.acceptRequest({
-                        proofRecordId,
+                    await agent.didcomm.proofs.acceptRequest({
+                        proofExchangeRecordId: proofRecordId,
                         proofFormats,
                     })
                     addActivity('proof-accepted', 'Proof request accepted.', {proofRecordId, credentialRecordId})
                 } else {
-                    await agent.proofs.declineRequest({
-                        proofRecordId,
+                    await agent.didcomm.proofs.declineRequest({
+                        proofExchangeRecordId: proofRecordId,
                         problemReportDescription: "I don't want to exchange these credentials.",
                     })
                     addActivity('proof-declined', 'Proof request declined.', {proofRecordId})
@@ -749,14 +627,14 @@ function startWalletWebApp(agent) {
 startEverything();
 
 
-const {randomUUID} = require("crypto");
-
-function getACPRequest(e) {
-    let presExchange = e.request.presentationExchange;
-    let acpContext = presExchange.presentation_definition.requestACP;
-    const normalizedContext = acpContext.type[0] !== "NonRepudiableACPContext"
-        ? acpContext
-        : acpContext.definedACPContext
+// The ACP context of a proof request: from the request itself, or - when the app forwarded the verifier's
+// request wrapped and signed by itself - from the wrapped request, with the terms the app signed.
+function getACPRequest(formatData) {
+    const request = formatData.request.presentationExchange
+    const isWrapped = Array.isArray(request?.type) && request.type.includes('VerifiablePresentationRequestWrapper')
+    const innerRequest = isWrapped ? request.wrappedVPR : request
+    const acpContext = innerRequest?.presentation_definition?.requestACP ?? request?.termsAndCondition ?? {}
+    const normalizedContext = acpContext.type?.[0] === 'NonRepudiableACPContext' ? acpContext.definedACPContext : acpContext
 
     console.log("ACP Policy:")
     console.log("For the target: " + normalizedContext.target + " with the client (app): " + normalizedContext.client)
@@ -769,89 +647,9 @@ function getACPRequest(e) {
         owner: normalizedContext.owner,
         issuer: normalizedContext.issuer,
         creator: normalizedContext.creator,
+        // Who forwarded and signed the request (the app), when it is wrapped.
+        signedBy: isWrapped ? request.proof?.verificationMethod : undefined,
+        termsAndCondition: isWrapped ? request.termsAndCondition : undefined,
         raw: acpContext,
-    }
-}
-function getAskarAnonCredsIndyModules(genesisTransactionsBCovrinTestNet) {
-    const legacyIndyCredentialFormatService = new LegacyIndyCredentialFormatService()
-    const legacyIndyProofFormatService = new LegacyIndyProofFormatService()
-    const customDocumentLoader = (agentContext) => {
-        const fallbackLoader = defaultDocumentLoader(agentContext)
-
-        return async (url) => {
-            if (holderDidDocumentJson && url === holderPublicDid) {
-                return {
-                    contextUrl: null,
-                    documentUrl: url,
-                    document: holderDidDocumentJson,
-                }
-            }
-
-            if (holderDidDocumentJson && holderVerificationMethodId && url === holderVerificationMethodId) {
-                return {
-                    contextUrl: null,
-                    documentUrl: url,
-                    document: {
-                        '@context': holderDidDocumentJson['@context'],
-                        ...holderDidDocumentJson.verificationMethod[0],
-                    },
-                }
-            }
-
-            return fallbackLoader(url)
-        }
-    }
-
-    return {
-        connections: new ConnectionsModule({
-            autoAcceptConnections: true,
-        }),
-
-        credentials: new CredentialsModule({
-            autoAcceptCredentials: AutoAcceptCredential.Never,
-            credentialProtocols: [
-                new V1CredentialProtocol({
-                    indyCredentialFormat: legacyIndyCredentialFormatService,
-                }),
-                new V2CredentialProtocol({
-                    credentialFormats: [legacyIndyCredentialFormatService, new AnonCredsCredentialFormatService(), new DataIntegrityCredentialFormatService(), new JsonLdCredentialFormatService()],
-                }),
-            ],
-        }),
-        proofs: new ProofsModule({
-            autoAcceptProofs: AutoAcceptProof.ContentApproved,
-            proofProtocols: [
-                new V1ProofProtocol({
-                    indyProofFormat: legacyIndyProofFormatService,
-                }),
-                new V2ProofProtocol({
-                    proofFormats: [legacyIndyProofFormatService, new AnonCredsProofFormatService(), new DifPresentationExchangeProofFormatService()],
-                }),
-            ],
-        }),
-        anoncreds: new AnonCredsModule({
-            registries: [new IndyVdrAnonCredsRegistry()],
-        }),
-        indyVdr: new IndyVdrModule({
-            indyVdr,
-            networks: [{
-                // Need unique network id as we will have multiple agent processes in the agent
-                id: randomUUID(),
-                genesisTransactions: genesisTransactionsBCovrinTestNet,
-                indyNamespace: 'bcovrin:test',
-                isProduction: false,
-                connectOnStartup: true,
-            }],
-        }),
-        dids: new DidsModule({
-            resolvers: [new IndyVdrIndyDidResolver(), new WebDidResolver()],
-        }),
-        askar: new AskarModule({
-            ariesAskar,
-        }),
-        w3cCredentials: new W3cCredentialsModule({
-            documentLoader: customDocumentLoader,
-        }),
-
     }
 }

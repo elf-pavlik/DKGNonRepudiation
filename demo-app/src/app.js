@@ -1,42 +1,22 @@
+// Clinic app (DIDComm verifier towards the user, VERA app towards the server). Credo 0.7 (VERA fork),
+// agent built by lib/vera-agent.js.
+const {JsonTransformer, W3cJsonLdVerifiablePresentation, W3cPresentationRequest} = require('@credo-ts/core')
 const {
-    ConnectionsModule,
-    DidsModule,
-    V2ProofProtocol,
-    V2CredentialProtocol,
-    ProofsModule,
-    AutoAcceptProof,
-    AutoAcceptCredential,
-    CredentialsModule,
-    WsOutboundTransport,
-    Agent,
-    HttpOutboundTransport,
-    KeyType, ConnectionEventTypes, DidExchangeState, TypedArrayEncoder, ProofEventTypes, ProofState, DidDocument,
-    DifPresentationExchangeProofFormatService, JsonLdCredentialFormatService, JwaSignatureAlgorithm, DidDocumentBuilder,
-    getEd25519VerificationKey2018, W3cCredentialsModule, CredentialEventTypes, SignatureSuiteRegistry,
-    getEd25519VerificationKey2020, W3cJsonLdVerifiableCredential, CredentialState, W3cJsonLdVerifiablePresentation,
-    JsonTransformer, W3cCredentialService, WebDidResolver, DidDocumentService, ConnectionService, DidCommV1Service,
-    ConsoleLogger, LogLevel, RoutingService, HandshakeProtocol, MediationRecipientService, MediatorPickupStrategy,
-    MediationRecipientModule, MediatorService, MediatorModule, OutOfBandEventTypes, PeerDidNumAlgo, ClaimFormat,
-    CREDENTIALS_CONTEXT_V1_URL, WRAPPER_VP_CONTEXT_URL, W3cPresentationRequest, AgentMessage, Key, BasicMessage,
-    TransportService, JwsService, Ed25519Jwk, DidExchangeProtocol, Attachment, JsonEncoder, DidKey, getJwkFromKey,
-    BasicMessageEventTypes, BaseLogger, isDid, getKeyFromVerificationMethod
-} = require('@credo-ts/core')
+    DidCommConnectionEventTypes,
+    DidCommDidExchangeState,
+    DidCommProofEventTypes,
+    DidCommProofState,
+} = require('@credo-ts/didcomm')
 const {
-    AnonCredsCredentialFormatService,
-    AnonCredsModule,
-    AnonCredsProofFormatService,
-    LegacyIndyCredentialFormatService,
-    LegacyIndyProofFormatService,
-    V1CredentialProtocol,
-    V1ProofProtocol, DataIntegrityCredentialFormatService,
-} = require('@credo-ts/anoncreds')
-const {agentDependencies, HttpInboundTransport} = require('@credo-ts/node')
-const {IndyVdrIndyDidResolver, IndyVdrAnonCredsRegistry, IndyVdrModule} = require('@credo-ts/indy-vdr')
-const {indyVdr} = require('@hyperledger/indy-vdr-nodejs')
-const {ariesAskar} = require('@hyperledger/aries-askar-nodejs')
-const {AskarModule} = require('@credo-ts/askar')
-const {anoncreds} = require('@hyperledger/anoncreds-nodejs')
-const {AnonCredsRsModule} = require('@credo-ts/anoncreds')
+    SIGNATURE_PROOF_TYPE,
+    createVeraAgent,
+    importDidWeb,
+    issueCommitmentCredential,
+    signWithDid,
+    verifyCommitmentCredential: verifyCommitmentCredentialWithAgent,
+    verifyDidSignature: verifyDidSignatureWithAgent,
+    NRR_TAG,
+} = require('./vera-agent')
 const sys_config = require('config');
 
 // This app's own identity (client DID) - override per replica via env so multiple demo-app
@@ -71,15 +51,6 @@ const path = require('path');
 const express = require('express');
 var bodyParser = require('body-parser');
 const {NroGraphService} = require('./audit/NroGraphService');
-const {defaultDocumentLoader} = require('@credo-ts/core/build/modules/vc/data-integrity/libraries/documentLoader');
-const {createWalletKeyPairClass} = require('@credo-ts/core/build/crypto/WalletKeyPair');
-const vc = require('@digitalcredentials/vc');
-
-const getGenesisTransaction = async (url) => {
-    const response = await fetch(url)
-    return await response.text()
-}
-
 function normalizeHostInvitationUrl(invitationUrl) {
     console.log("Normalizing invitation URL A: " + invitationUrl)
     const dockerHostGateway = process.env.DOCKER_HOST_GATEWAY || 'host.docker.internal'
@@ -156,142 +127,37 @@ function runAsyncTask(label, task) {
     })
 }
 
-const initializeIssuerAgent = async (ledgerUrl, endPoint) => {
+// Verification method of this app's did:web, set once its key is imported into the KMS.
+let appVerificationMethodId = APP_VERIFICATION_METHOD
 
-    const genesisTransactionsBCovrinTestNet = await getGenesisTransaction(ledgerUrl)
-
-    const config = {
-        // Human-facing name shown to the wallet during the DID Exchange invitation - kept
-        // separate from wallet.id (internal Askar storage identifier, must stay stable).
+const initializeAppAgent = async (endPoint) => {
+    const agent = createVeraAgent({
         label: ORG_NAME,
-        walletConfig: {
-            id: sys_config.get('wallet.id'),
-            key: sys_config.get('wallet.key'),
-        },
+        store: {id: sys_config.get('wallet.id'), key: sys_config.get('wallet.key')},
         endpoints: [endPoint],
-        logger: new ConsoleLogger(LogLevel.debug),
-        autoUpdateStorageOnStartup: true
-    }
-
-    // A new instance of an agent is created here
-    const agent = new Agent({
-        config,
-        dependencies: agentDependencies,
-        modules: getAskarAnonCredsIndyModules(genesisTransactionsBCovrinTestNet)
+        inboundPort: 3010,
     })
-
-    // Register a simple `WebSocket` outbound transport - not needed
-    agent.registerOutboundTransport(new WsOutboundTransport())
-
-    // Register a simple `Http` outbound transport
-    agent.registerOutboundTransport(new HttpOutboundTransport())
-
-
-    const serverApp = express()
-    serverApp.use(express.json({limit: '50mb'}));
-    serverApp.use(express.json({limit: '50mb'}));
-    serverApp.use(bodyParser.json({limit: '50mb'}));
-    serverApp.use(bodyParser.urlencoded({limit: '50mb',extended: true, parameterLimit: 50000}));
-
-    // Register a simple `Http` inbound transport
-    agent.registerInboundTransport(new HttpInboundTransport({app: serverApp, port: 3010}))
-
-
-    // Initialize the agent
-
     await agent.initialize()
 
-    const did = APP_DID
-    try {
-        console.log("Trying to create the DID for the wallet: " + did)
-        // Try to create the key for the wallet, if it already exists then jump these instructions
-        const ed25519Key = await agent.wallet.createKey({
-            keyType: KeyType.Ed25519,
-            privateKey: TypedArrayEncoder.fromString(sys_config.get('wallet.seed_private_key'))
-        })
-
-        const builder = new DidDocumentBuilder(did)
-        const ed25519VerificationMethod2018 = getEd25519VerificationKey2018({
-            key: ed25519Key,
-            id: `${did}#${ed25519Key.fingerprint}`,
-            controller: did,
-        })
-
-        builder.addService(new DidCommV1Service({
-            "id": "#inline-0",
-            "serviceEndpoint": sys_config.get('wallet.endpoint'),
-            "type": "did-communication",
-            "recipientKeys": [`${did}#${ed25519Key.fingerprint}`],
-            "routingKeys": [`${did}#${ed25519Key.fingerprint}`]
-        }));
-
-
-        builder.addVerificationMethod(ed25519VerificationMethod2018)
-        builder.addAuthentication(ed25519VerificationMethod2018.id)
-        builder.addAssertionMethod(ed25519VerificationMethod2018.id)
-        console.log(JSON.stringify(builder.build()));
-
-        // result = await agent.dids.create({
-        //     method: 'web',
-        //     didDocument: builder.build(),
-        //     options: {
-        //         keyType: KeyType.Ed25519,
-        //         privateKey: TypedArrayEncoder.fromString(sys_config.get('wallet.seed_private_key'))
-        //     }
-        // })
-
-        let didResp = await agent.dids.resolve(did);
-        result = await agent.dids.import({
-            did,
-            didDocument: didResp.didDocument,
-            overwrite: true,
-            options: {
-                keyType: KeyType.Ed25519,
-                privateKey: TypedArrayEncoder.fromString(sys_config.get('wallet.seed_private_key'))
-            }
-        })
-        console.log("DID created for the wallet: " + JSON.stringify(result));
-    } catch (e) {
-        console.log("this is the error: " + e.message);
-        let didResp = await agent.dids.resolve(did);
-        let u = await agent.dids.resolveDidDocument(did)
-
-        await agent.dids.import({
-            did,
-            didDocument: didResp.didDocument,
-            overwrite: true,
-            options: {
-                keyType: KeyType.Ed25519,
-                privateKey: TypedArrayEncoder.fromString(sys_config.get('wallet.seed_private_key'))
-            }
-        })
-        let created_dids = await agent.dids.getCreatedDids({method: 'web'});
-        console.log(created_dids[0].didDocument);
-        console.log("This is the App Wallet, it has this DID: " + created_dids[0].did);
-
-    }
-
-
+    const {verificationMethodId} = await importDidWeb(agent, APP_DID, sys_config.get('wallet.seed_private_key'))
+    appVerificationMethodId = verificationMethodId
+    console.log(`App ready as ${APP_DID} (${verificationMethodId})`)
     return agent
 }
 
 let agent
 
 const NON_REPUDIATION_CONTEXT_URL = 'https://privateclinic.solidcommunity.net/public/NonRepudiationContext.jsonld';
-const NON_REPUDIATION_CONTEXT_PATH = [
-    path.join(__dirname, '..', 'NonRepudiationContext.jsonld'),
-    path.join(__dirname, '..', '..', 'NonRepudiationContext.jsonld'),
-].find((candidatePath) => fs.existsSync(candidatePath));
-
-if (!NON_REPUDIATION_CONTEXT_PATH) {
-    throw new Error('NonRepudiationContext.jsonld not found for demo-app.');
-}
-
-const NON_REPUDIATION_CONTEXT = JSON.parse(
-    fs.readFileSync(NON_REPUDIATION_CONTEXT_PATH, 'utf8')
-);
-const APP_NRR_CREDENTIAL_TYPE = 'NonRepudiationDestination';
-const TTP_CHECK_RESOURCE_URL = `${process.env.TTP_API_BASE || 'http://demo-ttp:8082'}/checkResource`;
+// NRR of a read (signed by this app): a type defined by the NonRepudiation context (JSON-LD safe mode).
+const APP_NRR_CREDENTIAL_TYPE = 'NonRepudiableDestination';
+const TTP_API_BASE = process.env.TTP_API_BASE || 'http://demo-ttp:8082';
+const TTP_CHECK_RESOURCE_URL = `${TTP_API_BASE}/checkResource`;
+// Where the TTP, once the channel with this app is up, sends its DID for NRR_2 / NRR_3.
+const TTP_IDENTITY_URL = `${TTP_API_BASE}/identity`;
+const TTP_DID = process.env.TTP_DID || 'did:web:raw.githubusercontent.com:biagioboi:DKGNonRepudiation:main:demo-ttp:config';
+// Where the TTP reaches this app to forward the NRR of a write it resolved (w7), via the docker network.
+const APP_INTERNAL_BASE = process.env.APP_INTERNAL_BASE || 'http://demo-app-1:8080';
+const APP_NRO_CREDENTIAL_TYPE = 'NonRepudiableOrigin';
 // The browser reaches the CSS via its published host/port (e.g. http://localhost:3002), but
 // this backend runs inside its own container and must reach the CSS via the docker network
 // instead - same pattern as TTP_API_BASE above.
@@ -315,34 +181,37 @@ const nroGraphService = new NroGraphService({
     rootFilePath: path.join(__dirname, '..'),
 });
 const {
+    TAG_KEX_CSS,
+    TAG_KEX_TTP,
+    TAG_TTP_WRITE_RECEIPT,
+    toBase64Url,
     fromBase64Url,
+    open,
     hashCiphertext,
     hashKey,
     computeCommitment,
+    computeWriteCommitment,
+    encryptResource,
+    wrapWriteKey,
+    splitKid,
+    generateEphemeralKeyPair,
+    keyExchangePayload,
+    deriveTtpKey,
     decryptResource,
 } = require('./vera-crypto');
 
 async function startEverything() {
-    agent = await initializeIssuerAgent(sys_config.get('wallet.ledger_url'), sys_config.get('wallet.endpoint'));
+    agent = await initializeAppAgent(sys_config.get('wallet.endpoint'));
     //await activateListener(agent, false, true)
 }
 
 const {randomUUID} = require("crypto");
-const domain = require("domain");
-const {W3cIssuerOptions} = require("@credo-ts/core/build/modules/vc/models/credential/W3cIssuer");
-const {SingleOrArray} = require("@credo-ts/core/build/utils");
-const {JsonObject} = require("@credo-ts/core/build/types");
-const vc_1 = require("@credo-ts/core/build/modules/vc");
-const {W3cJsonLdCredentialService} = require("@credo-ts/core/build/modules/vc/data-integrity/W3cJsonLdCredentialService");
-
 const app = express();
 const PORT = 8080;
 startEverything().then(result => {
     /* Empty */
 })
 app.use(express.static('public'))
-const OutOfBandEvents_1 = require("@credo-ts/core/build/modules/oob/domain/OutOfBandEvents");
-const {EnvelopeService} = require("@credo-ts/core/build/agent/EnvelopeService");
 const crypto = require("crypto");
 app.use(express.json({limit: '50mb'}));
 app.use(express.json({limit: '50mb'}));
@@ -395,13 +264,12 @@ app.get('/', (req, res) => {
     res.redirect(url);
 });
 
-// The requester's long-form did:web (`didlong`) is verified cryptographically during DID
-// Exchange (see DidExchangeProtocol.processRequest in the credo-ts fork) and stashed in
-// connection metadata - this reads it back out. Falls back to the connection's peer DID
-// (theirDid) if the wallet didn't present one (e.g. an older/unmodified DIDComm client).
+// The wallet connects with its public did:web (DID exchange with `ourDid`), and the VERA fork of Credo
+// accepts the request only if it is sent with a key of that DID: theirDid is the authenticated DID of the
+// user. A did:peer means the wallet did not present a public DID.
 function extractTheirPublicDid(connectionRecord) {
-    const metadata = connectionRecord?.metadata?.get?.('_internal/theirPublicDid');
-    return metadata?.did ?? connectionRecord?.theirDid;
+    const theirDid = connectionRecord?.theirDid
+    return theirDid && !theirDid.startsWith('did:peer:') ? theirDid : undefined;
 }
 
 // Waits for the wallet to complete the DID Exchange for the given OOB invitation and reports
@@ -415,7 +283,7 @@ app.get('/connectionIdentity', async (req, res) => {
     }
 
     const respondIfCompleted = (connectionRecord) => {
-        if (res.headersSent || !connectionRecord || connectionRecord.state !== DidExchangeState.Completed) {
+        if (res.headersSent || !connectionRecord || connectionRecord.state !== DidCommDidExchangeState.Completed) {
             return false;
         }
         const did = extractTheirPublicDid(connectionRecord);
@@ -431,25 +299,26 @@ app.get('/connectionIdentity', async (req, res) => {
         runAsyncTask('demo-app connection identity listener', async () => {
             if (payload.connectionRecord.outOfBandId !== oobId) return;
             if (respondIfCompleted(payload.connectionRecord)) {
-                agent.events.off(ConnectionEventTypes.ConnectionStateChanged, handleConnectionStateChanged);
+                agent.events.off(DidCommConnectionEventTypes.DidCommConnectionStateChanged, handleConnectionStateChanged);
             }
         });
     };
-    agent.events.on(ConnectionEventTypes.ConnectionStateChanged, handleConnectionStateChanged);
-    res.on('close', () => agent.events.off(ConnectionEventTypes.ConnectionStateChanged, handleConnectionStateChanged));
+    agent.events.on(DidCommConnectionEventTypes.DidCommConnectionStateChanged, handleConnectionStateChanged);
+    res.on('close', () => agent.events.off(DidCommConnectionEventTypes.DidCommConnectionStateChanged, handleConnectionStateChanged));
 
     // The connection may already be Completed by the time this is polled/awaited.
-    const existing = (await agent.connections.findAllByOutOfBandId(oobId))
-        .find((connection) => connection.state === DidExchangeState.Completed);
+    const existing = (await agent.didcomm.connections.findAllByOutOfBandId(oobId))
+        .find((connection) => connection.state === DidCommDidExchangeState.Completed);
     if (respondIfCompleted(existing)) {
-        agent.events.off(ConnectionEventTypes.ConnectionStateChanged, handleConnectionStateChanged);
+        agent.events.off(DidCommConnectionEventTypes.DidCommConnectionStateChanged, handleConnectionStateChanged);
     }
 });
 
 app.get('/generateInvitation', async (req, res) => {
     res.status(200);
 
-    const outOfBandRecord = await agent.oob.createInvitation({
+    const outOfBandRecord = await agent.didcomm.oob.createInvitation({
+        label: ORG_NAME,
         autoAcceptConnection: true,
         handshake: true,
         invitationDid: APP_DID,
@@ -463,110 +332,52 @@ app.get('/generateInvitation', async (req, res) => {
     res.json({url: invitationUrl, connectionId: outOfBandRecord.id, qrcode: qrcode_png})
 });
 
-app.post('/generateInvitation', async (req, res) => {
-    res.status(200);
-    console.log(req.body);
-    const cssInvitationURL = req.body.cssInvitationUrl;
-
-    const handleProofStateChanged = ({payload}) => {
-        runAsyncTask('demo-app generate invitation proof listener', async () => {
-            if (payload.proofRecord.state !== ProofState.RequestReceived) return
-
-            agent.events.off(ProofEventTypes.ProofStateChanged, handleProofStateChanged)
-
-            const outOfBandRecord = await agent.oob.createInvitation({
-                autoAcceptConnection: true,
-                handshake: true,
-                invitationDid: APP_DID,
-            })
-            const vpr = await agent.proofs.getFormatData(payload.proofRecord.id)
-            const invitationUrl = outOfBandRecord.outOfBandInvitation.toUrl({domain: sys_config.get('wallet.endpoint')})
-            let qrcode_png
-            await QRCode.toDataURL(invitationUrl, {version: 22}).then(qrcode_generated => {
-                qrcode_png = qrcode_generated
-            })
-            if (!res.headersSent) {
-                res.json({
-                    cssInvitationConnection: payload.proofRecord.connectionId,
-                    url: invitationUrl,
-                    connectionId: outOfBandRecord.id,
-                    qrcode: qrcode_png,
-                    payload: vpr.request.presentationExchange
-                })
-            }
-        })
-    }
-
-    agent.events.on(ProofEventTypes.ProofStateChanged, handleProofStateChanged)
-    res.on('close', () => {
-        agent.events.off(ProofEventTypes.ProofStateChanged, handleProofStateChanged)
-    })
-
-    try {
-        resp = await agent.oob.receiveInvitationFromUrl(cssInvitationURL);
-    } catch (error) {
-        agent.events.off(ProofEventTypes.ProofStateChanged, handleProofStateChanged)
-        throw error
-    }
-
-});
-
 async function ourListener(payload, requestBody, onFlowReady, onProofReady) {
-    if (payload.connectionRecord.state === DidExchangeState.Completed) {
+    if (payload.connectionRecord.state === DidCommDidExchangeState.Completed) {
         if (payload.connectionRecord.outOfBandId !== requestBody.connectionId) return
 
         onFlowReady()
         const proofConnectionId = payload.connectionRecord.id
 
-        //console.log(await agent.connections.rotate({connectionId: payload.connectionRecord.id}));
-        /* Start by sending a proof request, if we want to assess the identity */
-        /* todo: get my_did from created did */
-        let my_did = "did:key:z6Mkg4kRxcfvWfqTV86RdBKHjTks5thJe7R4xsGTs5zASrB7";
-        /* TODO: Insert a field in the VPR that identify the application, by modifying PEX library */
-
-        /* MAYBE_TODO: By now we have a list of authorized did from the holder, but in the future implementation we may have a protocol for exchanging app DID and add new dids to the list */
-
-        /* Check if the request contains a proof field, if yes we have to create a wrapper rather than the simple request */
-
-        /* We have to improve here, it is possible that we only sign the request, as well as only the ACP Context, as well as wrap it*/
         const handleProofStateChanged = ({payload: proofPayload}) => {
             runAsyncTask('demo-app proof completion listener', async () => {
                 if (proofPayload.proofRecord.connectionId !== proofConnectionId) return
-                if (proofPayload.proofRecord.state !== ProofState.Done) return
+                if (proofPayload.proofRecord.state !== DidCommProofState.Done) return
                 if (proofPayload.proofRecord.isVerified !== true) return
 
                 /* We are sure that the presentation has been signed and contains the same challenge and we can now produce a new VP containing our singature or maybe not*/
-                let entire_vp = await agent.proofs.getFormatData(proofPayload.proofRecord.id)
+                let entire_vp = await agent.didcomm.proofs.getFormatData(proofPayload.proofRecord.id)
 
                 const presentationParsed = JsonTransformer.fromJSON(entire_vp.presentation.presentationExchange, W3cJsonLdVerifiablePresentation);
                 let wrapPresentation = true;
                 let presentationToSend = presentationParsed
                 if (wrapPresentation) {
                     let wrappedVP = await agent.w3cCredentials.createPresentationWrapper({
-                        id: "https://example.com/wrappedVP/321122",
-                        vp: presentationParsed
+                        id: `urn:uuid:${randomUUID()}`,
+                        // The holder's presentation as received: the app signs it verbatim.
+                        vp: entire_vp.presentation.presentationExchange,
                     })
+                    // The app signs the holder's presentation, bound to the same challenge and domain.
                     presentationToSend = await agent.w3cCredentials.signWrappedPresentation({
                         presentation: wrappedVP,
-                        format: ClaimFormat.LdpVp,
-                        verificationMethod: APP_VERIFICATION_METHOD,
+                        verificationMethod: appVerificationMethodId,
                         challenge: presentationParsed.proof.challenge,
                         domain: presentationParsed.proof.domain,
-                        proofType: "Ed25519Signature2018",
+                        proofType: SIGNATURE_PROOF_TYPE,
                     })
                 }
 
-                agent.events.off(ProofEventTypes.ProofStateChanged, handleProofStateChanged)
+                agent.events.off(DidCommProofEventTypes.ProofStateChanged, handleProofStateChanged)
 
                 await onProofReady?.(presentationToSend)
             })
         }
 
-        agent.events.on(ProofEventTypes.ProofStateChanged, handleProofStateChanged)
+        agent.events.on(DidCommProofEventTypes.ProofStateChanged, handleProofStateChanged)
 
         try {
         if (requestBody.vpr === undefined) {
-            const proof_request = await agent.proofs.requestProof({
+            const proof_request = await agent.didcomm.proofs.requestProof({
                 protocolVersion: 'v2',
                 connectionId: proofConnectionId,
                 proofFormats: {
@@ -601,41 +412,37 @@ async function ourListener(payload, requestBody, onFlowReady, onProofReady) {
                             challenge: requestBody.challenge,
                             domain: requestBody.domain,
                         },
-                        signPresentationRequest: true,
                     }
 
                 }
             });
         } else {
-            let vpr_obj = JSON.parse(requestBody.vpr)
-            let wrapperVPR = new W3cPresentationRequest(vpr_obj)
-            let wrapped_VPR = await agent.w3cCredentials.createPresentationRequestWrapper({
-                id: "https://example.com/wrappedVPR/321122",
-                vpr: wrapperVPR,
-                termsAndCondition: wrapperVPR.presentation_definition.requestACP,
+            // The server's request, forwarded to the user wrapped with its ACP terms and signed by this app,
+            // so that the user knows which app is asking (double-signed VPR).
+            const vpr = JSON.parse(requestBody.vpr)
+            const wrappedVpr = await agent.w3cCredentials.createPresentationRequestWrapper({
+                id: `urn:uuid:${randomUUID()}`,
+                vpr,
+                termsAndCondition: vpr.presentation_definition.requestACP,
             })
-            let wrappedVPRSigned = await agent.w3cCredentials.signWrappedPresentationRequest(
-                {
-                    wrappedVPR: wrapped_VPR,
-                    proofType: 'Ed25519Signature2018',
-                    verificationMethod: APP_VERIFICATION_METHOD,
-                }
-            )
-            /* Send it to the user */
-            await agent.proofs.requestWrappedProof({
+            const wrappedVprSigned = await agent.w3cCredentials.signWrappedPresentationRequest({
+                wrappedVPR: wrappedVpr,
+                proofType: SIGNATURE_PROOF_TYPE,
+                verificationMethod: appVerificationMethodId,
+            })
+            await agent.didcomm.proofs.requestProof({
                 protocolVersion: 'v2',
                 connectionId: proofConnectionId,
-                requestWrapper: wrappedVPRSigned,
                 proofFormats: {
                     presentationExchange: {
-                        // Empty, it is just for interop and to say that we want DifExchange
-                    }
-                }
+                        requestWrapper: wrappedVprSigned.toJSON(),
+                    },
+                },
             })
 
         }
         } catch (error) {
-            agent.events.off(ProofEventTypes.ProofStateChanged, handleProofStateChanged)
+            agent.events.off(DidCommProofEventTypes.ProofStateChanged, handleProofStateChanged)
             throw error
         }
 
@@ -658,11 +465,11 @@ app.post('/requestUserCredential', async (req, res) => {
     /* Is the domain what we want for the request (VPR)? */
     /* To attach the listner only to the current connection, checks on outOfBandId field  */
     /*agent.events.on(OutOfBandEventTypes.HandshakeReused, async ({payload}) => {
-            await agent.connections.rotate({connectionId: payload.connectionRecord.id})
+            await agent.didcomm.connections.rotate({connectionId: payload.connectionRecord.id})
     });*/
 
     const removeFlowListeners = () => {
-        agent.events.off(ConnectionEventTypes.ConnectionStateChanged, handleConnectionStateChanged)
+        agent.events.off(DidCommConnectionEventTypes.DidCommConnectionStateChanged, handleConnectionStateChanged)
     }
 
     // Guards against handling the same connection twice - it may already be Completed by the
@@ -673,14 +480,14 @@ app.post('/requestUserCredential', async (req, res) => {
     const handleConnectionReady = (connectionRecord) => {
         if (connectionHandled) return
         if (connectionRecord.outOfBandId !== requestBody.connectionId) return
-        if (connectionRecord.state !== DidExchangeState.Completed) return
+        if (connectionRecord.state !== DidCommDidExchangeState.Completed) return
         connectionHandled = true
 
         runAsyncTask('demo-app request user credential connection listener', async () => {
             await ourListener({connectionRecord}, requestBody, () => {
                 if (flowFinished) return
                 flowFinished = true
-                agent.events.off(ConnectionEventTypes.ConnectionStateChanged, handleConnectionStateChanged)
+                agent.events.off(DidCommConnectionEventTypes.DidCommConnectionStateChanged, handleConnectionStateChanged)
             }, async (proof) => {
                 if (res.headersSent) return
                 res.json(proof)
@@ -691,30 +498,36 @@ app.post('/requestUserCredential', async (req, res) => {
 
     const handleConnectionStateChanged = ({payload}) => handleConnectionReady(payload.connectionRecord)
 
-    agent.events.on(ConnectionEventTypes.ConnectionStateChanged, handleConnectionStateChanged)
+    agent.events.on(DidCommConnectionEventTypes.DidCommConnectionStateChanged, handleConnectionStateChanged)
     res.on('close', removeFlowListeners)
 
     if (requestBody.connectionId) {
-        const existingConnection = (await agent.connections.findAllByOutOfBandId(requestBody.connectionId))
-            .find((connection) => connection.state === DidExchangeState.Completed)
+        const existingConnection = (await agent.didcomm.connections.findAllByOutOfBandId(requestBody.connectionId))
+            .find((connection) => connection.state === DidCommDidExchangeState.Completed)
         if (existingConnection) {
             handleConnectionReady(existingConnection)
         }
     }
 })
 
-// Completes the non-repudiable release (paper Section 3.3): the browser already holds the
-// `encryptedresource` header (E, Y, h, h_K, NRO) from a `vp`-authenticated GET, plus the VPR it answered.
-// The app recomputes C, checks the NRO, signs the NRR on C and obtains K_R from the CSS (`signedresource`
-// header) or, when `useTtp` is set or the CSS fails to release a key matching h_K, from the TTP.
+// Completes the non-repudiable release (paper Section 3.3): the browser already holds the response to a
+// `vp`-authenticated GET, i.e. E (the body) and the `encryptedresource` header (Y, h, h_K, NRO), plus the
+// VPR it answered. A header that still carries E (older servers) is accepted too.
+// The app recomputes C, checks the NRO and obtains K_R either from the CSS, giving it NRR_1 (`signedresource`
+// header), or from the TTP, giving it NRR_2 when `useTtp` is set (no NRR goes to the CSS) or NRR_3 when the
+// CSS, after receiving NRR_1, fails to release a key matching h_K. NRR_2 / NRR_3 carry the DID of the TTP.
 // It then decrypts E and checks it against h.
 app.post('/completeNonRepudiableRelease', async (req, res) => {
     try {
-        const {url, agent: didU, encryptedResource, vpr, useTtp} = req.body;
-        const release = parseJsonIfNeeded(encryptedResource);
+        const {url, agent: didU, encryptedResource, E, vpr, useTtp} = req.body;
+        const parsed = parseJsonIfNeeded(encryptedResource);
+        const release = parsed && (parsed.E === undefined ? {...parsed, E} : parsed);
         const proofRequest = vpr ? deserializeProofRequest(vpr) : undefined;
         if (!url || !didU || !release || !proofRequest) {
             return res.status(400).json({error: 'Missing url, agent, vpr or encryptedResource.'});
+        }
+        if (typeof release.E !== 'string' || release.E.length === 0) {
+            return res.status(400).json({error: 'Missing E (the body of the non-repudiable read).'});
         }
 
         const requestAcp = proofRequest.presentation_definition?.requestACP ?? {};
@@ -737,13 +550,17 @@ app.post('/completeNonRepudiableRelease', async (req, res) => {
             issuerDid: context.didV,
             verifiedAt: new Date().toISOString(),
         });
-        const nrr = await createNrrCredential(agent, context.didV, commitment);
-
         let kR;
         let releasedBy = 'ttp';
+        // First "To TTP?": with useTtp the app goes to the TTP before giving any NRR to the CSS (NRR_2).
+        let ttpNrrTag = NRR_TAG.TTP_BEFORE_CSS;
         if (!useTtp) {
             try {
-                kR = await requestKeyFromCss(url, nrr);
+                // m13: NRR_1 = sig((NRR_tag_1, C), sk_A)
+                const nrr1 = await createCommitmentCredential(context.didV, commitment, APP_NRR_CREDENTIAL_TYPE, {nrrTag: NRR_TAG.CSS});
+                // Second "To TTP?": from here on NRR_1 may have reached the CSS, so the TTP gets NRR_3.
+                ttpNrrTag = NRR_TAG.TTP_AFTER_CSS;
+                kR = await requestKeyFromCss(url, nrr1);
                 if (hashKey(kR) !== release.hK) {
                     throw new Error('The key released by the CSS does not match h_K.');
                 }
@@ -754,7 +571,7 @@ app.post('/completeNonRepudiableRelease', async (req, res) => {
             }
         }
         if (kR === undefined) {
-            kR = await requestKeyFromTtp({...context, hE, release, nrr});
+            kR = await requestKeyFromTtp({...context, hE, release, commitment, nrrTag: ttpNrrTag});
             if (hashKey(kR) !== release.hK) {
                 throw new Error('The key released by the TTP does not match h_K.');
             }
@@ -763,12 +580,214 @@ app.post('/completeNonRepudiableRelease', async (req, res) => {
         // A key matching h_K that does not open E into a plaintext matching h is an inconsistent
         // release by the CSS: the stored NRO is the evidence of it.
         const {resource} = decryptResource(release.E, kR, release.h);
-        res.json({content: resource, releasedBy, commitment});
+        res.json({content: resource, releasedBy, nrrTag: releasedBy === 'css' ? NRR_TAG.CSS : ttpNrrTag, commitment});
     } catch (error) {
         console.error(`[demo-app completeNonRepudiableRelease] ${error.stack || error.message}`);
         res.status(400).json({error: error.message ?? 'Unable to complete the non-repudiable release.'});
     }
 })
+
+// Non-repudiable write (paper Section 2.3.3): the browser already holds the VP for a `didvc` PUT/POST,
+// plus the VPR it answered. The app encrypts the resource under a fresh K_W, wraps K_W for the TTP under
+// K_at, signs the NRO on C_w and sends E, Y_w, h, h_K and the NRO to the server (w1). It verifies the NRR
+// the server answers with (w2), and releases K_W (w3) - unless `withholdKey` is set, simulating an app
+// that goes offline: the server then recovers K_W from the TTP, which forwards the NRR to this app (w7).
+app.post('/completeNonRepudiableWrite', async (req, res) => {
+    try {
+        const {url, agent: didU, vpr, vp, content, contentType = 'text/plain', method = 'PUT', withholdKey} = req.body;
+        const proofRequest = vpr ? deserializeProofRequest(vpr) : undefined;
+        if (!url || !didU || !proofRequest || !vp || typeof content !== 'string') {
+            return res.status(400).json({error: 'Missing url, agent, vpr, vp or content.'});
+        }
+
+        const requestAcp = proofRequest.presentation_definition?.requestACP ?? {};
+        if (requestAcp.target !== url) {
+            throw new Error('The VPR does not refer to the requested resource.');
+        }
+        const context = {
+            didV: requestAcp.owner,
+            didA: APP_DID,
+            didU,
+            uri: url,
+            nc: proofRequest.options?.challenge,
+        };
+
+        const kAt = await ensureAppTtpKey();
+        const {key: kW, E, hE, h, hK} = encryptResource(content);
+        const Y = wrapWriteKey(kAt, kW, context.didV, context.nc, hE);
+        const commitment = computeWriteCommitment({...context, hE, Y, h, hK});
+        const nro = await createCommitmentCredential(context.didV, commitment, APP_NRO_CREDENTIAL_TYPE);
+
+        // w1: E in the body, everything else in the `encryptedresource` header.
+        const originalUrl = new URL(url);
+        const forwardedHeaders = {
+            'x-forwarded-host': originalUrl.host,
+            'x-forwarded-proto': originalUrl.protocol.replace(':', ''),
+        };
+        const writeResponse = await fetch(toInternalCssUrl(url), {
+            method,
+            headers: {
+                ...forwardedHeaders,
+                'content-type': 'text/plain',
+                vp: typeof vp === 'string' ? vp : JSON.stringify(vp),
+                encryptedresource: JSON.stringify({Y, h, hK, nro, contentType}),
+            },
+            body: E,
+        });
+        const nrrHeader = writeResponse.headers.get('signedresource');
+        if (writeResponse.status !== 202 || !nrrHeader) {
+            throw new Error(`The server did not answer with an NRR (${writeResponse.status}): ${await writeResponse.text()}`);
+        }
+
+        // w2: the NRR must be a signature of the server on the same C_w.
+        const nrr = JSON.parse(nrrHeader);
+        const serverSignature = await verifyCommitmentCredential(agent, nrr);
+        if (serverSignature.issuer !== context.didV || serverSignature.commitment !== commitment) {
+            throw new Error('The NRR is not a signature of the server on C.');
+        }
+        await nroGraphService.storeVerifiedNro({
+            nro: nrr,
+            requestedResource: url,
+            requesterDid: APP_DID,
+            messageHash: commitment,
+            issuerDid: context.didV,
+            verifiedAt: new Date().toISOString(),
+        });
+
+        if (withholdKey) {
+            return res.json({
+                status: 'pending',
+                commitment,
+                message: 'K_W withheld: the server will recover it from the TTP, which forwards the NRR to this app.',
+            });
+        }
+
+        // w3/w4: release K_W, the server applies the write.
+        const keyResponse = await fetch(toInternalCssUrl(url), {
+            method: 'POST',
+            headers: {
+                ...forwardedHeaders,
+                keyfordecrypt: JSON.stringify({commitment, key: toBase64Url(kW)}),
+            },
+        });
+        if (!keyResponse.ok) {
+            throw new Error(`The server did not apply the write (${keyResponse.status}): ${await keyResponse.text()}`);
+        }
+        res.json({status: 'applied', serverStatus: keyResponse.status, commitment});
+    } catch (error) {
+        console.error(`[demo-app completeNonRepudiableWrite] ${error.stack || error.message}`);
+        res.status(400).json({error: error.message ?? 'Unable to complete the non-repudiable write.'});
+    }
+})
+
+// w7: the TTP forwards the NRR of a write it resolved, sealed under K_at.
+app.post('/ttpWriteReceipt', async (req, res) => {
+    try {
+        const {kid, sealed} = splitKid(req.body?.receipt ?? '');
+        const kAt = await ensureAppTtpKey();
+        if (kid !== kAt.kid) {
+            throw new Error(`Unknown K_at key id ${kid}.`);
+        }
+        const {nrr, uri, commitment} = JSON.parse(open(kAt.key, sealed, TAG_TTP_WRITE_RECEIPT).toString('utf8'));
+        const serverSignature = await verifyCommitmentCredential(agent, nrr);
+        if (serverSignature.commitment !== commitment) {
+            throw new Error('The forwarded NRR does not sign the announced commitment.');
+        }
+        await nroGraphService.storeVerifiedNro({
+            nro: nrr,
+            requestedResource: uri,
+            requesterDid: APP_DID,
+            messageHash: commitment,
+            issuerDid: serverSignature.issuer,
+            verifiedAt: new Date().toISOString(),
+        });
+        console.log(`Stored the NRR forwarded by the TTP for commitment ${commitment}.`);
+        res.status(200).json({stored: true});
+    } catch (error) {
+        console.error(`[demo-app ttpWriteReceipt] ${error.stack || error.message}`);
+        res.status(400).json({error: error.message ?? 'Unable to store the forwarded NRR.'});
+    }
+})
+
+// Setup phase of the write (paper Section 2.3.1): the app derives K_at with the TTP exactly as the CSS
+// derives K_vt, through an authenticated ephemeral Diffie-Hellman signed with the did:web keys. Done once
+// and cached. The app also registers where the TTP forwards the NRR of a resolved write.
+let appTtpKeyPromise;
+function ensureAppTtpKey() {
+    if (!appTtpKeyPromise) {
+        appTtpKeyPromise = performAppTtpKeyExchange().catch((error) => {
+            appTtpKeyPromise = undefined;
+            throw error;
+        });
+    }
+    return appTtpKeyPromise;
+}
+
+async function performAppTtpKeyExchange() {
+    const ephemeral = generateEphemeralKeyPair();
+    const signature = await signWithAppDidKey(keyExchangePayload(TAG_KEX_CSS, APP_DID, ephemeral.publicKey));
+    const response = await fetch(`${TTP_API_BASE}/keyExchange`, {
+        method: 'POST',
+        headers: {'content-type': 'application/json'},
+        body: JSON.stringify({
+            did: APP_DID,
+            publicKey: ephemeral.publicKey,
+            signature: toBase64Url(signature),
+            receiptEndpoint: `${APP_INTERNAL_BASE}/ttpWriteReceipt`,
+        }),
+    });
+    if (!response.ok) {
+        throw new Error(`TTP key exchange failed with ${response.status}: ${await response.text()}`);
+    }
+
+    const body = await response.json();
+    if (body.did !== TTP_DID || typeof body.publicKey !== 'string' || typeof body.signature !== 'string') {
+        throw new Error('Malformed TTP key exchange response.');
+    }
+    const signedByTtp = await verifyDidSignature(
+        TTP_DID,
+        keyExchangePayload(TAG_KEX_TTP, TTP_DID, body.publicKey, ephemeral.publicKey),
+        fromBase64Url(body.signature),
+    );
+    if (!signedByTtp) {
+        throw new Error('The TTP key exchange response is not signed by the TTP.');
+    }
+
+    const kAt = deriveTtpKey(ephemeral.privateKey, body.publicKey, ephemeral.publicKey, body.publicKey);
+    if (body.kid !== kAt.kid) {
+        throw new Error('The TTP derived a different K_at key id.');
+    }
+    console.log(`K_at ${kAt.kid} established with ${TTP_DID}`);
+    return kAt;
+}
+
+async function signWithAppDidKey(data) {
+    return signWithDid(agent, APP_DID, data);
+}
+
+async function verifyDidSignature(did, data, signature) {
+    return verifyDidSignatureWithAgent(agent, did, data, signature);
+}
+
+// sig(C, sk_A), issued as a credential whose subject is the server: the NRR of a read, or the NRO of a write.
+// The NRR of a read also carries its tag and, for NRR_2 / NRR_3, the DID of the TTP.
+async function createCommitmentCredential(didV, commitment, type, {nrrTag, trustedThirdParty} = {}) {
+    return issueCommitmentCredential(agent, {
+        issuerDid: APP_DID,
+        verificationMethodId: appVerificationMethodId,
+        subjectId: didV,
+        commitment,
+        type,
+        contextUrl: NON_REPUDIATION_CONTEXT_URL,
+        nrrTag,
+        trustedThirdParty,
+    });
+}
+
+// Verifies an NRO/NRR credential and extracts the commitment C it signs (credentialSubject.signedHash).
+async function verifyCommitmentCredential(_agent, signed) {
+    return verifyCommitmentCredentialWithAgent(agent, signed);
+}
 
 app.listen(PORT, (error) => {
         if (!error)
@@ -780,65 +799,6 @@ app.listen(PORT, (error) => {
     }
 );
 
-
-function getAskarAnonCredsIndyModules(genesisTransactionsBCovrinTestNet) {
-    const legacyIndyCredentialFormatService = new LegacyIndyCredentialFormatService()
-    const legacyIndyProofFormatService = new LegacyIndyProofFormatService()
-    const customDocumentLoader = (agentContext) => createDemoAppDocumentLoader(agentContext)
-    /* Il problema della */
-    return {
-        connections: new ConnectionsModule({
-            autoAcceptConnections: true,
-            peerNumAlgoForDidRotation: PeerDidNumAlgo.GenesisDoc,
-            peerNumAlgoForDidExchangeRequests: PeerDidNumAlgo.GenesisDoc
-        }),
-        credentials: new CredentialsModule({
-            autoAcceptCredentials: AutoAcceptCredential.Never,
-            credentialProtocols: [
-                new V1CredentialProtocol({
-                    indyCredentialFormat: legacyIndyCredentialFormatService,
-                }),
-                new V2CredentialProtocol({
-                    credentialFormats: [legacyIndyCredentialFormatService, new AnonCredsCredentialFormatService(), new DataIntegrityCredentialFormatService(), new JsonLdCredentialFormatService()],
-                }),
-            ],
-        }),
-        proofs: new ProofsModule({
-            autoAcceptProofs: AutoAcceptProof.ContentApproved,
-            proofProtocols: [
-                new V1ProofProtocol({
-                    indyProofFormat: legacyIndyProofFormatService,
-                }),
-                new V2ProofProtocol({
-                    proofFormats: [legacyIndyProofFormatService, new AnonCredsProofFormatService(), new DifPresentationExchangeProofFormatService()],
-                }),
-            ],
-        }),
-        anoncreds: new AnonCredsModule({
-            registries: [new IndyVdrAnonCredsRegistry()],
-        }),
-        indyVdr: new IndyVdrModule({
-            indyVdr,
-            networks: [{
-                // Need unique network id as we will have multiple agent processes in the agent
-                id: randomUUID(),
-                genesisTransactions: genesisTransactionsBCovrinTestNet,
-                indyNamespace: 'bcovrin:test',
-                isProduction: false,
-                connectOnStartup: true,
-            }],
-        }),
-        dids: new DidsModule({
-            resolvers: [new IndyVdrIndyDidResolver(), new WebDidResolver()],
-        }),
-        askar: new AskarModule({
-            ariesAskar,
-        }),
-        w3cCredentials: new W3cCredentialsModule({
-            documentLoader: customDocumentLoader,
-        }),
-    }
-}
 
 // Recomputes C from the received E, Y, h, h_K and from the identities and nonce of the VPR, and checks
 // that the NRO is a signature of the CSS on that value.
@@ -884,8 +844,20 @@ async function requestKeyFromCss(url, nrr) {
     return fromBase64Url(keyForDecrypt);
 }
 
-// TTP Resolution (m15): everything the TTP needs to recompute C, but not the ciphertext E.
-async function requestKeyFromTtp({didU, uri, nc, hE, release, nrr, ttpCheckResourceUrl = TTP_CHECK_RESOURCE_URL}) {
+// TTP Resolution: the TTP first sends its DID over the channel, which goes into
+// NRR_i = sig((NRR_tag_i, DID_T, C), sk_A), i = 2, 3; then m15 carries everything the TTP needs to
+// recompute C, but not the ciphertext E, and the TTP answers with K_R (m17).
+async function requestKeyFromTtp({didV, didU, uri, nc, hE, release, commitment, nrrTag, ttpCheckResourceUrl = TTP_CHECK_RESOURCE_URL}) {
+    const identityResponse = await fetch(TTP_IDENTITY_URL, {headers: {'Accept': 'application/json'}});
+    if (!identityResponse.ok) {
+        throw new Error(`The TTP did not send its identity (${identityResponse.status}).`);
+    }
+    const {did: didT} = await identityResponse.json();
+    if (typeof didT !== 'string') {
+        throw new Error('The TTP did not send its DID.');
+    }
+    const nrr = await createCommitmentCredential(didV, commitment, APP_NRR_CREDENTIAL_TYPE, {nrrTag, trustedThirdParty: didT});
+
     const response = await fetch(ttpCheckResourceUrl, {
         method: 'POST',
         headers: {
@@ -920,142 +892,6 @@ async function requestKeyFromTtp({didU, uri, nc, hE, release, nrr, ttpCheckResou
     }
 
     return fromBase64Url(responseJson.keyForDecrypt);
-}
-
-function createDemoAppDocumentLoader(agentContext, currentDidDocument) {
-    const fallbackLoader = defaultDocumentLoader(agentContext)
-
-    return async (url) => {
-        if (url === NON_REPUDIATION_CONTEXT_URL) {
-            return {
-                contextUrl: null,
-                documentUrl: url,
-                document: NON_REPUDIATION_CONTEXT,
-            }
-        }
-
-        if (currentDidDocument) {
-            const currentVerificationMethod = Array.isArray(currentDidDocument.verificationMethod)
-                ? currentDidDocument.verificationMethod[0]
-                : undefined
-
-            if (url === currentDidDocument.id) {
-                return {
-                    contextUrl: null,
-                    documentUrl: url,
-                    document: currentDidDocument,
-                }
-            }
-
-            if (currentVerificationMethod && url === currentVerificationMethod.id) {
-                return {
-                    contextUrl: null,
-                    documentUrl: url,
-                    document: {
-                        '@context': 'https://w3id.org/security/suites/ed25519-2018/v1',
-                        ...currentVerificationMethod,
-                    },
-                }
-            }
-        }
-
-        return fallbackLoader(url)
-    }
-}
-
-// NRR = sig(C, sk_A), issued as a credential whose subject is the CSS the resource comes from.
-async function createNrrCredential(agent, didV, commitment) {
-    const [appDidRecord] = await agent.dids.getCreatedDids({method: 'web', did: APP_DID})
-    const currentDid = appDidRecord ?? (await agent.dids.getCreatedDids({method: 'web'}))[0]
-
-    if (!currentDid?.didDocument) {
-        throw new Error('Could not load the app DID document to issue the NRR credential.')
-    }
-
-    const verificationMethodId = currentDid.didDocument.verificationMethod?.[0]?.id
-    if (typeof verificationMethodId !== 'string') {
-        throw new Error('Could not determine the app verification method for the NRR credential.')
-    }
-
-    const suite = await createAppSignatureSuite(agent, currentDid.didDocument, verificationMethodId)
-    const credential = {
-        '@context': [
-            'https://www.w3.org/2018/credentials/v1',
-            NON_REPUDIATION_CONTEXT_URL,
-        ],
-        id: `urn:uuid:${crypto.randomUUID()}`,
-        type: ['VerifiableCredential', APP_NRR_CREDENTIAL_TYPE],
-        issuer: currentDid.didDocument.id,
-        issuanceDate: toCompactW3cDate(new Date()),
-        credentialSubject: {
-            id: didV,
-            signedHash: commitment,
-        },
-    }
-
-    return await vc.issue({
-        credential,
-        suite,
-        documentLoader: createDemoAppDocumentLoader(agent.context, currentDid.didDocument),
-    })
-}
-
-async function createAppSignatureSuite(agent, didDocument, verificationMethodId) {
-    const signatureSuiteRegistry = agent.dependencyManager.resolve(SignatureSuiteRegistry)
-    const suiteInfo = signatureSuiteRegistry.getByProofType('Ed25519Signature2018')
-    const WalletKeyPair = createWalletKeyPairClass(agent.context.wallet)
-    const signingKey = await getKeyFromVerificationMethod(didDocument.verificationMethod[0])
-    const keyPair = new WalletKeyPair({
-        controller: didDocument.id,
-        id: verificationMethodId,
-        key: signingKey,
-        wallet: agent.context.wallet,
-    })
-
-    const SuiteClass = suiteInfo.suiteClass
-    return new SuiteClass({
-        key: keyPair,
-        LDKeyClass: WalletKeyPair,
-        proof: {
-            verificationMethod: verificationMethodId,
-        },
-        useNativeCanonize: false,
-    })
-}
-
-function toCompactW3cDate(value) {
-    return value.toISOString().replace(/\d{2}\.\d{3,}(?=Z$)/, (num) =>
-        Number(num).toFixed(2).padStart(5, '0')
-    )
-}
-
-// Verifies an NRO/NRR credential and extracts the commitment C it signs (credentialSubject.signedHash).
-async function verifyCommitmentCredential(agent, signed) {
-    const credentialJson = parseJsonIfNeeded(signed);
-    if (!credentialJson || typeof credentialJson !== 'object' || Array.isArray(credentialJson)) {
-        throw new Error('Expected a verifiable credential.');
-    }
-
-    const credential = JsonTransformer.fromJSON(credentialJson, W3cJsonLdVerifiableCredential);
-    const result = await agent.w3cCredentials.verifyCredential({credential});
-    if (!result.isValid) {
-        throw new Error(result.error?.message ?? 'The credential could not be verified.');
-    }
-
-    const issuer = typeof credentialJson.issuer === 'string' ? credentialJson.issuer : credentialJson.issuer?.id;
-    const proof = Array.isArray(credentialJson.proof) ? credentialJson.proof[0] : credentialJson.proof;
-    const subject = Array.isArray(credentialJson.credentialSubject)
-        ? credentialJson.credentialSubject[0]
-        : credentialJson.credentialSubject;
-    const commitment = subject?.signedHash;
-    if (typeof issuer !== 'string' || typeof proof?.verificationMethod !== 'string' || typeof commitment !== 'string') {
-        throw new Error('The credential does not carry an issuer, a proof and a signed commitment.');
-    }
-    if (proof.verificationMethod.split('#')[0] !== issuer) {
-        throw new Error('The credential is not signed with a key of its issuer.');
-    }
-
-    return {issuer, commitment};
 }
 
 function parseJsonIfNeeded(value) {
